@@ -1,0 +1,79 @@
+{
+  "name": "Swiss Contrast Pocket — Subtle Glass Edition",
+  "version": "1.0.0",
+  "created": "2026-12-02",
+  "theme": "light-90-smoked-pocket-10",
+  "philosophy": {
+    "layout": "Interlocking C1-smooth concave-filleted ㄱ (Gamma) and ㄴ (Ni-eun) polygonal glass hulls replacing traditional stacked rectangular cards.",
+    "contrast": "90% high-key frosted porcelain-white surface + 10% smoked sapphire-navy contrast pocket for instant 0.5s executive focal hierarchy.",
+    "glassmorphism": "Micro-dose optical glass (85-94% high opacity + 18px backdrop blur + 1px white overhead specular rim + two-stage ambient shadow) preserving crisp readability on office monitors, projectors, Confluence, and PPT captures.",
+    "dataViz": "Achromatic gray comparison context + Single Hero Color (#005EEB) for optimal split + Crimson (#DE2435) exclusively for spec breaches + Direct labeling + 4-up Small Multiples wafer maps.",
+    "typography": "60% prose reduction paired with a strict 5-tier modular scale (60px / 30px / 19px / 14px / 11.5px) using weights 400, 500, and 600 only."
+  },
+  "tokens": {
+    "stage": {
+      "stage-bg": "#EAEEF4",
+      "stage-grid-size": "28px"
+    },
+    "glassHull": {
+      "hull-fill-top": "rgba(255, 255, 255, 0.94)",
+      "hull-fill-bottom": "rgba(248, 250, 254, 0.85)",
+      "hull-stroke-outer": "rgba(14, 27, 46, 0.11)",
+      "hull-stroke-specular": "rgba(255, 255, 255, 0.96)",
+      "glass-blur": "blur(18px) saturate(135%)"
+    },
+    "contrastPocket": {
+      "pocket-fill-start": "rgba(19, 36, 62, 0.94)",
+      "pocket-fill-end": "rgba(10, 20, 37, 0.97)",
+      "pocket-sheen": "rgba(96, 165, 250, 0.17)",
+      "pocket-border": "rgba(148, 184, 235, 0.24)",
+      "pocket-ink": "#F8FAFC",
+      "pocket-muted": "#9CB0C9",
+      "pocket-hero-num": "#69AEFF"
+    },
+    "inkAndLines": {
+      "ink-1": "#0E1B2E",
+      "ink-2": "#42526B",
+      "ink-3": "#74849C",
+      "line": "rgba(14, 27, 46, 0.09)",
+      "line-strong": "rgba(14, 27, 46, 0.24)"
+    },
+    "semantic": {
+      "hero": "#005EEB",
+      "hero-soft": "rgba(0, 94, 235, 0.085)",
+      "oos": "#DE2435",
+      "oos-soft": "rgba(222, 36, 53, 0.085)",
+      "warn": "#B85C00",
+      "ctx": "#93A3B8"
+    },
+    "waferScale": [
+      "#F2F5FA",
+      "#DDE5F0",
+      "#BCC9DC",
+      "#8FA4C2",
+      "#5877A3",
+      "#264C80",
+      "#0E1B2E"
+    ],
+    "geometry": {
+      "poly-fillet": 20,
+      "poly-gap": "16px",
+      "radius-card": "20px",
+      "radius-sub": "12px",
+      "radius-control": "10px",
+      "content-max": "1160px"
+    },
+    "typography": {
+      "font-ui": "\"Pretendard Variable\", \"Pretendard\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Malgun Gothic\", \"Apple SD Gothic Neo\", sans-serif",
+      "font-mono": "\"SF Mono\", \"JetBrains Mono\", \"Cascadia Code\", Consolas, ui-monospace, monospace",
+      "weights": [400, 500, 600],
+      "scale": {
+        "tier-1-hero": "3.75rem",
+        "tier-2-display": "1.875rem",
+        "tier-3-section": "1.1875rem",
+        "tier-4-body": "0.875rem",
+        "tier-5-micro": "0.71875rem"
+      }
+    }
+  }
+}
