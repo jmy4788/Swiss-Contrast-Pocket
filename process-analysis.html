@@ -3,75 +3,119 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Contact 공정 복합 평가 — Swiss Contrast Pocket (Glass Edition)</title>
+<title>Contact 공정 복합 평가 — Swiss Contrast Pocket (v1.1)</title>
 <style>
-/* Swiss Contrast Pocket — Subtle Glass Edition (v1.0.0)
- * Light 90% Frosted Interlocking Polygon (ㄱ·ㄴ) + 10% Smoked Sapphire Contrast Pocket.
- * Zero external CDN dependencies. See Design.md for architecture & Codex instructions.
- */
+/* ==========================================================================
+ * Swiss Contrast Pocket — Crisp Bevel Edition (v1.1.0)
+ * Enterprise Report & Dashboard Complete Design Token System (171 Tokens)
+ * - Default Canvas: Pure #FFFFFF (zero background glare/grid/aura)
+ * - Depth Model: Crisp Optical Bevel + Tight Shadow (zero backdrop-filter blur)
+ * - Layout: Interlocking ㄱ·ㄴ Polygon Hulls + Standard Modular Dashboard Cards
+ * ========================================================================== */
 :root {
-  /* 1. Ambient Stage & Micro-Grid */
-  --stage-bg: #EAEEF4;
-  --stage-aura:
-    radial-gradient(ellipse 68% 360px at 14% 0%, rgba(0, 94, 235, 0.075), transparent 70%),
-    radial-gradient(ellipse 58% 340px at 88% 72%, rgba(14, 27, 46, 0.06), transparent 72%);
-  --stage-grid:
-    linear-gradient(to right, rgba(14, 27, 46, 0.026) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(14, 27, 46, 0.026) 1px, transparent 1px);
-  --stage-grid-size: 28px 28px;
+  /* ------------------------------------------------------------------------
+   * 1. SURFACES & CANVAS (Pure White Default — Zero Background Distraction)
+   * ------------------------------------------------------------------------ */
+  --bg-canvas: #FFFFFF;
+  --surface-0: #FFFFFF;
+  --surface-1: #F8FAFC;
+  --surface-2: #F1F5F9;
+  --surface-3: #E2E8F0;
+  --surface-translucent: rgba(255, 255, 255, 0.96);
+  --surface-overlay: rgba(14, 27, 46, 0.42);
 
-  /* 2. Frosted White Glass Polygon Hulls (ㄱ·ㄴ Main Plates) */
-  --hull-fill-top: rgba(255, 255, 255, 0.94);
-  --hull-fill-bottom: rgba(248, 250, 254, 0.85);
-  --hull-stroke-outer: rgba(14, 27, 46, 0.11);
-  --hull-stroke-specular: rgba(255, 255, 255, 0.96);
+  /* ㄱ·ㄴ Polygon Hull & Crisp Bevel Card Surfaces (Opaque, Razor-Sharp, Zero Blur) */
+  --hull-fill-top: #FFFFFF;
+  --hull-fill-bottom: #F7F9FC;
+  --hull-stroke-outer: #CBD5E1;
+  --hull-stroke-specular: #FFFFFF;
+  --card-bevel-bg: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
 
-  /* 3. Frosted Light Glass Cutout Cards & Controls */
-  --glass-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.93) 0%, rgba(247, 250, 254, 0.81) 100%);
-  --glass-tile-bg: rgba(255, 255, 255, 0.72);
-  --glass-well-bg: rgba(14, 27, 46, 0.042);
-  --glass-blur: blur(18px) saturate(135%);
-  --glass-rim-light: rgba(255, 255, 255, 0.94);
-  --glass-keyline: rgba(14, 27, 46, 0.095);
-  --glass-shadow:
-    0 1px 2px rgba(14, 27, 46, 0.04),
-    0 14px 32px -10px rgba(14, 27, 46, 0.075),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
-
-  /* 4. Smoked Sapphire-Navy Contrast Pocket (10% Focal Anchor) */
+  /* ------------------------------------------------------------------------
+   * 2. SMOKED SAPPHIRE CONTRAST POCKET (10% Focal Anchor)
+   * ------------------------------------------------------------------------ */
   --pocket-bg:
-    radial-gradient(circle at 88% 10%, rgba(96, 165, 250, 0.17), transparent 56%),
-    linear-gradient(152deg, rgba(19, 36, 62, 0.94) 0%, rgba(10, 20, 37, 0.97) 100%);
-  --pocket-border: rgba(148, 184, 235, 0.24);
-  --pocket-shadow:
-    0 2px 6px rgba(10, 20, 37, 0.16),
-    0 18px 38px -10px rgba(10, 20, 37, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 1px 0 0 rgba(255, 255, 255, 0.08);
+    radial-gradient(circle at 88% 10%, rgba(96, 165, 250, 0.16), transparent 54%),
+    linear-gradient(152deg, #13243E 0%, #0B1628 100%);
+  --pocket-border: rgba(148, 184, 235, 0.28);
   --pocket-ink: #F8FAFC;
   --pocket-muted: #9CB0C9;
   --pocket-divider: rgba(148, 184, 235, 0.18);
   --pocket-hero-num: #69AEFF;
+  --pocket-track-bg: rgba(255, 255, 255, 0.10);
 
-  /* 5. Typography & Structural Ink (Light 90% Base) */
+  /* ------------------------------------------------------------------------
+   * 3. TEXT & INK HIERARCHY (WCAG AA/AAA on #FFFFFF)
+   * ------------------------------------------------------------------------ */
   --ink-1: #0E1B2E;
-  --ink-2: #42526B;
-  --ink-3: #74849C;
-  --line: rgba(14, 27, 46, 0.09);
-  --line-strong: rgba(14, 27, 46, 0.24);
+  --ink-2: #3E4E68;
+  --ink-3: #6B7B94;
+  --ink-disabled: #94A3B8;
+  --ink-inverse: #F8FAFC;
+  --ink-inverse-muted: #9CB0C9;
 
-  /* 6. Single Hero Focus + Semantic Thresholds + Achromatic Context */
+  /* ------------------------------------------------------------------------
+   * 4. BORDERS & DIVIDERS
+   * ------------------------------------------------------------------------ */
+  --border-subtle: #E5EAF2;
+  --border-default: #CBD5E1;
+  --border-strong: #94A3B8;
+  --border-heavy: #0E1B2E;
+  --bevel-highlight: inset 0 1px 0 #FFFFFF;
+  --line: #E5EAF2;
+  --line-strong: #94A3B8;
+
+  /* ------------------------------------------------------------------------
+   * 5. SEMANTIC STATUS TOKENS (Complete 5-Role Enterprise Set)
+   * ------------------------------------------------------------------------ */
+  /* Primary / Optimal Hero */
   --hero: #005EEB;
-  --hero-soft: rgba(0, 94, 235, 0.085);
-  --hero-border: rgba(0, 94, 235, 0.34);
-  --oos: #DE2435;
-  --oos-soft: rgba(222, 36, 53, 0.085);
-  --warn: #B85C00;
-  --warn-soft: rgba(184, 92, 0, 0.09);
-  --ctx: #93A3B8;
-  --ctx-soft: rgba(147, 163, 184, 0.16);
+  --hero-hover: #004BB8;
+  --hero-soft: #EDF4FF;
+  --hero-border: #B2D1FF;
+  --accent: var(--hero);
+  --accent-soft: var(--hero-soft);
 
-  /* 7. Perceptual 7-Step Wafer Luminance Scale */
+  /* Success / Pass / In-Spec */
+  --success: #067647;
+  --success-soft: #ECFDF3;
+  --success-border: #ABEFC6;
+
+  /* Warning / Marginal / Caution */
+  --warning: #B54708;
+  --warning-soft: #FFFAEB;
+  --warning-border: #FEDF89;
+
+  /* Danger / OOS / Spec Breach */
+  --danger: #D92D20;
+  --danger-soft: #FEF3F2;
+  --danger-border: #FECDCA;
+  --oos: var(--danger);
+  --oos-soft: var(--danger-soft);
+
+  /* Info / Reference Note */
+  --info: #026AA2;
+  --info-soft: #F0F9FF;
+  --info-border: #B9E6FE;
+
+  /* Neutral Comparison Context */
+  --ctx: #94A3B8;
+  --ctx-soft: #F1F5F9;
+
+  /* ------------------------------------------------------------------------
+   * 6. DATA VISUALIZATION PALETTES (Single-Hero + 8-Series + Seq + Diverging)
+   * ------------------------------------------------------------------------ */
+  /* 8-Series Categorical Palette (Multi-Lot, Multi-Chamber, Time-Series) */
+  --chart-1: #005EEB; /* Electric Cobalt */
+  --chart-2: #0D9488; /* Precision Teal */
+  --chart-3: #D97706; /* Signal Amber */
+  --chart-4: #6D28D9; /* Deep Violet */
+  --chart-5: #DB2777; /* Cerise Rose */
+  --chart-6: #059669; /* Emerald */
+  --chart-7: #2563EB; /* Royal Blue */
+  --chart-8: #475569; /* Neutral Slate */
+
+  /* 7-Step Sequential Scale (Wafer / Density / Intensity) */
   --wafer-1: #F2F5FA;
   --wafer-2: #DDE5F0;
   --wafer-3: #BCC9DC;
@@ -80,63 +124,164 @@
   --wafer-6: #264C80;
   --wafer-7: #0E1B2E;
 
-  /* 8. Interlocking Polygon Geometry & Spacing */
+  /* 7-Step Diverging Scale (Target Deviation: Negative <-> Target <-> Positive) */
+  --div-neg-3: #1D4ED8;
+  --div-neg-2: #60A5FA;
+  --div-neg-1: #DBEAFE;
+  --div-zero:  #F8FAFC;
+  --div-pos-1: #FEE2E2;
+  --div-pos-2: #F87171;
+  --div-pos-3: #DC2626;
+
+  /* Chart Structural & SPC Reference Line Tokens */
+  --chart-grid: #E9EEF5;
+  --chart-axis: #94A3B8;
+  --chart-crosshair: #64748B;
+  --chart-target: #0E1B2E;
+  --chart-usl: #D92D20;
+  --chart-lsl: #D92D20;
+  --chart-ucl: #B54708;
+  --chart-lcl: #B54708;
+  --chart-band-spec: rgba(0, 94, 235, 0.045);
+  --chart-band-ci: rgba(0, 94, 235, 0.12);
+
+  /* ------------------------------------------------------------------------
+   * 7. SPACING SCALE (4px Base Grid — Complete 11 Steps)
+   * ------------------------------------------------------------------------ */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ------------------------------------------------------------------------
+   * 8. TYPOGRAPHY SCALE (Complete 9 Sizes + Weights 400/500/600 + Leading)
+   * ------------------------------------------------------------------------ */
+  --font-ui: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --font-2xs: 0.6875rem;  /* 11px — Axis ticks, micro meta */
+  --font-xs:  0.75rem;    /* 12px — Captions, badges, table headers */
+  --font-sm:  0.8125rem;  /* 13px — Dense table cells, secondary controls */
+  --font-base: 0.875rem;  /* 14px — Standard body prose */
+  --font-md:  1rem;       /* 16px — Card / sub-panel headings (H3) */
+  --font-lg:  1.1875rem;  /* 19px — Section conclusion headings (H2) */
+  --font-xl:  1.5rem;     /* 24px — Secondary KPI / Page sub-hero */
+  --font-2xl: 1.875rem;   /* 30px — Document H1 & Major Display Stat */
+  --font-hero: 3.625rem;  /* 58px — Pocket Hero Metric */
+
+  /* Aliases for v1.0 compatibility */
+  --text-tier-1: var(--font-hero);
+  --text-tier-2: var(--font-2xl);
+  --text-tier-3: var(--font-lg);
+  --text-tier-4: var(--font-base);
+  --text-tier-5: var(--font-xs);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --leading-none: 1;
+  --leading-tight: 1.16;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  /* ------------------------------------------------------------------------
+   * 9. GEOMETRY, CRISP ELEVATION & COMPONENT METRICS
+   * ------------------------------------------------------------------------ */
   --poly-fillet: 20;
   --poly-gap: 16px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-card: 20px;
   --radius-sub: 12px;
   --radius-control: 10px;
   --radius-pill: 9999px;
   --content-max: 1160px;
+  --container-report: 1160px;
+  --container-dashboard: 1440px;
+  --sidebar-w: 240px;
+  --header-h: 56px;
+  --grid-gap-sm: 12px;
+  --grid-gap-md: 16px;
+  --grid-gap-lg: 24px;
 
-  /* 9. 5-Tier Modular Typography Scale (Weights 400 / 500 / 600 Only) */
-  --font-ui: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-  --font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
-  --text-tier-1: 3.75rem;    /* 60px Hero Metric */
-  --text-tier-2: 1.875rem;   /* 30px H1 & Secondary Display Stat */
-  --text-tier-3: 1.1875rem;  /* 19px Section Conclusion Headline */
-  --text-tier-4: 0.875rem;   /* 14px Clean Body & Table Cell */
-  --text-tier-5: 0.71875rem; /* 11.5px Tabular Mono Spec / Axis */
+  /* Crisp Non-Blurry Elevation Stack */
+  --shadow-xs: 0 1px 2px rgba(14, 27, 46, 0.04);
+  --shadow-card:
+    0 1px 2px rgba(14, 27, 46, 0.045),
+    0 8px 20px -6px rgba(14, 27, 46, 0.06),
+    inset 0 1px 0 #FFFFFF;
+  --shadow-popover:
+    0 4px 12px rgba(14, 27, 46, 0.08),
+    0 16px 32px -8px rgba(14, 27, 46, 0.14);
+  --pocket-shadow:
+    0 2px 6px rgba(11, 22, 40, 0.15),
+    0 14px 28px -8px rgba(11, 22, 40, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 1px 0 0 rgba(255, 255, 255, 0.08);
 
-  /* 10. Motion & Focus */
-  --focus-ring: 0 0 0 3px rgba(0, 94, 235, 0.28);
+  /* Interactive States, Inputs, Tooltips, Badges & Tables */
+  --state-hover-bg: #F8FAFC;
+  --state-active-bg: #F1F5F9;
+  --state-selected-bg: #EDF4FF;
+  --state-disabled-bg: #F1F5F9;
+  --input-bg: #FFFFFF;
+  --input-border: #CBD5E1;
+  --input-border-hover: #94A3B8;
+  --input-border-focus: #005EEB;
+  --input-placeholder: #94A3B8;
+  --tooltip-bg: #0E1B2E;
+  --tooltip-ink: #F8FAFC;
+  --tooltip-border: rgba(148, 184, 235, 0.24);
+  --control-h-sm: 30px;
+  --control-h-md: 36px;
+  --control-h-lg: 42px;
+  --table-head-bg: #F8FAFC;
+  --table-row-hover: #F1F5F9;
+  --table-stripe: #FAFBFD;
+  --table-cell-py: 10px;
+  --table-cell-px: 12px;
+
+  --focus-ring: 0 0 0 3px rgba(0, 94, 235, 0.24);
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --dur-fast: 130ms;
+  --dur-normal: 200ms;
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-popover: 50;
+  --z-modal: 80;
 }
 
 
   *, *::before, *::after { box-sizing: border-box; }
   html, body {
     margin: 0; padding: 0;
-    background-color: var(--stage-bg);
+    background-color: var(--bg-canvas);
     color: var(--ink-1);
     font-family: var(--font-ui);
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: var(--font-base);
+    line-height: var(--leading-normal);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   /* =====================================================================
-     STAGE AMBIENT LIGHT & SUBTLE GLASS REFRACTION FIELD
+     PURE WHITE STAGE (Unconditional #FFFFFF Default — Zero Glare/Noise)
      ===================================================================== */
   .stage-shell {
     min-height: 100vh;
-    padding: 18px 18px 56px;
-    background-color: var(--stage-bg);
-    background-image:
-      radial-gradient(480px 320px at 56% 22%, rgba(59, 130, 246, 0.105), transparent 72%),
-      radial-gradient(520px 340px at 36% 62%, rgba(14, 116, 144, 0.07), transparent 74%),
-      var(--stage-aura),
-      var(--stage-grid);
-    background-size: auto, auto, auto, var(--stage-grid-size);
-    transition: background 180ms var(--ease-out);
-  }
-  .stage-shell.is-pure-white,
-  body.is-clean .stage-shell {
-    background-color: #FFFFFF;
-    background-image:
-      radial-gradient(480px 300px at 58% 22%, rgba(59, 130, 246, 0.055), transparent 70%);
+    padding: var(--space-6) var(--space-5) var(--space-12);
+    background-color: var(--bg-canvas);
   }
 
   .board {
@@ -148,119 +293,8 @@
   }
 
   /* =====================================================================
-     FLOATING FROSTED GLASS CONTROL BAR (Hidden in Clean Capture & Print)
-     ===================================================================== */
-  .glass-toolbar {
-    max-width: var(--content-max);
-    margin: 0 auto 14px;
-    padding: 8px 14px;
-    border-radius: var(--radius-pill);
-    background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(248,250,254,0.74) 100%);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-rim-light);
-    outline: 1px solid var(--glass-keyline);
-    box-shadow: 0 4px 18px -6px rgba(14, 27, 46, 0.08), inset 0 1px 0 #FFFFFF;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px 14px;
-  }
-  body.is-clean .glass-toolbar { display: none; }
-
-  .tb-group {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-  }
-  .tb-brand {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--ink-1);
-    padding: 3px 10px;
-    border-radius: var(--radius-pill);
-    background: rgba(14, 27, 46, 0.06);
-    letter-spacing: 0.03em;
-  }
-  .tb-label {
-    font-size: 12px;
-    color: var(--ink-2);
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .tb-select {
-    appearance: none;
-    background: rgba(255, 255, 255, 0.88);
-    border: 1px solid rgba(14, 27, 46, 0.14);
-    border-radius: var(--radius-pill);
-    padding: 4px 26px 4px 11px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--ink-1);
-    cursor: pointer;
-    box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(14,27,46,0.04);
-    background-image: linear-gradient(45deg, transparent 50%, #42526B 50%), linear-gradient(135deg, #42526B 50%, transparent 50%);
-    background-position: calc(100% - 13px) 52%, calc(100% - 8px) 52%;
-    background-size: 5px 5px, 5px 5px;
-    background-repeat: no-repeat;
-  }
-  .tb-select:focus-visible, .tb-btn:focus-visible, .seg-btn:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring);
-  }
-  .tb-btn {
-    appearance: none;
-    background: rgba(255, 255, 255, 0.82);
-    border: 1px solid rgba(14, 27, 46, 0.13);
-    border-radius: var(--radius-pill);
-    padding: 5px 12px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--ink-1);
-    cursor: pointer;
-    box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 2px rgba(14,27,46,0.04);
-    transition: all var(--dur-fast) var(--ease-out);
-  }
-  .tb-btn:hover { background: #FFFFFF; border-color: rgba(14, 27, 46, 0.26); }
-  .tb-btn.is-active {
-    background: var(--ink-1);
-    border-color: var(--ink-1);
-    color: #FFFFFF;
-    box-shadow: 0 2px 6px rgba(14, 27, 46, 0.22);
-  }
-  .tb-btn.is-primary {
-    background: var(--hero);
-    border-color: var(--hero);
-    color: #FFFFFF;
-    font-weight: 600;
-    box-shadow: 0 2px 8px rgba(0, 94, 235, 0.28), inset 0 1px 0 rgba(255,255,255,0.28);
-  }
-  .tb-btn.is-primary:hover { filter: brightness(1.06); }
-
-  .exit-clean {
-    display: none;
-    position: fixed; bottom: 18px; right: 18px; z-index: 99;
-    background: rgba(14, 27, 46, 0.92);
-    backdrop-filter: blur(12px);
-    color: #FFFFFF;
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: var(--radius-pill);
-    padding: 8px 16px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 10px 26px rgba(10, 20, 37, 0.28);
-  }
-  body.is-clean .exit-clean { display: inline-block; }
-
-  /* =====================================================================
      INTERLOCKING ZONE 1 (ㄱ GAMMA HULL + SMOKED SAPPHIRE POCKET)
-     & ZONE 2 (ㄴ NI-EUN HULL + FROSTED SMALL MULTIPLES CUTOUT)
+     & ZONE 2 (ㄴ NI-EUN HULL + CRISP BEVEL SMALL MULTIPLES CUTOUT)
      ===================================================================== */
   .zone-gamma, .zone-nieun {
     position: relative;
@@ -270,22 +304,13 @@
     row-gap: 0;
   }
 
-  /* Real-time Clipped Backdrop-Blur Glass Layer + Dual-Bevel Vector SVG */
-  .hull-frost {
-    position: absolute;
-    inset: 0;
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    pointer-events: none;
-    z-index: 0;
-  }
   .hull-svg {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
-    z-index: 1;
+    z-index: 0;
     overflow: visible;
   }
 
@@ -294,7 +319,7 @@
     grid-column: 1 / -1;
     position: relative; z-index: 2;
     padding: 26px 32px 20px;
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 24px;
   }
   .gamma-leg {
     grid-column: 1 / 8;
@@ -302,14 +327,12 @@
     padding: 8px 32px 28px;
   }
 
-  /* SIGNATURE 10% SMOKED SAPPHIRE-NAVY CONTRAST GLASS POCKET */
+  /* SIGNATURE 10% SMOKED SAPPHIRE CONTRAST POCKET (Crisp Non-Blurry Depth) */
   .gamma-pocket {
     grid-column: 8 / -1;
     position: relative; z-index: 2;
     margin-top: var(--poly-gap);
     background: var(--pocket-bg);
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
     border: 1px solid var(--pocket-border);
     border-radius: var(--radius-card);
     box-shadow: var(--pocket-shadow);
@@ -335,13 +358,10 @@
     grid-column: 5 / -1;
     position: relative; z-index: 2;
     margin-bottom: var(--poly-gap);
-    background: var(--glass-card-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: 1px solid var(--glass-rim-light);
-    outline: 1px solid var(--glass-keyline);
+    background: var(--card-bevel-bg);
+    border: 1px solid var(--border-default);
     border-radius: var(--radius-card);
-    box-shadow: var(--glass-shadow);
+    box-shadow: var(--shadow-card);
     padding: 20px 22px 16px;
   }
   .nieun-base {
@@ -351,15 +371,13 @@
   }
 
   @media (max-width: 920px) {
-    .hull-frost, .hull-svg { display: none; }
+    .hull-svg { display: none; }
     .gamma-top, .gamma-leg, .nieun-stem, .nieun-base {
       grid-column: 1 / -1;
-      background: var(--glass-card-bg);
-      backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--glass-rim-light);
-      outline: 1px solid var(--glass-keyline);
-      border-radius: 16px;
-      box-shadow: var(--glass-shadow);
+      background: var(--card-bevel-bg);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
       padding: 20px;
       margin-bottom: 12px;
     }
@@ -370,23 +388,65 @@
   }
 
   /* =====================================================================
-     5-TIER MODULAR TYPOGRAPHY (Weights 400 / 500 / 600 Only)
+     QUIET INLINE HEADER FILTERS (Zero Action-Button Clutter)
+     ===================================================================== */
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  @media (max-width: 720px) { .header-right { align-items: flex-start; } }
+
+  .inline-filters {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .mini-select {
+    appearance: none;
+    height: var(--control-h-sm);
+    background-color: var(--surface-0);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-pill);
+    padding: 0 26px 0 11px;
+    font-family: inherit;
+    font-size: var(--font-xs);
+    font-weight: var(--weight-medium);
+    color: var(--ink-1);
+    cursor: pointer;
+    box-shadow: var(--shadow-xs);
+    background-image: linear-gradient(45deg, transparent 50%, #3E4E68 50%), linear-gradient(135deg, #3E4E68 50%, transparent 50%);
+    background-position: calc(100% - 13px) 52%, calc(100% - 8px) 52%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+  }
+  .mini-select:hover { border-color: var(--border-strong); }
+  .mini-select:focus-visible, .seg-btn:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  /* =====================================================================
+     TYPOGRAPHY (Weights 400 / 500 / 600 Only — Razor-Sharp, Zero Glow)
      ===================================================================== */
   .t-micro {
     font-family: var(--font-mono);
-    font-size: var(--text-tier-5);
-    font-weight: 500;
-    letter-spacing: 0.04em;
+    font-size: var(--font-xs);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0.03em;
     color: var(--ink-3);
     font-variant-numeric: tabular-nums;
   }
   .kicker-pill {
     display: inline-flex; align-items: center; gap: 6px;
     font-family: var(--font-mono);
-    font-size: 11px; font-weight: 600;
+    font-size: var(--font-2xs);
+    font-weight: var(--weight-semibold);
     color: var(--hero);
     background: var(--hero-soft);
-    border: 1px solid rgba(0, 94, 235, 0.16);
+    border: 1px solid var(--hero-border);
     padding: 3px 10px;
     border-radius: var(--radius-pill);
     margin-bottom: 8px;
@@ -394,11 +454,11 @@
   .demo-pill {
     display: inline-block;
     font-family: var(--font-mono);
-    font-size: 10.5px;
-    font-weight: 600;
-    color: var(--warn);
-    background: var(--warn-soft);
-    border: 1px solid rgba(184, 92, 0, 0.2);
+    font-size: var(--font-2xs);
+    font-weight: var(--weight-semibold);
+    color: var(--warning);
+    background: var(--warning-soft);
+    border: 1px solid var(--warning-border);
     padding: 2px 8px;
     border-radius: var(--radius-pill);
     margin-left: 6px;
@@ -406,67 +466,66 @@
 
   .h1-main {
     margin: 0;
-    font-size: var(--text-tier-2);
-    font-weight: 600;
+    font-size: var(--font-2xl);
+    font-weight: var(--weight-semibold);
     letter-spacing: -0.032em;
-    line-height: 1.16;
+    line-height: var(--leading-tight);
     color: var(--ink-1);
   }
   .lead-line {
     margin: 6px 0 0;
     font-size: 14.5px;
     color: var(--ink-2);
-    font-weight: 400;
+    font-weight: var(--weight-regular);
   }
-  .lead-line strong { color: var(--ink-1); font-weight: 600; }
+  .lead-line strong { color: var(--ink-1); font-weight: var(--weight-semibold); }
 
   .h2-sec {
     margin: 0;
-    font-size: var(--text-tier-3);
-    font-weight: 600;
+    font-size: var(--font-lg);
+    font-weight: var(--weight-semibold);
     letter-spacing: -0.022em;
-    line-height: 1.28;
+    line-height: var(--leading-snug);
     color: var(--ink-1);
   }
   .sub-sec {
     margin: 3px 0 0;
-    font-size: 13px;
+    font-size: var(--font-sm);
     color: var(--ink-2);
   }
 
-  /* Pocket Sculptural Numerals */
+  /* Pocket Sculptural Numerals (Crisp — No Text-Shadow Blur) */
   .pocket-hero-row {
     display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
   }
   .tier1-stat {
-    font-size: var(--text-tier-1);
-    font-weight: 600;
+    font-size: var(--font-hero);
+    font-weight: var(--weight-semibold);
     letter-spacing: -0.05em;
-    line-height: 0.95;
+    line-height: 0.96;
     color: var(--pocket-hero-num);
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 2px 16px rgba(96, 165, 250, 0.22);
   }
-  .tier1-unit { font-size: 25px; font-weight: 500; letter-spacing: -0.02em; margin-left: 2px; }
+  .tier1-unit { font-size: 24px; font-weight: var(--weight-medium); letter-spacing: -0.02em; margin-left: 2px; }
 
   .pocket-grid {
     display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px;
     padding-top: 14px;
     border-top: 1px solid var(--pocket-divider);
   }
-  .pg-lbl { font-size: 12px; color: var(--pocket-muted); }
+  .pg-lbl { font-size: var(--font-xs); color: var(--pocket-muted); }
   .pg-val {
     margin-top: 2px;
     font-size: 27px;
-    font-weight: 600;
+    font-weight: var(--weight-semibold);
     letter-spacing: -0.035em;
     line-height: 1.1;
     color: var(--pocket-ink);
     font-variant-numeric: tabular-nums;
   }
-  .pg-val small { font-size: 13px; font-weight: 400; color: var(--pocket-muted); margin-left: 3px; }
+  .pg-val small { font-size: var(--font-sm); font-weight: var(--weight-regular); color: var(--pocket-muted); margin-left: 3px; }
 
-  /* Smoked Glass Recessed Mini-Bars */
+  /* Pocket Mini-Bars */
   .pocket-bars {
     display: flex; flex-direction: column; gap: 7px;
     padding-top: 12px;
@@ -474,44 +533,44 @@
   }
   .pb-row {
     display: grid; grid-template-columns: 78px 1fr 58px; align-items: center; gap: 8px;
-    font-size: 12px; font-variant-numeric: tabular-nums;
+    font-size: var(--font-xs); font-variant-numeric: tabular-nums;
   }
-  .pb-name { color: var(--pocket-muted); font-weight: 500; }
-  .pb-row.is-d .pb-name { color: #FFFFFF; font-weight: 600; }
+  .pb-name { color: var(--pocket-muted); font-weight: var(--weight-medium); }
+  .pb-row.is-d .pb-name { color: #FFFFFF; font-weight: var(--weight-semibold); }
   .pb-track {
-    height: 7px; border-radius: 99px;
-    background: rgba(255, 255, 255, 0.09);
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+    height: 7px; border-radius: var(--radius-pill);
+    background: var(--pocket-track-bg);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32);
     overflow: hidden;
   }
-  .pb-fill { height: 100%; border-radius: 99px; }
+  .pb-fill { height: 100%; border-radius: var(--radius-pill); }
   .pb-val {
-    text-align: right; font-family: var(--font-mono); font-size: 12px; color: var(--pocket-muted);
+    text-align: right; font-family: var(--font-mono); font-size: var(--font-xs); color: var(--pocket-muted);
   }
-  .pb-row.is-d .pb-val { color: #FFFFFF; font-weight: 600; }
+  .pb-row.is-d .pb-val { color: #FFFFFF; font-weight: var(--weight-semibold); }
 
-  /* Diagnostic Glass Well inside ㄴ Stem */
+  /* Diagnostic Well inside ㄴ Stem */
   .stem-well {
     display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
     padding: 14px 16px;
-    border-radius: 14px;
-    background: var(--glass-well-bg);
-    border: 1px solid rgba(14, 27, 46, 0.06);
-    box-shadow: inset 0 1px 2px rgba(14, 27, 46, 0.04), 0 1px 0 rgba(255,255,255,0.8);
+    border-radius: var(--radius-md);
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    box-shadow: inset 0 1px 2px rgba(14, 27, 46, 0.035), 0 1px 0 #FFFFFF;
   }
   .sw-num {
-    font-size: 31px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.05;
+    font-size: 31px; font-weight: var(--weight-semibold); letter-spacing: -0.04em; line-height: 1.05;
     font-variant-numeric: tabular-nums;
   }
-  .sw-num.is-bad { color: var(--oos); }
-  .sw-num.is-good { color: var(--hero); }
-  .sw-cap { margin-top: 4px; font-size: 12px; color: var(--ink-2); }
+  .sw-num.is-bad { color: var(--danger); }
+  .sw-num.is-good { color: var(--success); }
+  .sw-cap { margin-top: 4px; font-size: var(--font-xs); color: var(--ink-2); }
 
-  /* Frosted Glass Pill Switcher */
+  /* Crisp Segmented Pill Bar */
   .seg-bar {
     display: inline-flex;
-    background: var(--glass-well-bg);
-    border: 1px solid rgba(14, 27, 46, 0.07);
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
     padding: 3px;
     border-radius: var(--radius-pill);
     gap: 2px;
@@ -522,19 +581,19 @@
     color: var(--ink-2);
     padding: 6px 13px;
     border-radius: var(--radius-pill);
-    font-size: 12.5px; font-weight: 500;
+    font-size: 12.5px; font-weight: var(--weight-medium);
     cursor: pointer; font-family: inherit;
     transition: all var(--dur-fast) var(--ease-out);
   }
   .seg-btn:hover { color: var(--ink-1); }
   .seg-btn.is-active {
-    background: #FFFFFF;
+    background: var(--surface-0);
     color: var(--ink-1);
-    font-weight: 600;
-    box-shadow: 0 1px 4px rgba(14, 27, 46, 0.10), inset 0 1px 0 #FFFFFF;
+    font-weight: var(--weight-semibold);
+    box-shadow: 0 1px 3px rgba(14, 27, 46, 0.10), inset 0 1px 0 #FFFFFF;
   }
 
-  /* 4-Up Frosted Glass Wafer Sub-Tiles */
+  /* 4-Up Crisp Bevel Wafer Sub-Tiles */
   .wfr-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -545,15 +604,15 @@
   .w-tile {
     padding: 10px 10px 8px;
     border-radius: var(--radius-sub);
-    background: var(--glass-tile-bg);
-    border: 1px solid rgba(14, 27, 46, 0.08);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 2px 6px rgba(14, 27, 46, 0.03);
+    background: var(--surface-0);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-xs);
     transition: border-color var(--dur-fast) ease;
   }
   .w-tile.is-d {
-    background: linear-gradient(180deg, rgba(238, 245, 255, 0.92) 0%, rgba(255, 255, 255, 0.85) 100%);
+    background: linear-gradient(180deg, #F2F7FF 0%, #FFFFFF 100%);
     border-color: var(--hero-border);
-    box-shadow: inset 0 1px 0 #FFFFFF, 0 4px 12px -4px rgba(0, 94, 235, 0.14);
+    box-shadow: 0 4px 12px -4px rgba(0, 94, 235, 0.12), inset 0 1px 0 #FFFFFF;
   }
   .wt-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; margin-bottom: 2px; }
   .wt-sel {
@@ -561,79 +620,104 @@
     background: transparent;
     border: none;
     font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
+    font-size: var(--font-sm);
+    font-weight: var(--weight-semibold);
     color: var(--ink-1);
     cursor: pointer;
     padding: 0 12px 0 0;
-    background-image: linear-gradient(45deg, transparent 50%, #74849C 50%), linear-gradient(135deg, #74849C 50%, transparent 50%);
+    background-image: linear-gradient(45deg, transparent 50%, #6B7B94 50%), linear-gradient(135deg, #6B7B94 50%, transparent 50%);
     background-position: calc(100% - 5px) 55%, 100% 55%;
     background-size: 4px 4px, 4px 4px;
     background-repeat: no-repeat;
   }
   .w-tile.is-d .wt-sel { color: var(--hero); }
   .wt-oos { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-3); }
-  .wt-oos.bad { color: var(--oos); font-weight: 600; }
-  .wt-oos.ok { color: var(--hero); font-weight: 600; }
+  .wt-oos.bad { color: var(--danger); font-weight: var(--weight-semibold); }
+  .wt-oos.ok { color: var(--success); font-weight: var(--weight-semibold); }
   .wt-val {
-    font-size: 18px; font-weight: 600; letter-spacing: -0.025em; color: var(--ink-1);
+    font-size: 18px; font-weight: var(--weight-semibold); letter-spacing: -0.025em; color: var(--ink-1);
     font-variant-numeric: tabular-nums; margin-bottom: 4px;
   }
-  .wt-val small { font-size: 11.5px; font-weight: 400; color: var(--ink-3); margin-left: 2px; }
+  .wt-val small { font-size: 11.5px; font-weight: var(--weight-regular); color: var(--ink-3); margin-left: 2px; }
 
   /* Summary Table inside ㄴ Base */
   .base-head {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px;
     padding-top: 8px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--border-subtle);
     margin-bottom: 12px;
   }
   .tbl-wrap { overflow-x: auto; }
   table.s-tbl {
-    width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums;
+    width: 100%; border-collapse: collapse; font-size: var(--font-sm); font-variant-numeric: tabular-nums;
   }
   table.s-tbl th {
-    text-align: left; padding: 8px 12px;
-    font-size: 11.5px; font-weight: 500; color: var(--ink-3);
+    text-align: left;
+    padding: 9px var(--table-cell-px);
+    font-size: var(--font-xs);
+    font-weight: var(--weight-medium);
+    color: var(--ink-3);
+    background: var(--table-head-bg);
+    border-top: 1px solid var(--border-subtle);
     border-bottom: 1.2px solid var(--ink-1);
     white-space: nowrap;
   }
   table.s-tbl td {
-    padding: 11px 12px;
-    border-bottom: 1px solid var(--line);
+    padding: var(--table-cell-py) var(--table-cell-px);
+    border-bottom: 1px solid var(--border-subtle);
     color: var(--ink-1);
     white-space: nowrap;
   }
+  table.s-tbl tbody tr:hover { background: var(--table-row-hover); }
   table.s-tbl tbody tr:last-child td { border-bottom: none; }
   table.s-tbl tbody tr.is-d {
     background: var(--hero-soft);
   }
-  table.s-tbl tbody tr.is-d td { font-weight: 600; }
+  table.s-tbl tbody tr.is-d td { font-weight: var(--weight-semibold); }
   table.s-tbl .num {
-    text-align: right; font-family: var(--font-mono); font-size: 13px;
+    text-align: right; font-family: var(--font-mono); font-size: var(--font-sm);
   }
-  .sd-sub { color: var(--ink-3); font-size: 11.5px; font-weight: 400; margin-left: 4px; }
+  .sd-sub { color: var(--ink-3); font-size: 11.5px; font-weight: var(--weight-regular); margin-left: 4px; }
 
   .foot-contract {
     margin-top: 14px;
     padding-top: 10px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--border-subtle);
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px;
     font-size: 11.5px; color: var(--ink-3);
   }
+
+  /* Standard Modular Dashboard Cards & Status Badges (for scaling beyond ㄱ·ㄴ) */
+  .mod-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--grid-gap-md);
+  }
+  .mod-card {
+    background: var(--card-bevel-bg);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: var(--space-5) var(--space-6);
+  }
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: var(--font-mono); font-size: var(--font-2xs); font-weight: var(--weight-semibold);
+    padding: 2px 8px; border-radius: var(--radius-pill); border: 1px solid transparent;
+  }
+  .status-badge.is-pass { color: var(--success); background: var(--success-soft); border-color: var(--success-border); }
+  .status-badge.is-warn { color: var(--warning); background: var(--warning-soft); border-color: var(--warning-border); }
+  .status-badge.is-fail { color: var(--danger); background: var(--danger-soft); border-color: var(--danger-border); }
+  .status-badge.is-info { color: var(--info); background: var(--info-soft); border-color: var(--info-border); }
 
   svg.c-svg { width: 100%; height: auto; display: block; overflow: visible; }
   .die-c { cursor: pointer; transition: opacity 80ms ease; }
   .die-c:hover { opacity: 0.72; }
 
-  /* =====================================================================
-     PRINT / PDF MEDIA RULES
-     ===================================================================== */
   @media print {
     @page { size: A4 landscape; margin: 10mm; }
-    .glass-toolbar, .exit-clean { display: none !important; }
     .stage-shell { padding: 0; background: #FFFFFF !important; }
-    .hull-frost { display: none; }
+    .inline-filters { display: none !important; }
     .gamma-pocket {
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
@@ -643,61 +727,24 @@
 </head>
 <body>
 
-<div class="stage-shell" id="stageShell">
-  <!-- FLOATING GLASS UTILITY BAR -->
-  <nav class="glass-toolbar" aria-label="보고서 필터 및 도구">
-    <div class="tb-group">
-      <span class="tb-brand">SWISS CONTRAST POCKET · GLASS v1.0</span>
-      <label class="tb-label">Lot
-        <select class="tb-select" id="selLot">
-          <option value="ALL">모든 Lot</option>
-          <option value="DEMO-L01">DEMO-L01</option>
-          <option value="DEMO-L02">DEMO-L02</option>
-        </select>
-      </label>
-      <label class="tb-label">Chamber
-        <select class="tb-select" id="selChamber">
-          <option value="ALL">모든 Chamber</option>
-          <option value="CH-A">CH-A</option>
-          <option value="CH-B">CH-B</option>
-        </select>
-      </label>
-    </div>
-
-    <div class="tb-group">
-      <button class="tb-btn" id="btnWhite" type="button">PPT · Confluence 흰 바탕</button>
-      <button class="tb-btn" id="btnClean" type="button">클린 캡처 뷰 (ESC)</button>
-      <button class="tb-btn" id="btnPrint" type="button">인쇄 / PDF</button>
-      <button class="tb-btn is-primary" id="btnCsv" type="button">CSV 내보내기</button>
-    </div>
-  </nav>
-
-  <button class="exit-clean" id="btnExitClean" type="button">✕ 캡처 뷰 닫기 (ESC)</button>
-
+<div class="stage-shell">
   <main class="board">
     <!-- =================================================================
-         ZONE 1: ㄱ (GAMMA) FROSTED GLASS POLYGON + SMOKED SAPPHIRE POCKET
+         ZONE 1: ㄱ (GAMMA) CRISP BEVEL POLYGON + SMOKED SAPPHIRE POCKET
          ================================================================= -->
     <section class="zone-gamma" id="zoneGamma" aria-label="핵심 성과 및 2D 공정 안전창">
-      <div class="hull-frost" id="frostGamma"></div>
       <svg class="hull-svg" id="svgGamma" aria-hidden="true">
         <defs>
           <linearGradient id="hullFillG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="rgba(255,255,255,0.94)" />
-            <stop offset="55%" stop-color="rgba(252,253,255,0.88)" />
-            <stop offset="100%" stop-color="rgba(246,249,254,0.83)" />
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="100%" stop-color="#F7F9FC" />
           </linearGradient>
-          <linearGradient id="hullSpecG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="rgba(255,255,255,0.98)" />
-            <stop offset="100%" stop-color="rgba(255,255,255,0.45)" />
-          </linearGradient>
-          <filter id="glassDropG" x="-8%" y="-8%" width="116%" height="118%">
-            <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="rgba(14,27,46,0.04)" />
-            <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="rgba(14,27,46,0.07)" />
+          <filter id="crispDropG" x="-4%" y="-4%" width="108%" height="112%">
+            <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="rgba(14,27,46,0.045)" />
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="rgba(14,27,46,0.055)" />
           </filter>
         </defs>
-        <path id="pathGammaFill" fill="url(#hullFillG)" stroke="rgba(14,27,46,0.11)" stroke-width="1.2" filter="url(#glassDropG)" />
-        <path id="pathGammaSpec" fill="none" stroke="url(#hullSpecG)" stroke-width="1.5" />
+        <path id="pathGammaFill" fill="url(#hullFillG)" stroke="#CBD5E1" stroke-width="1.25" filter="url(#crispDropG)" />
       </svg>
 
       <!-- Top Arm of ㄱ (Cols 1-12) -->
@@ -710,9 +757,21 @@
           <h1 class="h1-main">Preclean × Capping 복합 공정 평가</h1>
           <p class="lead-line" id="leadSummary"><strong>Split D</strong> 적용 시 접촉저항 18.2% 절감 및 전 측정 영역 두께·저항 동시 규격 통과</p>
         </div>
-        <div class="t-micro" style="text-align:right;" id="scopeMeta">
-          <div>모든 Lot · 모든 Chamber</div>
-          <div style="margin-top:2px;color:var(--ink-2);">4 Splits · 24 Wafers · 1,176 Sites</div>
+
+        <div class="header-right">
+          <div class="inline-filters" aria-label="범위 필터">
+            <select class="mini-select" id="selLot" aria-label="Lot 선택">
+              <option value="ALL">모든 Lot</option>
+              <option value="DEMO-L01">DEMO-L01</option>
+              <option value="DEMO-L02">DEMO-L02</option>
+            </select>
+            <select class="mini-select" id="selChamber" aria-label="Chamber 선택">
+              <option value="ALL">모든 Chamber</option>
+              <option value="CH-A">CH-A</option>
+              <option value="CH-B">CH-B</option>
+            </select>
+          </div>
+          <div class="t-micro" id="scopeMeta">4 Splits · 24 Wafers · 1,176 Sites</div>
         </div>
       </header>
 
@@ -728,7 +787,7 @@
         <div id="windowPlot"></div>
       </div>
 
-      <!-- Interlocked Smoked Sapphire-Navy Contrast Glass Pocket (Cols 8-12) -->
+      <!-- Interlocked Smoked Sapphire Contrast Pocket (Cols 8-12) -->
       <aside class="gamma-pocket" aria-label="Split D 핵심 성과 포켓">
         <div>
           <div class="t-micro" style="color:var(--pocket-muted);margin-bottom:6px;">OPTIMAL · SPLIT D (VS BASELINE A)</div>
@@ -757,28 +816,21 @@
     </section>
 
     <!-- =================================================================
-         ZONE 2: ㄴ (NI-EUN) FROSTED GLASS POLYGON + 4-UP WAFER CUTOUT
+         ZONE 2: ㄴ (NI-EUN) CRISP BEVEL POLYGON + 4-UP WAFER CUTOUT
          ================================================================= -->
     <section class="zone-nieun" id="zoneNieun" aria-label="300mm 공간 분포 및 정량 요약표">
-      <div class="hull-frost" id="frostNieun"></div>
       <svg class="hull-svg" id="svgNieun" aria-hidden="true">
         <defs>
           <linearGradient id="hullFillN" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="rgba(255,255,255,0.94)" />
-            <stop offset="55%" stop-color="rgba(252,253,255,0.88)" />
-            <stop offset="100%" stop-color="rgba(246,249,254,0.83)" />
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="100%" stop-color="#F7F9FC" />
           </linearGradient>
-          <linearGradient id="hullSpecN" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="rgba(255,255,255,0.98)" />
-            <stop offset="100%" stop-color="rgba(255,255,255,0.45)" />
-          </linearGradient>
-          <filter id="glassDropN" x="-8%" y="-8%" width="116%" height="118%">
-            <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="rgba(14,27,46,0.04)" />
-            <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="rgba(14,27,46,0.07)" />
+          <filter id="crispDropN" x="-4%" y="-4%" width="108%" height="112%">
+            <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="rgba(14,27,46,0.045)" />
+            <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="rgba(14,27,46,0.055)" />
           </filter>
         </defs>
-        <path id="pathNieunFill" fill="url(#hullFillN)" stroke="rgba(14,27,46,0.11)" stroke-width="1.2" filter="url(#glassDropN)" />
-        <path id="pathNieunSpec" fill="none" stroke="url(#hullSpecN)" stroke-width="1.5" />
+        <path id="pathNieunFill" fill="url(#hullFillN)" stroke="#CBD5E1" stroke-width="1.25" filter="url(#crispDropN)" />
       </svg>
 
       <!-- Upper-Left Stem of ㄴ (Cols 1-4) -->
@@ -810,7 +862,7 @@
         </div>
       </div>
 
-      <!-- Interlocked Frosted Glass 4-Up Wafer Cutout (Cols 5-12) -->
+      <!-- Interlocked Crisp Bevel 4-Up Wafer Cutout (Cols 5-12) -->
       <div class="nieun-cutout">
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
           <span style="font-size:14px;font-weight:600;color:var(--ink-1);">300mm Split별 Wafer 공간 분포 &amp; Center→Edge 반경 곡선</span>
@@ -823,7 +875,7 @@
       <div class="nieun-base" id="nieunBase">
         <div class="base-head">
           <h2 class="h2-sec">Split별 정량 계측 요약표</h2>
-          <span class="t-micro" id="tableScopeNote">평균 ± σ_site (pooled ddof=1 · 규격 경계 포함)</span>
+          <span class="t-micro">평균 ± σ_site (pooled ddof=1 · 규격 경계 포함)</span>
         </div>
 
         <div class="tbl-wrap">
@@ -848,7 +900,7 @@
 
         <footer class="foot-contract">
           <span>※ 가상 공정 데이터(seed 261021) 기반 디자인 레퍼런스 · 실제 공정 사양·수율 아님 · 미측정 좌표 보간 없음</span>
-          <span>Swiss Contrast Pocket (Subtle Glass v1.0) · 외부 네트워크 요청 0건</span>
+          <span>Swiss Contrast Pocket (Crisp Bevel v1.1 · 171 Tokens)</span>
         </footer>
       </div>
     </section>
@@ -858,15 +910,13 @@
 <script id="report-data" type="application/json">{"schemaVersion":1,"synthetic":true,"seed":261021,"created":"2026-10-21","splits":[{"id":"A","name":"Baseline","condition":"기준 조건"},{"id":"B","name":"Preclean","condition":"Preclean 조건 변경"},{"id":"C","name":"Capping","condition":"Capping 조건 변경"},{"id":"D","name":"Combined","condition":"Preclean + Capping 변경"}],"metrics":{"thickness":{"name":"Thickness","label":"Cap thickness","unit":"nm","decimals":3,"lsl":4.5,"target":5.0,"usl":5.5,"domain":[4.4,5.8],"ticks":[4.4,4.6,4.8,5.0,5.2,5.4,5.6,5.8]},"cd":{"name":"CD","label":"Contact CD","unit":"nm","decimals":3,"lsl":13.0,"target":14.0,"usl":15.0,"domain":[12.8,15.2],"ticks":[13,13.5,14,14.5,15]},"rc":{"name":"Rc","label":"Contact resistance","unit":"Ω","decimals":1,"lsl":null,"target":null,"usl":150.0,"domain":[95,175],"ticks":[100,115,130,145,160,175]}},"wafers":[{"id":"A-01","split":"A","lot":"DEMO-L01","chamber":"CH-A","order":1,"sites":[{"id":"S01","x":0,"y":-4,"thickness":4.868,"cd":13.827,"rc":139.01},{"id":"S02","x":-2,"y":-3,"thickness":5.103,"cd":14.234,"rc":150.63},{"id":"S03","x":-1,"y":-3,"thickness":5.053,"cd":14.027,"rc":152.01},{"id":"S04","x":0,"y":-3,"thickness":4.9,"cd":13.961,"rc":148.43},{"id":"S05","x":1,"y":-3,"thickness":5.001,"cd":13.934,"rc":143.54},{"id":"S06","x":2,"y":-3,"thickness":4.912,"cd":13.969,"rc":135.01},{"id":"S07","x":-3,"y":-2,"thickness":5.175,"cd":13.995,"rc":148.48},{"id":"S08","x":-2,"y":-2,"thickness":4.9,"cd":14.145,"rc":147.04},{"id":"S09","x":-1,"y":-2,"thickness":5.073,"cd":14.016,"rc":141.19},{"id":"S10","x":0,"y":-2,"thickness":4.809,"cd":13.909,"rc":136.22},{"id":"S11","x":1,"y":-2,"thickness":5.004,"cd":14.174,"rc":127.51},{"id":"S12","x":2,"y":-2,"thickness":4.918,"cd":14.264,"rc":136.99},{"id":"S13","x":3,"y":-2,"thickness":4.966,"cd":14.135,"rc":143.75},{"id":"S14","x":-3,"y":-1,"thickness":4.917,"cd":14.032,"rc":143.65},{"id":"S15","x":-2,"y":-1,"thickness":4.744,"cd":13.988,"rc":142.49},{"id":"S16","x":-1,"y":-1,"thickness":4.947,"cd":14.069,"rc":144.2},{"id":"S17","x":0,"y":-1,"thickness":4.978,"cd":13.952,"rc":153.68},{"id":"S18","x":1,"y":-1,"thickness":4.91,"cd":14.127,"rc":124.88},{"id":"S19","x":2,"y":-1,"thickness":5.005,"cd":14.099,"rc":142.38},{"id":"S20","x":3,"y":-1,"thickness":5.056,"cd":14.19,"rc":141.37},{"id":"S21","x":-4,"y":0,"thickness":4.977,"cd":13.863,"rc":135.57},{"id":"S22","x":-3,"y":0,"thickness":4.853,"cd":14.179,"rc":128.03},{"id":"S23","x":-2,"y":0,"thickness":4.83,"cd":13.926,"rc":130.88},{"id":"S24","x":-1,"y":0,"thickness":4.942,"cd":14.04,"rc":128.61},{"id":"S25","x":0,"y":0,"thickness":4.81,"cd":13.904,"rc":139.67},{"id":"S26","x":1,"y":0,"thickness":4.846,"cd":13.943,"rc":140.89},{"id":"S27","x":2,"y":0,"thickness":5.048,"cd":14.059,"rc":133.09},{"id":"S28","x":3,"y":0,"thickness":5.014,"cd":14.297,"rc":150.31},{"id":"S29","x":4,"y":0,"thickness":5.146,"cd":14.11,"rc":137.13},{"id":"S30","x":-3,"y":1,"thickness":5.015,"cd":13.945,"rc":144.45},{"id":"S31","x":-2,"y":1,"thickness":5.084,"cd":13.811,"rc":143.81},{"id":"S32","x":-1,"y":1,"thickness":5.137,"cd":14.267,"rc":133.87},{"id":"S33","x":0,"y":1,"thickness":4.822,"cd":14.024,"rc":132.25},{"id":"S34","x":1,"y":1,"thickness":4.944,"cd":14.04,"rc":144.85},{"id":"S35","x":2,"y":1,"thickness":4.815,"cd":14.337,"rc":152.81},{"id":"S36","x":3,"y":1,"thickness":4.936,"cd":14.281,"rc":149.41},{"id":"S37","x":-3,"y":2,"thickness":4.942,"cd":13.876,"rc":139.91},{"id":"S38","x":-2,"y":2,"thickness":5.002,"cd":13.96,"rc":132.62},{"id":"S39","x":-1,"y":2,"thickness":4.867,"cd":13.956,"rc":139.67},{"id":"S40","x":0,"y":2,"thickness":4.969,"cd":14.171,"rc":146.06},{"id":"S41","x":1,"y":2,"thickness":4.814,"cd":14.047,"rc":146.51},{"id":"S42","x":2,"y":2,"thickness":4.983,"cd":14.158,"rc":151.81},{"id":"S43","x":3,"y":2,"thickness":5.176,"cd":14.109,"rc":124.98},{"id":"S44","x":-2,"y":3,"thickness":4.948,"cd":14.1,"rc":143.62},{"id":"S45","x":-1,"y":3,"thickness":5.043,"cd":13.908,"rc":145.53},{"id":"S46","x":0,"y":3,"thickness":4.924,"cd":14.085,"rc":129.55},{"id":"S47","x":1,"y":3,"thickness":4.937,"cd":14.037,"rc":140.49},{"id":"S48","x":2,"y":3,"thickness":4.809,"cd":14.005,"rc":143.8},{"id":"S49","x":0,"y":4,"thickness":4.968,"cd":14.088,"rc":143.29}]},{"id":"A-02","split":"A","lot":"DEMO-L01","chamber":"CH-B","order":2,"sites":[{"id":"S01","x":0,"y":-4,"thickness":4.991,"cd":14.019,"rc":156.32},{"id":"S02","x":-2,"y":-3,"thickness":4.925,"cd":13.828,"rc":150.09},{"id":"S03","x":-1,"y":-3,"thickness":5.125,"cd":14.115,"rc":141.54},{"id":"S04","x":0,"y":-3,"thickness":5.151,"cd":13.828,"rc":151.3},{"id":"S05","x":1,"y":-3,"thickness":5.177,"cd":14.036,"rc":150.47},{"id":"S06","x":2,"y":-3,"thickness":5.043,"cd":14.229,"rc":168.75},{"id":"S07","x":-3,"y":-2,"thickness":4.937,"cd":13.835,"rc":145.25},{"id":"S08","x":-2,"y":-2,"thickness":5.009,"cd":13.995,"rc":139.99},{"id":"S09","x":-1,"y":-2,"thickness":4.851,"cd":14.158,"rc":154.34},{"id":"S10","x":0,"y":-2,"thickness":5.108,"cd":13.942,"rc":147.5},{"id":"S11","x":1,"y":-2,"thickness":5.019,"cd":14.161,"rc":156.19},{"id":"S12","x":2,"y":-2,"thickness":5.156,"cd":14.317,"rc":153.98},{"id":"S13","x":3,"y":-2,"thickness":5.172,"cd":13.983,"rc":142.57},{"id":"S14","x":-3,"y":-1,"thickness":4.96,"cd":13.951,"rc":157.17},{"id":"S15","x":-2,"y":-1,"thickness":4.997,"cd":13.854,"rc":143.51},{"id":"S16","x":-1,"y":-1,"thickness":4.844,"cd":13.981,"rc":148.54},{"id":"S17","x":0,"y":-1,"thickness":4.873,"cd":14.216,"rc":155.92},{"id":"S18","x":1,"y":-1,"thickness":5.071,"cd":14.13,"rc":147.03},{"id":"S19","x":2,"y":-1,"thickness":4.922,"cd":14.11,"rc":146.19},{"id":"S20","x":3,"y":-1,"thickness":4.985,"cd":14.174,"rc":144.29},{"id":"S21","x":-4,"y":0,"thickness":5.021,"cd":14.072,"rc":152.76},{"id":"S22","x":-3,"y":0,"thickness":5.087,"cd":14.034,"rc":148.21},{"id":"S23","x":-2,"y":0,"thickness":5.275,"cd":13.79,"rc":151.92},{"id":"S24","x":-1,"y":0,"thickness":4.86,"cd":14.187,"rc":146.74},{"id":"S25","x":0,"y":0,"thickness":5.231,"cd":13.962,"rc":148.1},{"id":"S26","x":1,"y":0,"thickness":4.904,"cd":14.078,"rc":137.89},{"id":"S27","x":2,"y":0,"thickness":5.118,"cd":14.285,"rc":144.19},{"id":"S28","x":3,"y":0,"thickness":5.105,"cd":14.078,"rc":144.62},{"id":"S29","x":4,"y":0,"thickness":5.063,"cd":14.15,"rc":153.79},{"id":"S30","x":-3,"y":1,"thickness":4.829,"cd":14.027,"rc":141.69},{"id":"S31","x":-2,"y":1,"thickness":4.965,"cd":14.016,"rc":146.33},{"id":"S32","x":-1,"y":1,"thickness":4.983,"cd":14.096,"rc":152.07},{"id":"S33","x":0,"y":1,"thickness":5.059,"cd":13.941,"rc":139.63},{"id":"S34","x":1,"y":1,"thickness":5.022,"cd":13.935,"rc":132.35},{"id":"S35","x":2,"y":1,"thickness":5.166,"cd":14.027,"rc":155.58},{"id":"S36","x":3,"y":1,"thickness":5.141,"cd":14.178,"rc":144.28},{"id":"S37","x":-3,"y":2,"thickness":5.097,"cd":13.779,"rc":152.25},{"id":"S38","x":-2,"y":2,"thickness":5.156,"cd":14.019,"rc":135.24},{"id":"S39","x":-1,"y":2,"thickness":5.095,"cd":14.032,"rc":135.81},{"id":"S40","x":0,"y":2,"thickness":4.888,"cd":13.807,"rc":148.54},{"id":"S41","x":1,"y":2,"thickness":5.013,"cd":14.109,"rc":147.82},{"id":"S42","x":2,"y":2,"thickness":5.092,"cd":13.887,"rc":152.68},{"id":"S43","x":3,"y":2,"thickness":5.032,"cd":14.1,"rc":140.45},{"id":"S44","x":-2,"y":3,"thickness":4.998,"cd":14.081,"rc":148.69},{"id":"S45","x":-1,"y":3,"thickness":4.863,"cd":13.832,"rc":144.2},{"id":"S46","x":0,"y":3,"thickness":4.944,"cd":14.058,"rc":154.14},{"id":"S47","x":1,"y":3,"thickness":5.016,"cd":13.994,"rc":143.04},{"id":"S48","x":2,"y":3,"thickness":5.226,"cd":14.11,"rc":149.98},{"id":"S49","x":0,"y":4,"thickness":5.155,"cd":14.03,"rc":159.5}]},{"id":"A-03","split":"A","lot":"DEMO-L01","chamber":"CH-A","order":3,"sites":[{"id":"S01","x":0,"y":-4,"thickness":4.821,"cd":14.137,"rc":153.61},{"id":"S02","x":-2,"y":-3,"thickness":4.985,"cd":13.83,"rc":138.64},{"id":"S03","x":-1,"y":-3,"thickness":5.003,"cd":14.185,"rc":138.71},{"id":"S04","x":0,"y":-3,"thickness":5.057,"cd":14.082,"rc":148.85},{"id":"S05","x":1,"y":-3,"thickness":4.947,"cd":14.331,"rc":140.89},{"id":"S06","x":2,"y":-3,"thickness":5.18,"cd":14.134,"rc":123.75},{"id":"S07","x":-3,"y":-2,"thickness":4.818,"cd":13.866,"rc":133.42},{"id":"S08","x":-2,"y":-2,"thickness":4.864,"cd":14.065,"rc":149.99},{"id":"S09","x":-1,"y":-2,"thickness":4.974,"cd":14.11,"rc":146.83},{"id":"S10","x":0,"y":-2,"thickness":4.908,"cd":14.19,"rc":162.76},{"id":"S11","x":1,"y":-2,"thickness":4.866,"cd":13.854,"rc":147.96},{"id":"S12","x":2,"y":-2,"thickness":5.035,"cd":14.2,"rc":150.62},{"id":"S13","x":3,"y":-2,"thickness":5.166,"cd":14.264,"rc":166.77},{"id":"S14","x":-3,"y":-1,"thickness":4.871,"cd":14.046,"rc":148.2},{"id":"S15","x":-2,"y":-1,"thickness":4.919,"cd":14.025,"rc":141.67},{"id":"S16","x":-1,"y":-1,"thickness":4.951,"cd":13.776,"rc":139.47},{"id":"S17","x":0,"y":-1,"thickness":5.073,"cd":14.135,"rc":150.37},{"id":"S18","x":1,"y":-1,"thickness":4.806,"cd":14.307,"rc":159.73},{"id":"S19","x":2,"y":-1,"thickness":4.855,"cd":14.355,"rc":136.64},{"id":"S20","x":3,"y":-1,"thickness":4.908,"cd":14.138,"rc":151.01},{"id":"S21","x":-4,"y":0,"thickness":5.058,"cd":13.965,"rc":136.47},{"id":"S22","x":-3,"y":0,"thickness":4.919,"cd":13.998,"rc":143.5},{"id":"S23","x":-2,"y":0,"thickness":5.003,"cd":14.125,"rc":151.91},{"id":"S24","x":-1,"y":0,"thickness":4.909,"cd":14.231,"rc":150.0},{"id":"S25","x":0,"y":0,"thickness":5.034,"cd":14.331,"rc":143.17},{"id":"S26","x":1,"y":0,"thickness":5.171,"cd":14.081,"rc":146.0},{"id":"S27","x":2,"y":0,"thickness":4.986,"cd":14.115,"rc":136.97},{"id":"S28","x":3,"y":0,"thickness":5.207,"cd":14.092,"rc":142.97},{"id":"S29","x":4,"y":0,"thickness":4.973,"cd":14.36,"rc":141.83},{"id":"S30","x":-3,"y":1,"thickness":4.935,"cd":13.905,"rc":144.33},{"id":"S31","x":-2,"y":1,"thickness":5.097,"cd":14.084,"rc":150.3},{"id":"S32","x":-1,"y":1,"thickness":4.846,"cd":14.177,"rc":150.01},{"id":"S33","x":0,"y":1,"thickness":5.043,"cd":14.08,"rc":141.75},{"id":"S34","x":1,"y":1,"thickness":4.932,"cd":14.0,"rc":141.45},{"id":"S35","x":2,"y":1,"thickness":5.042,"cd":14.055,"rc":157.03},{"id":"S36","x":3,"y":1,"thickness":4.997,"cd":14.231,"rc":143.91},{"id":"S37","x":-3,"y":2,"thickness":4.954,"cd":13.956,"rc":146.0},{"id":"S38","x":-2,"y":2,"thickness":5.067,"cd":14.008,"rc":147.66},{"id":"S39","x":-1,"y":2,"thickness":4.987,"cd":14.209,"rc":148.96},{"id":"S40","x":0,"y":2,"thickness":5.018,"cd":14.125,"rc":140.24},{"id":"S41","x":1,"y":2,"thickness":5.024,"cd":14.18,"rc":140.09},{"id":"S42","x":2,"y":2,"thickness":4.88,"cd":14.084,"rc":143.46},{"id":"S43","x":3,"y":2,"thickness":5.102,"cd":14.267,"rc":165.05},{"id":"S44","x":-2,"y":3,"thickness":5.044,"cd":13.872,"rc":140.23},{"id":"S45","x":-1,"y":3,"thickness":4.943,"cd":14.126,"rc":160.59},{"id":"S46","x":0,"y":3,"thickness":4.998,"cd":14.004,"rc":136.71},{"id":"S47","x":1,"y":3,"thickness":5.008,"cd":14.1,"rc":152.26},{"id":"S48","x":2,"y":3,"thickness":5.02,"cd":14.167,"rc":142.31},{"id":"S49","x":0,"y":4,"thickness":4.978,"cd":13.862,"rc":158.72}]},{"id":"A-04","split":"A","lot":"DEMO-L02","chamber":"CH-B","order":4,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.207,"cd":14.205,"rc":150.66},{"id":"S02","x":-2,"y":-3,"thickness":5.049,"cd":14.139,"rc":149.64},{"id":"S03","x":-1,"y":-3,"thickness":5.133,"cd":14.255,"rc":157.21},{"id":"S04","x":0,"y":-3,"thickness":5.154,"cd":13.779,"rc":139.41},{"id":"S05","x":1,"y":-3,"thickness":5.074,"cd":13.966,"rc":145.21},{"id":"S06","x":2,"y":-3,"thickness":5.174,"cd":14.042,"rc":155.37},{"id":"S07","x":-3,"y":-2,"thickness":4.949,"cd":14.008,"rc":145.67},{"id":"S08","x":-2,"y":-2,"thickness":5.031,"cd":14.023,"rc":147.48},{"id":"S09","x":-1,"y":-2,"thickness":4.95,"cd":14.094,"rc":133.21},{"id":"S10","x":0,"y":-2,"thickness":5.0,"cd":13.954,"rc":157.4},{"id":"S11","x":1,"y":-2,"thickness":5.012,"cd":14.059,"rc":156.22},{"id":"S12","x":2,"y":-2,"thickness":5.13,"cd":13.998,"rc":138.54},{"id":"S13","x":3,"y":-2,"thickness":5.111,"cd":14.24,"rc":145.77},{"id":"S14","x":-3,"y":-1,"thickness":5.127,"cd":13.854,"rc":153.73},{"id":"S15","x":-2,"y":-1,"thickness":5.102,"cd":13.926,"rc":150.66},{"id":"S16","x":-1,"y":-1,"thickness":4.865,"cd":14.126,"rc":162.42},{"id":"S17","x":0,"y":-1,"thickness":4.946,"cd":13.981,"rc":168.15},{"id":"S18","x":1,"y":-1,"thickness":5.149,"cd":14.11,"rc":147.2},{"id":"S19","x":2,"y":-1,"thickness":4.996,"cd":14.219,"rc":172.35},{"id":"S20","x":3,"y":-1,"thickness":5.075,"cd":14.237,"rc":145.12},{"id":"S21","x":-4,"y":0,"thickness":5.176,"cd":13.944,"rc":133.12},{"id":"S22","x":-3,"y":0,"thickness":5.148,"cd":13.981,"rc":151.84},{"id":"S23","x":-2,"y":0,"thickness":4.987,"cd":13.972,"rc":146.04},{"id":"S24","x":-1,"y":0,"thickness":4.921,"cd":14.299,"rc":156.26},{"id":"S25","x":0,"y":0,"thickness":5.115,"cd":14.069,"rc":162.63},{"id":"S26","x":1,"y":0,"thickness":5.048,"cd":14.206,"rc":152.1},{"id":"S27","x":2,"y":0,"thickness":5.045,"cd":14.143,"rc":160.81},{"id":"S28","x":3,"y":0,"thickness":5.375,"cd":14.117,"rc":151.37},{"id":"S29","x":4,"y":0,"thickness":4.984,"cd":14.044,"rc":145.58},{"id":"S30","x":-3,"y":1,"thickness":4.817,"cd":14.058,"rc":150.49},{"id":"S31","x":-2,"y":1,"thickness":5.085,"cd":13.916,"rc":142.17},{"id":"S32","x":-1,"y":1,"thickness":5.125,"cd":13.987,"rc":152.96},{"id":"S33","x":0,"y":1,"thickness":4.955,"cd":14.07,"rc":159.47},{"id":"S34","x":1,"y":1,"thickness":5.014,"cd":13.935,"rc":151.1},{"id":"S35","x":2,"y":1,"thickness":4.93,"cd":14.108,"rc":145.28},{"id":"S36","x":3,"y":1,"thickness":5.173,"cd":14.193,"rc":144.0},{"id":"S37","x":-3,"y":2,"thickness":5.144,"cd":14.116,"rc":147.19},{"id":"S38","x":-2,"y":2,"thickness":4.949,"cd":14.018,"rc":135.78},{"id":"S39","x":-1,"y":2,"thickness":5.068,"cd":13.913,"rc":162.24},{"id":"S40","x":0,"y":2,"thickness":5.087,"cd":13.989,"rc":158.21},{"id":"S41","x":1,"y":2,"thickness":5.123,"cd":14.212,"rc":156.83},{"id":"S42","x":2,"y":2,"thickness":4.937,"cd":14.039,"rc":159.13},{"id":"S43","x":3,"y":2,"thickness":5.263,"cd":14.054,"rc":137.89},{"id":"S44","x":-2,"y":3,"thickness":4.964,"cd":13.937,"rc":149.64},{"id":"S45","x":-1,"y":3,"thickness":5.144,"cd":13.865,"rc":139.25},{"id":"S46","x":0,"y":3,"thickness":5.091,"cd":14.14,"rc":150.44},{"id":"S47","x":1,"y":3,"thickness":5.091,"cd":14.164,"rc":145.78},{"id":"S48","x":2,"y":3,"thickness":5.104,"cd":14.212,"rc":158.31},{"id":"S49","x":0,"y":4,"thickness":4.942,"cd":14.067,"rc":138.53}]},{"id":"A-05","split":"A","lot":"DEMO-L02","chamber":"CH-A","order":5,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.042,"cd":14.081,"rc":158.62},{"id":"S02","x":-2,"y":-3,"thickness":5.0,"cd":13.96,"rc":147.97},{"id":"S03","x":-1,"y":-3,"thickness":5.006,"cd":14.347,"rc":136.11},{"id":"S04","x":0,"y":-3,"thickness":5.056,"cd":13.943,"rc":147.35},{"id":"S05","x":1,"y":-3,"thickness":4.989,"cd":14.271,"rc":146.62},{"id":"S06","x":2,"y":-3,"thickness":4.96,"cd":14.071,"rc":153.74},{"id":"S07","x":-3,"y":-2,"thickness":5.124,"cd":13.9,"rc":149.91},{"id":"S08","x":-2,"y":-2,"thickness":4.826,"cd":13.764,"rc":135.51},{"id":"S09","x":-1,"y":-2,"thickness":4.97,"cd":14.095,"rc":137.45},{"id":"S10","x":0,"y":-2,"thickness":4.987,"cd":14.264,"rc":149.02},{"id":"S11","x":1,"y":-2,"thickness":5.171,"cd":14.051,"rc":158.78},{"id":"S12","x":2,"y":-2,"thickness":5.021,"cd":13.937,"rc":130.8},{"id":"S13","x":3,"y":-2,"thickness":4.91,"cd":14.201,"rc":132.49},{"id":"S14","x":-3,"y":-1,"thickness":4.957,"cd":13.974,"rc":159.48},{"id":"S15","x":-2,"y":-1,"thickness":4.997,"cd":14.125,"rc":150.13},{"id":"S16","x":-1,"y":-1,"thickness":4.914,"cd":13.853,"rc":143.86},{"id":"S17","x":0,"y":-1,"thickness":4.995,"cd":14.2,"rc":151.91},{"id":"S18","x":1,"y":-1,"thickness":5.095,"cd":14.223,"rc":138.83},{"id":"S19","x":2,"y":-1,"thickness":5.072,"cd":14.049,"rc":142.14},{"id":"S20","x":3,"y":-1,"thickness":5.09,"cd":14.157,"rc":135.23},{"id":"S21","x":-4,"y":0,"thickness":5.01,"cd":14.026,"rc":149.75},{"id":"S22","x":-3,"y":0,"thickness":5.05,"cd":13.837,"rc":149.36},{"id":"S23","x":-2,"y":0,"thickness":4.904,"cd":13.934,"rc":139.0},{"id":"S24","x":-1,"y":0,"thickness":4.944,"cd":13.966,"rc":137.29},{"id":"S25","x":0,"y":0,"thickness":4.927,"cd":14.176,"rc":144.99},{"id":"S26","x":1,"y":0,"thickness":5.173,"cd":14.256,"rc":144.51},{"id":"S27","x":2,"y":0,"thickness":5.083,"cd":14.101,"rc":127.83},{"id":"S28","x":3,"y":0,"thickness":5.044,"cd":14.257,"rc":148.4},{"id":"S29","x":4,"y":0,"thickness":4.994,"cd":14.113,"rc":154.16},{"id":"S30","x":-3,"y":1,"thickness":4.941,"cd":13.853,"rc":139.05},{"id":"S31","x":-2,"y":1,"thickness":5.012,"cd":14.021,"rc":145.04},{"id":"S32","x":-1,"y":1,"thickness":4.937,"cd":14.095,"rc":148.73},{"id":"S33","x":0,"y":1,"thickness":5.105,"cd":14.006,"rc":142.43},{"id":"S34","x":1,"y":1,"thickness":5.107,"cd":14.12,"rc":146.17},{"id":"S35","x":2,"y":1,"thickness":5.074,"cd":14.101,"rc":146.15},{"id":"S36","x":3,"y":1,"thickness":5.012,"cd":14.199,"rc":138.39},{"id":"S37","x":-3,"y":2,"thickness":5.07,"cd":13.944,"rc":138.6},{"id":"S38","x":-2,"y":2,"thickness":4.864,"cd":14.013,"rc":153.31},{"id":"S39","x":-1,"y":2,"thickness":4.897,"cd":14.047,"rc":139.7},{"id":"S40","x":0,"y":2,"thickness":4.953,"cd":14.056,"rc":138.58},{"id":"S41","x":1,"y":2,"thickness":5.053,"cd":14.181,"rc":134.06},{"id":"S42","x":2,"y":2,"thickness":4.951,"cd":14.187,"rc":148.23},{"id":"S43","x":3,"y":2,"thickness":4.957,"cd":14.155,"rc":141.79},{"id":"S44","x":-2,"y":3,"thickness":5.134,"cd":14.034,"rc":145.8},{"id":"S45","x":-1,"y":3,"thickness":5.095,"cd":14.064,"rc":158.02},{"id":"S46","x":0,"y":3,"thickness":4.913,"cd":14.014,"rc":141.65},{"id":"S47","x":1,"y":3,"thickness":5.138,"cd":14.09,"rc":154.69},{"id":"S48","x":2,"y":3,"thickness":5.153,"cd":14.156,"rc":139.26},{"id":"S49","x":0,"y":4,"thickness":5.004,"cd":14.152,"rc":151.26}]},{"id":"A-06","split":"A","lot":"DEMO-L02","chamber":"CH-B","order":6,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.181,"cd":13.998,"rc":163.69},{"id":"S02","x":-2,"y":-3,"thickness":4.998,"cd":14.026,"rc":152.35},{"id":"S03","x":-1,"y":-3,"thickness":5.199,"cd":13.903,"rc":147.26},{"id":"S04","x":0,"y":-3,"thickness":5.101,"cd":14.162,"rc":145.24},{"id":"S05","x":1,"y":-3,"thickness":5.234,"cd":14.161,"rc":146.5},{"id":"S06","x":2,"y":-3,"thickness":4.944,"cd":13.971,"rc":150.16},{"id":"S07","x":-3,"y":-2,"thickness":5.079,"cd":14.025,"rc":159.63},{"id":"S08","x":-2,"y":-2,"thickness":4.976,"cd":13.959,"rc":153.74},{"id":"S09","x":-1,"y":-2,"thickness":5.084,"cd":13.973,"rc":142.29},{"id":"S10","x":0,"y":-2,"thickness":5.017,"cd":14.201,"rc":152.34},{"id":"S11","x":1,"y":-2,"thickness":5.03,"cd":14.118,"rc":151.33},{"id":"S12","x":2,"y":-2,"thickness":5.073,"cd":14.011,"rc":152.48},{"id":"S13","x":3,"y":-2,"thickness":5.213,"cd":14.173,"rc":145.56},{"id":"S14","x":-3,"y":-1,"thickness":4.98,"cd":13.943,"rc":154.14},{"id":"S15","x":-2,"y":-1,"thickness":5.148,"cd":14.123,"rc":156.28},{"id":"S16","x":-1,"y":-1,"thickness":4.988,"cd":14.158,"rc":144.92},{"id":"S17","x":0,"y":-1,"thickness":4.892,"cd":14.24,"rc":147.82},{"id":"S18","x":1,"y":-1,"thickness":5.003,"cd":14.107,"rc":136.05},{"id":"S19","x":2,"y":-1,"thickness":5.085,"cd":14.265,"rc":144.48},{"id":"S20","x":3,"y":-1,"thickness":5.174,"cd":14.142,"rc":150.0},{"id":"S21","x":-4,"y":0,"thickness":5.015,"cd":13.856,"rc":141.68},{"id":"S22","x":-3,"y":0,"thickness":5.166,"cd":13.714,"rc":140.58},{"id":"S23","x":-2,"y":0,"thickness":5.02,"cd":14.063,"rc":147.65},{"id":"S24","x":-1,"y":0,"thickness":5.061,"cd":14.033,"rc":151.03},{"id":"S25","x":0,"y":0,"thickness":5.042,"cd":13.855,"rc":144.08},{"id":"S26","x":1,"y":0,"thickness":4.971,"cd":14.102,"rc":140.04},{"id":"S27","x":2,"y":0,"thickness":5.22,"cd":14.242,"rc":155.48},{"id":"S28","x":3,"y":0,"thickness":5.045,"cd":14.111,"rc":150.02},{"id":"S29","x":4,"y":0,"thickness":4.983,"cd":14.402,"rc":152.16},{"id":"S30","x":-3,"y":1,"thickness":5.19,"cd":14.006,"rc":147.04},{"id":"S31","x":-2,"y":1,"thickness":5.15,"cd":14.028,"rc":145.81},{"id":"S32","x":-1,"y":1,"thickness":4.959,"cd":13.97,"rc":143.81},{"id":"S33","x":0,"y":1,"thickness":5.174,"cd":14.07,"rc":158.95},{"id":"S34","x":1,"y":1,"thickness":5.143,"cd":14.158,"rc":148.28},{"id":"S35","x":2,"y":1,"thickness":4.982,"cd":14.11,"rc":141.86},{"id":"S36","x":3,"y":1,"thickness":5.002,"cd":14.26,"rc":149.95},{"id":"S37","x":-3,"y":2,"thickness":5.125,"cd":13.993,"rc":138.35},{"id":"S38","x":-2,"y":2,"thickness":5.021,"cd":13.844,"rc":153.92},{"id":"S39","x":-1,"y":2,"thickness":4.862,"cd":14.174,"rc":139.8},{"id":"S40","x":0,"y":2,"thickness":5.135,"cd":14.122,"rc":163.55},{"id":"S41","x":1,"y":2,"thickness":5.143,"cd":14.087,"rc":153.8},{"id":"S42","x":2,"y":2,"thickness":5.112,"cd":14.135,"rc":155.3},{"id":"S43","x":3,"y":2,"thickness":5.072,"cd":14.3,"rc":151.96},{"id":"S44","x":-2,"y":3,"thickness":5.024,"cd":14.069,"rc":143.56},{"id":"S45","x":-1,"y":3,"thickness":4.895,"cd":14.166,"rc":135.75},{"id":"S46","x":0,"y":3,"thickness":5.21,"cd":14.16,"rc":146.87},{"id":"S47","x":1,"y":3,"thickness":5.227,"cd":14.161,"rc":142.08},{"id":"S48","x":2,"y":3,"thickness":4.939,"cd":14.222,"rc":133.33},{"id":"S49","x":0,"y":4,"thickness":5.057,"cd":14.086,"rc":146.66}]},{"id":"B-01","split":"B","lot":"DEMO-L01","chamber":"CH-A","order":1,"sites":[{"id":"S01","x":0,"y":-4,"thickness":4.939,"cd":14.064,"rc":136.6},{"id":"S02","x":-2,"y":-3,"thickness":5.027,"cd":13.994,"rc":123.25},{"id":"S03","x":-1,"y":-3,"thickness":4.939,"cd":14.117,"rc":129.48},{"id":"S04","x":0,"y":-3,"thickness":5.041,"cd":13.878,"rc":131.28},{"id":"S05","x":1,"y":-3,"thickness":5.065,"cd":14.128,"rc":119.45},{"id":"S06","x":2,"y":-3,"thickness":5.017,"cd":13.979,"rc":137.44},{"id":"S07","x":-3,"y":-2,"thickness":5.027,"cd":14.077,"rc":134.9},{"id":"S08","x":-2,"y":-2,"thickness":4.952,"cd":14.053,"rc":126.39},{"id":"S09","x":-1,"y":-2,"thickness":4.871,"cd":14.04,"rc":129.08},{"id":"S10","x":0,"y":-2,"thickness":5.045,"cd":13.933,"rc":125.08},{"id":"S11","x":1,"y":-2,"thickness":4.875,"cd":14.15,"rc":127.27},{"id":"S12","x":2,"y":-2,"thickness":4.944,"cd":14.028,"rc":124.39},{"id":"S13","x":3,"y":-2,"thickness":5.084,"cd":14.172,"rc":133.08},{"id":"S14","x":-3,"y":-1,"thickness":5.029,"cd":13.9,"rc":120.1},{"id":"S15","x":-2,"y":-1,"thickness":4.975,"cd":14.112,"rc":130.71},{"id":"S16","x":-1,"y":-1,"thickness":4.98,"cd":14.034,"rc":121.46},{"id":"S17","x":0,"y":-1,"thickness":4.885,"cd":14.05,"rc":119.6},{"id":"S18","x":1,"y":-1,"thickness":5.054,"cd":14.066,"rc":128.47},{"id":"S19","x":2,"y":-1,"thickness":4.962,"cd":14.052,"rc":115.91},{"id":"S20","x":3,"y":-1,"thickness":5.03,"cd":14.106,"rc":123.68},{"id":"S21","x":-4,"y":0,"thickness":5.08,"cd":13.949,"rc":127.48},{"id":"S22","x":-3,"y":0,"thickness":5.006,"cd":13.734,"rc":120.7},{"id":"S23","x":-2,"y":0,"thickness":4.872,"cd":13.928,"rc":119.61},{"id":"S24","x":-1,"y":0,"thickness":4.99,"cd":13.922,"rc":121.88},{"id":"S25","x":0,"y":0,"thickness":4.849,"cd":14.003,"rc":117.26},{"id":"S26","x":1,"y":0,"thickness":4.934,"cd":14.106,"rc":126.74},{"id":"S27","x":2,"y":0,"thickness":4.973,"cd":13.951,"rc":129.71},{"id":"S28","x":3,"y":0,"thickness":4.862,"cd":14.121,"rc":117.73},{"id":"S29","x":4,"y":0,"thickness":5.2,"cd":14.169,"rc":119.94},{"id":"S30","x":-3,"y":1,"thickness":5.124,"cd":14.159,"rc":130.29},{"id":"S31","x":-2,"y":1,"thickness":5.065,"cd":14.099,"rc":130.45},{"id":"S32","x":-1,"y":1,"thickness":4.987,"cd":14.001,"rc":131.05},{"id":"S33","x":0,"y":1,"thickness":5.032,"cd":13.989,"rc":117.65},{"id":"S34","x":1,"y":1,"thickness":5.075,"cd":13.962,"rc":121.34},{"id":"S35","x":2,"y":1,"thickness":4.905,"cd":14.181,"rc":123.27},{"id":"S36","x":3,"y":1,"thickness":4.91,"cd":14.075,"rc":136.79},{"id":"S37","x":-3,"y":2,"thickness":5.01,"cd":13.799,"rc":123.48},{"id":"S38","x":-2,"y":2,"thickness":4.98,"cd":13.939,"rc":115.08},{"id":"S39","x":-1,"y":2,"thickness":4.944,"cd":13.915,"rc":123.32},{"id":"S40","x":0,"y":2,"thickness":4.927,"cd":13.894,"rc":115.69},{"id":"S41","x":1,"y":2,"thickness":4.959,"cd":13.922,"rc":121.69},{"id":"S42","x":2,"y":2,"thickness":5.016,"cd":14.143,"rc":129.44},{"id":"S43","x":3,"y":2,"thickness":5.067,"cd":14.321,"rc":120.53},{"id":"S44","x":-2,"y":3,"thickness":5.008,"cd":14.053,"rc":129.89},{"id":"S45","x":-1,"y":3,"thickness":5.056,"cd":14.139,"rc":127.77},{"id":"S46","x":0,"y":3,"thickness":5.009,"cd":14.13,"rc":122.13},{"id":"S47","x":1,"y":3,"thickness":4.971,"cd":13.869,"rc":120.88},{"id":"S48","x":2,"y":3,"thickness":4.952,"cd":14.221,"rc":129.42},{"id":"S49","x":0,"y":4,"thickness":4.939,"cd":14.125,"rc":116.37}]},{"id":"B-02","split":"B","lot":"DEMO-L01","chamber":"CH-B","order":2,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.174,"cd":14.093,"rc":131.85},{"id":"S02","x":-2,"y":-3,"thickness":4.999,"cd":13.985,"rc":140.09},{"id":"S03","x":-1,"y":-3,"thickness":5.175,"cd":13.918,"rc":123.73},{"id":"S04","x":0,"y":-3,"thickness":5.209,"cd":14.09,"rc":129.83},{"id":"S05","x":1,"y":-3,"thickness":5.128,"cd":14.034,"rc":127.24},{"id":"S06","x":2,"y":-3,"thickness":5.095,"cd":14.114,"rc":131.4},{"id":"S07","x":-3,"y":-2,"thickness":5.179,"cd":14.042,"rc":132.18},{"id":"S08","x":-2,"y":-2,"thickness":5.241,"cd":13.823,"rc":141.47},{"id":"S09","x":-1,"y":-2,"thickness":5.071,"cd":14.045,"rc":126.7},{"id":"S10","x":0,"y":-2,"thickness":5.138,"cd":13.994,"rc":136.05},{"id":"S11","x":1,"y":-2,"thickness":5.081,"cd":13.843,"rc":131.31},{"id":"S12","x":2,"y":-2,"thickness":5.12,"cd":14.041,"rc":133.15},{"id":"S13","x":3,"y":-2,"thickness":5.171,"cd":14.225,"rc":128.64},{"id":"S14","x":-3,"y":-1,"thickness":5.14,"cd":14.011,"rc":142.77},{"id":"S15","x":-2,"y":-1,"thickness":5.032,"cd":13.995,"rc":139.1},{"id":"S16","x":-1,"y":-1,"thickness":5.161,"cd":14.132,"rc":127.81},{"id":"S17","x":0,"y":-1,"thickness":5.134,"cd":13.976,"rc":126.99},{"id":"S18","x":1,"y":-1,"thickness":5.119,"cd":13.901,"rc":116.0},{"id":"S19","x":2,"y":-1,"thickness":5.096,"cd":13.878,"rc":137.83},{"id":"S20","x":3,"y":-1,"thickness":5.107,"cd":14.056,"rc":134.3},{"id":"S21","x":-4,"y":0,"thickness":5.136,"cd":13.99,"rc":130.58},{"id":"S22","x":-3,"y":0,"thickness":5.102,"cd":13.942,"rc":137.88},{"id":"S23","x":-2,"y":0,"thickness":5.257,"cd":13.863,"rc":124.13},{"id":"S24","x":-1,"y":0,"thickness":4.948,"cd":13.888,"rc":134.74},{"id":"S25","x":0,"y":0,"thickness":5.008,"cd":14.226,"rc":120.18},{"id":"S26","x":1,"y":0,"thickness":5.102,"cd":14.208,"rc":137.1},{"id":"S27","x":2,"y":0,"thickness":4.929,"cd":14.221,"rc":143.47},{"id":"S28","x":3,"y":0,"thickness":5.148,"cd":13.931,"rc":127.81},{"id":"S29","x":4,"y":0,"thickness":5.189,"cd":14.162,"rc":134.18},{"id":"S30","x":-3,"y":1,"thickness":5.213,"cd":13.894,"rc":121.76},{"id":"S31","x":-2,"y":1,"thickness":5.085,"cd":13.943,"rc":132.33},{"id":"S32","x":-1,"y":1,"thickness":5.007,"cd":13.994,"rc":126.98},{"id":"S33","x":0,"y":1,"thickness":5.145,"cd":14.071,"rc":132.55},{"id":"S34","x":1,"y":1,"thickness":4.937,"cd":13.994,"rc":135.23},{"id":"S35","x":2,"y":1,"thickness":5.119,"cd":13.888,"rc":131.56},{"id":"S36","x":3,"y":1,"thickness":5.185,"cd":13.888,"rc":129.45},{"id":"S37","x":-3,"y":2,"thickness":5.2,"cd":13.849,"rc":131.99},{"id":"S38","x":-2,"y":2,"thickness":5.156,"cd":14.19,"rc":142.66},{"id":"S39","x":-1,"y":2,"thickness":5.048,"cd":14.062,"rc":133.81},{"id":"S40","x":0,"y":2,"thickness":5.096,"cd":14.03,"rc":140.61},{"id":"S41","x":1,"y":2,"thickness":5.068,"cd":13.892,"rc":139.63},{"id":"S42","x":2,"y":2,"thickness":5.12,"cd":14.057,"rc":126.71},{"id":"S43","x":3,"y":2,"thickness":5.132,"cd":13.942,"rc":133.07},{"id":"S44","x":-2,"y":3,"thickness":5.113,"cd":13.805,"rc":134.24},{"id":"S45","x":-1,"y":3,"thickness":5.231,"cd":14.066,"rc":136.95},{"id":"S46","x":0,"y":3,"thickness":5.153,"cd":14.08,"rc":123.34},{"id":"S47","x":1,"y":3,"thickness":5.053,"cd":14.089,"rc":130.24},{"id":"S48","x":2,"y":3,"thickness":5.093,"cd":13.893,"rc":135.43},{"id":"S49","x":0,"y":4,"thickness":5.239,"cd":14.147,"rc":146.48}]},{"id":"B-03","split":"B","lot":"DEMO-L01","chamber":"CH-A","order":3,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.068,"cd":14.129,"rc":127.5},{"id":"S02","x":-2,"y":-3,"thickness":5.013,"cd":13.877,"rc":136.26},{"id":"S03","x":-1,"y":-3,"thickness":5.013,"cd":14.108,"rc":127.78},{"id":"S04","x":0,"y":-3,"thickness":5.087,"cd":13.973,"rc":120.94},{"id":"S05","x":1,"y":-3,"thickness":5.097,"cd":14.066,"rc":132.8},{"id":"S06","x":2,"y":-3,"thickness":5.042,"cd":14.045,"rc":130.59},{"id":"S07","x":-3,"y":-2,"thickness":5.044,"cd":13.962,"rc":141.28},{"id":"S08","x":-2,"y":-2,"thickness":5.064,"cd":13.975,"rc":124.98},{"id":"S09","x":-1,"y":-2,"thickness":4.993,"cd":13.909,"rc":125.41},{"id":"S10","x":0,"y":-2,"thickness":5.05,"cd":14.072,"rc":124.46},{"id":"S11","x":1,"y":-2,"thickness":5.105,"cd":14.133,"rc":125.87},{"id":"S12","x":2,"y":-2,"thickness":4.956,"cd":14.062,"rc":131.81},{"id":"S13","x":3,"y":-2,"thickness":5.012,"cd":13.944,"rc":122.65},{"id":"S14","x":-3,"y":-1,"thickness":5.119,"cd":13.928,"rc":132.66},{"id":"S15","x":-2,"y":-1,"thickness":4.962,"cd":13.981,"rc":126.12},{"id":"S16","x":-1,"y":-1,"thickness":4.99,"cd":14.091,"rc":130.57},{"id":"S17","x":0,"y":-1,"thickness":5.044,"cd":14.046,"rc":118.6},{"id":"S18","x":1,"y":-1,"thickness":5.059,"cd":14.041,"rc":118.25},{"id":"S19","x":2,"y":-1,"thickness":4.937,"cd":14.079,"rc":119.93},{"id":"S20","x":3,"y":-1,"thickness":5.02,"cd":14.381,"rc":130.07},{"id":"S21","x":-4,"y":0,"thickness":5.019,"cd":13.818,"rc":126.17},{"id":"S22","x":-3,"y":0,"thickness":5.016,"cd":13.751,"rc":138.55},{"id":"S23","x":-2,"y":0,"thickness":5.086,"cd":13.948,"rc":135.92},{"id":"S24","x":-1,"y":0,"thickness":5.004,"cd":13.973,"rc":129.93},{"id":"S25","x":0,"y":0,"thickness":5.079,"cd":14.051,"rc":118.18},{"id":"S26","x":1,"y":0,"thickness":5.021,"cd":13.949,"rc":136.47},{"id":"S27","x":2,"y":0,"thickness":4.98,"cd":14.134,"rc":123.3},{"id":"S28","x":3,"y":0,"thickness":5.032,"cd":14.009,"rc":128.27},{"id":"S29","x":4,"y":0,"thickness":5.01,"cd":13.996,"rc":122.78},{"id":"S30","x":-3,"y":1,"thickness":5.123,"cd":13.731,"rc":132.79},{"id":"S31","x":-2,"y":1,"thickness":4.98,"cd":14.12,"rc":134.9},{"id":"S32","x":-1,"y":1,"thickness":5.01,"cd":13.848,"rc":122.25},{"id":"S33","x":0,"y":1,"thickness":5.112,"cd":14.058,"rc":127.74},{"id":"S34","x":1,"y":1,"thickness":4.971,"cd":14.348,"rc":124.73},{"id":"S35","x":2,"y":1,"thickness":4.998,"cd":14.147,"rc":134.42},{"id":"S36","x":3,"y":1,"thickness":5.052,"cd":14.186,"rc":124.16},{"id":"S37","x":-3,"y":2,"thickness":5.041,"cd":13.913,"rc":133.4},{"id":"S38","x":-2,"y":2,"thickness":4.964,"cd":13.974,"rc":133.56},{"id":"S39","x":-1,"y":2,"thickness":5.058,"cd":14.194,"rc":141.76},{"id":"S40","x":0,"y":2,"thickness":5.175,"cd":13.863,"rc":130.02},{"id":"S41","x":1,"y":2,"thickness":5.068,"cd":13.908,"rc":118.78},{"id":"S42","x":2,"y":2,"thickness":5.122,"cd":14.153,"rc":123.97},{"id":"S43","x":3,"y":2,"thickness":5.029,"cd":14.213,"rc":129.43},{"id":"S44","x":-2,"y":3,"thickness":5.105,"cd":14.095,"rc":135.16},{"id":"S45","x":-1,"y":3,"thickness":5.068,"cd":13.982,"rc":145.52},{"id":"S46","x":0,"y":3,"thickness":4.997,"cd":13.818,"rc":140.1},{"id":"S47","x":1,"y":3,"thickness":5.114,"cd":14.198,"rc":128.09},{"id":"S48","x":2,"y":3,"thickness":5.065,"cd":14.154,"rc":128.21},{"id":"S49","x":0,"y":4,"thickness":5.032,"cd":13.738,"rc":138.95}]},{"id":"B-04","split":"B","lot":"DEMO-L02","chamber":"CH-B","order":4,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.117,"cd":13.974,"rc":117.65},{"id":"S02","x":-2,"y":-3,"thickness":5.081,"cd":13.888,"rc":133.95},{"id":"S03","x":-1,"y":-3,"thickness":5.155,"cd":13.827,"rc":129.83},{"id":"S04","x":0,"y":-3,"thickness":5.144,"cd":13.97,"rc":133.79},{"id":"S05","x":1,"y":-3,"thickness":5.093,"cd":14.115,"rc":142.41},{"id":"S06","x":2,"y":-3,"thickness":5.118,"cd":14.213,"rc":137.61},{"id":"S07","x":-3,"y":-2,"thickness":5.194,"cd":13.839,"rc":145.48},{"id":"S08","x":-2,"y":-2,"thickness":5.222,"cd":14.146,"rc":130.04},{"id":"S09","x":-1,"y":-2,"thickness":5.092,"cd":14.04,"rc":133.09},{"id":"S10","x":0,"y":-2,"thickness":4.992,"cd":14.093,"rc":133.94},{"id":"S11","x":1,"y":-2,"thickness":5.116,"cd":13.844,"rc":133.23},{"id":"S12","x":2,"y":-2,"thickness":5.201,"cd":14.253,"rc":136.54},{"id":"S13","x":3,"y":-2,"thickness":5.127,"cd":14.134,"rc":137.54},{"id":"S14","x":-3,"y":-1,"thickness":5.142,"cd":14.076,"rc":140.56},{"id":"S15","x":-2,"y":-1,"thickness":5.038,"cd":14.029,"rc":144.61},{"id":"S16","x":-1,"y":-1,"thickness":5.106,"cd":14.182,"rc":132.45},{"id":"S17","x":0,"y":-1,"thickness":5.033,"cd":13.985,"rc":133.74},{"id":"S18","x":1,"y":-1,"thickness":5.231,"cd":14.175,"rc":126.52},{"id":"S19","x":2,"y":-1,"thickness":5.134,"cd":13.956,"rc":136.55},{"id":"S20","x":3,"y":-1,"thickness":5.112,"cd":14.119,"rc":129.84},{"id":"S21","x":-4,"y":0,"thickness":5.193,"cd":13.753,"rc":131.98},{"id":"S22","x":-3,"y":0,"thickness":5.195,"cd":13.989,"rc":131.39},{"id":"S23","x":-2,"y":0,"thickness":5.23,"cd":13.932,"rc":140.68},{"id":"S24","x":-1,"y":0,"thickness":5.079,"cd":13.781,"rc":135.68},{"id":"S25","x":0,"y":0,"thickness":5.051,"cd":14.159,"rc":139.15},{"id":"S26","x":1,"y":0,"thickness":5.139,"cd":14.046,"rc":138.41},{"id":"S27","x":2,"y":0,"thickness":5.184,"cd":13.976,"rc":140.51},{"id":"S28","x":3,"y":0,"thickness":5.148,"cd":14.042,"rc":125.33},{"id":"S29","x":4,"y":0,"thickness":5.224,"cd":14.172,"rc":142.46},{"id":"S30","x":-3,"y":1,"thickness":5.105,"cd":13.763,"rc":140.34},{"id":"S31","x":-2,"y":1,"thickness":5.117,"cd":14.041,"rc":133.2},{"id":"S32","x":-1,"y":1,"thickness":5.215,"cd":14.17,"rc":140.43},{"id":"S33","x":0,"y":1,"thickness":5.14,"cd":14.071,"rc":141.82},{"id":"S34","x":1,"y":1,"thickness":4.972,"cd":13.969,"rc":123.97},{"id":"S35","x":2,"y":1,"thickness":5.242,"cd":14.28,"rc":129.8},{"id":"S36","x":3,"y":1,"thickness":5.099,"cd":14.016,"rc":137.44},{"id":"S37","x":-3,"y":2,"thickness":5.213,"cd":13.763,"rc":125.78},{"id":"S38","x":-2,"y":2,"thickness":5.155,"cd":13.748,"rc":134.33},{"id":"S39","x":-1,"y":2,"thickness":5.213,"cd":14.043,"rc":127.22},{"id":"S40","x":0,"y":2,"thickness":5.124,"cd":14.153,"rc":120.22},{"id":"S41","x":1,"y":2,"thickness":5.056,"cd":13.897,"rc":119.79},{"id":"S42","x":2,"y":2,"thickness":5.146,"cd":14.135,"rc":132.84},{"id":"S43","x":3,"y":2,"thickness":5.066,"cd":14.269,"rc":139.5},{"id":"S44","x":-2,"y":3,"thickness":5.226,"cd":13.792,"rc":138.65},{"id":"S45","x":-1,"y":3,"thickness":5.166,"cd":13.871,"rc":130.53},{"id":"S46","x":0,"y":3,"thickness":5.054,"cd":14.029,"rc":117.4},{"id":"S47","x":1,"y":3,"thickness":5.1,"cd":14.042,"rc":137.11},{"id":"S48","x":2,"y":3,"thickness":5.089,"cd":13.991,"rc":131.76},{"id":"S49","x":0,"y":4,"thickness":5.201,"cd":14.14,"rc":117.16}]},{"id":"B-05","split":"B","lot":"DEMO-L02","chamber":"CH-A","order":5,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.075,"cd":14.268,"rc":124.25},{"id":"S02","x":-2,"y":-3,"thickness":5.125,"cd":13.858,"rc":126.16},{"id":"S03","x":-1,"y":-3,"thickness":5.19,"cd":13.9,"rc":126.59},{"id":"S04","x":0,"y":-3,"thickness":4.957,"cd":13.735,"rc":124.15},{"id":"S05","x":1,"y":-3,"thickness":5.011,"cd":14.222,"rc":139.92},{"id":"S06","x":2,"y":-3,"thickness":5.084,"cd":13.965,"rc":128.72},{"id":"S07","x":-3,"y":-2,"thickness":5.054,"cd":13.939,"rc":117.83},{"id":"S08","x":-2,"y":-2,"thickness":4.998,"cd":14.017,"rc":132.39},{"id":"S09","x":-1,"y":-2,"thickness":5.001,"cd":13.957,"rc":121.97},{"id":"S10","x":0,"y":-2,"thickness":5.069,"cd":13.987,"rc":126.16},{"id":"S11","x":1,"y":-2,"thickness":4.939,"cd":13.852,"rc":130.39},{"id":"S12","x":2,"y":-2,"thickness":5.11,"cd":14.236,"rc":126.49},{"id":"S13","x":3,"y":-2,"thickness":5.075,"cd":14.509,"rc":132.62},{"id":"S14","x":-3,"y":-1,"thickness":4.995,"cd":13.908,"rc":122.72},{"id":"S15","x":-2,"y":-1,"thickness":5.016,"cd":14.058,"rc":141.14},{"id":"S16","x":-1,"y":-1,"thickness":5.126,"cd":13.999,"rc":134.27},{"id":"S17","x":0,"y":-1,"thickness":5.137,"cd":14.021,"rc":119.93},{"id":"S18","x":1,"y":-1,"thickness":4.958,"cd":14.133,"rc":121.56},{"id":"S19","x":2,"y":-1,"thickness":4.965,"cd":14.147,"rc":133.73},{"id":"S20","x":3,"y":-1,"thickness":5.12,"cd":14.02,"rc":109.32},{"id":"S21","x":-4,"y":0,"thickness":4.99,"cd":14.015,"rc":130.79},{"id":"S22","x":-3,"y":0,"thickness":5.003,"cd":14.014,"rc":125.73},{"id":"S23","x":-2,"y":0,"thickness":5.017,"cd":13.921,"rc":123.29},{"id":"S24","x":-1,"y":0,"thickness":5.036,"cd":13.731,"rc":127.46},{"id":"S25","x":0,"y":0,"thickness":4.993,"cd":14.015,"rc":119.09},{"id":"S26","x":1,"y":0,"thickness":4.905,"cd":14.17,"rc":130.01},{"id":"S27","x":2,"y":0,"thickness":5.111,"cd":14.034,"rc":128.67},{"id":"S28","x":3,"y":0,"thickness":5.077,"cd":14.115,"rc":121.24},{"id":"S29","x":4,"y":0,"thickness":5.062,"cd":14.045,"rc":128.62},{"id":"S30","x":-3,"y":1,"thickness":4.82,"cd":13.806,"rc":118.28},{"id":"S31","x":-2,"y":1,"thickness":5.001,"cd":13.884,"rc":126.97},{"id":"S32","x":-1,"y":1,"thickness":4.863,"cd":13.928,"rc":135.73},{"id":"S33","x":0,"y":1,"thickness":5.09,"cd":13.929,"rc":127.36},{"id":"S34","x":1,"y":1,"thickness":5.092,"cd":13.872,"rc":135.49},{"id":"S35","x":2,"y":1,"thickness":5.041,"cd":14.116,"rc":129.78},{"id":"S36","x":3,"y":1,"thickness":4.994,"cd":14.025,"rc":131.19},{"id":"S37","x":-3,"y":2,"thickness":5.035,"cd":14.072,"rc":123.65},{"id":"S38","x":-2,"y":2,"thickness":5.018,"cd":14.047,"rc":126.39},{"id":"S39","x":-1,"y":2,"thickness":5.068,"cd":14.128,"rc":119.55},{"id":"S40","x":0,"y":2,"thickness":5.067,"cd":14.372,"rc":123.62},{"id":"S41","x":1,"y":2,"thickness":4.932,"cd":13.918,"rc":126.31},{"id":"S42","x":2,"y":2,"thickness":5.023,"cd":14.192,"rc":130.21},{"id":"S43","x":3,"y":2,"thickness":5.236,"cd":14.175,"rc":135.74},{"id":"S44","x":-2,"y":3,"thickness":5.087,"cd":14.004,"rc":125.37},{"id":"S45","x":-1,"y":3,"thickness":5.079,"cd":14.185,"rc":117.98},{"id":"S46","x":0,"y":3,"thickness":4.932,"cd":14.035,"rc":118.91},{"id":"S47","x":1,"y":3,"thickness":5.139,"cd":14.061,"rc":129.55},{"id":"S48","x":2,"y":3,"thickness":5.098,"cd":13.979,"rc":132.02},{"id":"S49","x":0,"y":4,"thickness":5.154,"cd":14.054,"rc":123.9}]},{"id":"B-06","split":"B","lot":"DEMO-L02","chamber":"CH-B","order":6,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.177,"cd":13.935,"rc":138.27},{"id":"S02","x":-2,"y":-3,"thickness":5.075,"cd":13.9,"rc":138.12},{"id":"S03","x":-1,"y":-3,"thickness":5.103,"cd":13.874,"rc":126.92},{"id":"S04","x":0,"y":-3,"thickness":5.213,"cd":13.834,"rc":133.72},{"id":"S05","x":1,"y":-3,"thickness":5.081,"cd":14.239,"rc":130.76},{"id":"S06","x":2,"y":-3,"thickness":5.151,"cd":14.303,"rc":135.33},{"id":"S07","x":-3,"y":-2,"thickness":5.06,"cd":14.095,"rc":133.69},{"id":"S08","x":-2,"y":-2,"thickness":5.267,"cd":13.793,"rc":130.46},{"id":"S09","x":-1,"y":-2,"thickness":5.084,"cd":13.952,"rc":141.38},{"id":"S10","x":0,"y":-2,"thickness":5.107,"cd":14.059,"rc":130.55},{"id":"S11","x":1,"y":-2,"thickness":4.993,"cd":14.209,"rc":136.4},{"id":"S12","x":2,"y":-2,"thickness":5.213,"cd":13.938,"rc":126.71},{"id":"S13","x":3,"y":-2,"thickness":5.24,"cd":14.344,"rc":130.63},{"id":"S14","x":-3,"y":-1,"thickness":5.083,"cd":14.05,"rc":131.78},{"id":"S15","x":-2,"y":-1,"thickness":5.202,"cd":14.026,"rc":132.01},{"id":"S16","x":-1,"y":-1,"thickness":5.039,"cd":13.986,"rc":136.44},{"id":"S17","x":0,"y":-1,"thickness":5.063,"cd":14.05,"rc":128.68},{"id":"S18","x":1,"y":-1,"thickness":5.073,"cd":14.134,"rc":136.08},{"id":"S19","x":2,"y":-1,"thickness":5.036,"cd":14.18,"rc":134.83},{"id":"S20","x":3,"y":-1,"thickness":4.983,"cd":14.135,"rc":123.5},{"id":"S21","x":-4,"y":0,"thickness":5.116,"cd":13.775,"rc":139.59},{"id":"S22","x":-3,"y":0,"thickness":5.127,"cd":14.063,"rc":121.94},{"id":"S23","x":-2,"y":0,"thickness":5.073,"cd":13.868,"rc":129.04},{"id":"S24","x":-1,"y":0,"thickness":5.028,"cd":14.075,"rc":124.5},{"id":"S25","x":0,"y":0,"thickness":5.067,"cd":14.163,"rc":131.78},{"id":"S26","x":1,"y":0,"thickness":5.293,"cd":14.258,"rc":136.09},{"id":"S27","x":2,"y":0,"thickness":4.981,"cd":14.146,"rc":126.07},{"id":"S28","x":3,"y":0,"thickness":5.156,"cd":14.341,"rc":133.25},{"id":"S29","x":4,"y":0,"thickness":5.096,"cd":14.075,"rc":126.13},{"id":"S30","x":-3,"y":1,"thickness":5.17,"cd":14.017,"rc":133.61},{"id":"S31","x":-2,"y":1,"thickness":5.089,"cd":13.846,"rc":129.83},{"id":"S32","x":-1,"y":1,"thickness":5.129,"cd":13.853,"rc":133.69},{"id":"S33","x":0,"y":1,"thickness":5.087,"cd":14.129,"rc":133.01},{"id":"S34","x":1,"y":1,"thickness":5.204,"cd":14.186,"rc":126.93},{"id":"S35","x":2,"y":1,"thickness":5.161,"cd":14.241,"rc":142.0},{"id":"S36","x":3,"y":1,"thickness":5.034,"cd":14.04,"rc":139.72},{"id":"S37","x":-3,"y":2,"thickness":5.189,"cd":13.909,"rc":134.67},{"id":"S38","x":-2,"y":2,"thickness":5.144,"cd":13.94,"rc":133.48},{"id":"S39","x":-1,"y":2,"thickness":4.966,"cd":13.856,"rc":137.75},{"id":"S40","x":0,"y":2,"thickness":4.998,"cd":14.08,"rc":115.92},{"id":"S41","x":1,"y":2,"thickness":5.078,"cd":13.995,"rc":121.87},{"id":"S42","x":2,"y":2,"thickness":5.007,"cd":14.343,"rc":124.38},{"id":"S43","x":3,"y":2,"thickness":5.169,"cd":14.246,"rc":130.3},{"id":"S44","x":-2,"y":3,"thickness":5.219,"cd":14.07,"rc":122.13},{"id":"S45","x":-1,"y":3,"thickness":5.087,"cd":14.063,"rc":138.71},{"id":"S46","x":0,"y":3,"thickness":5.111,"cd":13.965,"rc":129.86},{"id":"S47","x":1,"y":3,"thickness":4.991,"cd":13.931,"rc":129.4},{"id":"S48","x":2,"y":3,"thickness":5.09,"cd":14.473,"rc":130.99},{"id":"S49","x":0,"y":4,"thickness":5.143,"cd":14.002,"rc":124.83}]},{"id":"C-01","split":"C","lot":"DEMO-L01","chamber":"CH-A","order":1,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.433,"cd":13.945,"rc":122.51},{"id":"S02","x":-2,"y":-3,"thickness":5.294,"cd":14.302,"rc":122.12},{"id":"S03","x":-1,"y":-3,"thickness":5.31,"cd":14.139,"rc":125.48},{"id":"S04","x":0,"y":-3,"thickness":5.401,"cd":13.942,"rc":133.66},{"id":"S05","x":1,"y":-3,"thickness":5.403,"cd":14.151,"rc":112.54},{"id":"S06","x":2,"y":-3,"thickness":5.447,"cd":14.125,"rc":120.47},{"id":"S07","x":-3,"y":-2,"thickness":5.36,"cd":13.994,"rc":131.49},{"id":"S08","x":-2,"y":-2,"thickness":5.248,"cd":14.193,"rc":123.35},{"id":"S09","x":-1,"y":-2,"thickness":5.364,"cd":14.132,"rc":108.45},{"id":"S10","x":0,"y":-2,"thickness":5.445,"cd":14.341,"rc":118.66},{"id":"S11","x":1,"y":-2,"thickness":5.405,"cd":14.04,"rc":136.05},{"id":"S12","x":2,"y":-2,"thickness":5.455,"cd":14.243,"rc":134.93},{"id":"S13","x":3,"y":-2,"thickness":5.345,"cd":14.215,"rc":114.23},{"id":"S14","x":-3,"y":-1,"thickness":5.344,"cd":13.995,"rc":113.27},{"id":"S15","x":-2,"y":-1,"thickness":5.201,"cd":13.971,"rc":111.56},{"id":"S16","x":-1,"y":-1,"thickness":5.278,"cd":14.151,"rc":115.87},{"id":"S17","x":0,"y":-1,"thickness":5.276,"cd":14.136,"rc":113.11},{"id":"S18","x":1,"y":-1,"thickness":5.233,"cd":14.216,"rc":117.02},{"id":"S19","x":2,"y":-1,"thickness":5.209,"cd":14.355,"rc":115.11},{"id":"S20","x":3,"y":-1,"thickness":5.412,"cd":14.261,"rc":127.8},{"id":"S21","x":-4,"y":0,"thickness":5.454,"cd":13.906,"rc":123.43},{"id":"S22","x":-3,"y":0,"thickness":5.379,"cd":14.13,"rc":125.45},{"id":"S23","x":-2,"y":0,"thickness":5.233,"cd":13.895,"rc":124.73},{"id":"S24","x":-1,"y":0,"thickness":5.281,"cd":13.997,"rc":107.04},{"id":"S25","x":0,"y":0,"thickness":5.078,"cd":14.152,"rc":125.48},{"id":"S26","x":1,"y":0,"thickness":5.292,"cd":14.108,"rc":126.49},{"id":"S27","x":2,"y":0,"thickness":5.434,"cd":14.303,"rc":113.09},{"id":"S28","x":3,"y":0,"thickness":5.289,"cd":14.096,"rc":111.28},{"id":"S29","x":4,"y":0,"thickness":5.567,"cd":14.503,"rc":126.61},{"id":"S30","x":-3,"y":1,"thickness":5.231,"cd":13.966,"rc":117.51},{"id":"S31","x":-2,"y":1,"thickness":5.24,"cd":14.198,"rc":122.36},{"id":"S32","x":-1,"y":1,"thickness":5.172,"cd":14.204,"rc":130.34},{"id":"S33","x":0,"y":1,"thickness":5.278,"cd":14.266,"rc":121.29},{"id":"S34","x":1,"y":1,"thickness":5.219,"cd":13.811,"rc":116.17},{"id":"S35","x":2,"y":1,"thickness":5.265,"cd":14.376,"rc":110.85},{"id":"S36","x":3,"y":1,"thickness":5.349,"cd":14.08,"rc":117.96},{"id":"S37","x":-3,"y":2,"thickness":5.484,"cd":14.005,"rc":114.64},{"id":"S38","x":-2,"y":2,"thickness":5.37,"cd":14.059,"rc":120.19},{"id":"S39","x":-1,"y":2,"thickness":5.298,"cd":14.18,"rc":109.58},{"id":"S40","x":0,"y":2,"thickness":5.327,"cd":14.108,"rc":107.45},{"id":"S41","x":1,"y":2,"thickness":5.409,"cd":14.002,"rc":130.63},{"id":"S42","x":2,"y":2,"thickness":5.398,"cd":14.186,"rc":119.69},{"id":"S43","x":3,"y":2,"thickness":5.482,"cd":14.103,"rc":126.37},{"id":"S44","x":-2,"y":3,"thickness":5.425,"cd":14.096,"rc":125.73},{"id":"S45","x":-1,"y":3,"thickness":5.455,"cd":14.093,"rc":118.76},{"id":"S46","x":0,"y":3,"thickness":5.277,"cd":14.303,"rc":133.79},{"id":"S47","x":1,"y":3,"thickness":5.535,"cd":14.171,"rc":115.63},{"id":"S48","x":2,"y":3,"thickness":5.366,"cd":14.435,"rc":125.9},{"id":"S49","x":0,"y":4,"thickness":5.548,"cd":14.164,"rc":110.17}]},{"id":"C-02","split":"C","lot":"DEMO-L01","chamber":"CH-B","order":2,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.531,"cd":14.223,"rc":125.73},{"id":"S02","x":-2,"y":-3,"thickness":5.551,"cd":13.909,"rc":145.39},{"id":"S03","x":-1,"y":-3,"thickness":5.47,"cd":14.015,"rc":126.66},{"id":"S04","x":0,"y":-3,"thickness":5.591,"cd":14.056,"rc":117.79},{"id":"S05","x":1,"y":-3,"thickness":5.318,"cd":13.968,"rc":123.8},{"id":"S06","x":2,"y":-3,"thickness":5.399,"cd":14.129,"rc":122.07},{"id":"S07","x":-3,"y":-2,"thickness":5.64,"cd":14.042,"rc":123.72},{"id":"S08","x":-2,"y":-2,"thickness":5.6,"cd":14.069,"rc":138.94},{"id":"S09","x":-1,"y":-2,"thickness":5.318,"cd":14.016,"rc":122.2},{"id":"S10","x":0,"y":-2,"thickness":5.44,"cd":14.213,"rc":121.15},{"id":"S11","x":1,"y":-2,"thickness":5.347,"cd":14.113,"rc":123.99},{"id":"S12","x":2,"y":-2,"thickness":5.439,"cd":14.061,"rc":119.44},{"id":"S13","x":3,"y":-2,"thickness":5.468,"cd":14.363,"rc":127.8},{"id":"S14","x":-3,"y":-1,"thickness":5.374,"cd":13.974,"rc":128.45},{"id":"S15","x":-2,"y":-1,"thickness":5.417,"cd":14.009,"rc":123.18},{"id":"S16","x":-1,"y":-1,"thickness":5.336,"cd":14.128,"rc":118.57},{"id":"S17","x":0,"y":-1,"thickness":5.452,"cd":14.299,"rc":120.78},{"id":"S18","x":1,"y":-1,"thickness":5.493,"cd":14.029,"rc":131.6},{"id":"S19","x":2,"y":-1,"thickness":5.37,"cd":14.263,"rc":134.33},{"id":"S20","x":3,"y":-1,"thickness":5.577,"cd":14.124,"rc":125.41},{"id":"S21","x":-4,"y":0,"thickness":5.442,"cd":13.926,"rc":137.76},{"id":"S22","x":-3,"y":0,"thickness":5.566,"cd":14.007,"rc":129.46},{"id":"S23","x":-2,"y":0,"thickness":5.204,"cd":13.842,"rc":141.69},{"id":"S24","x":-1,"y":0,"thickness":5.413,"cd":13.988,"rc":128.5},{"id":"S25","x":0,"y":0,"thickness":5.452,"cd":14.237,"rc":128.26},{"id":"S26","x":1,"y":0,"thickness":5.453,"cd":14.188,"rc":125.38},{"id":"S27","x":2,"y":0,"thickness":5.364,"cd":14.197,"rc":133.32},{"id":"S28","x":3,"y":0,"thickness":5.374,"cd":14.084,"rc":122.64},{"id":"S29","x":4,"y":0,"thickness":5.64,"cd":14.242,"rc":128.32},{"id":"S30","x":-3,"y":1,"thickness":5.557,"cd":14.051,"rc":121.34},{"id":"S31","x":-2,"y":1,"thickness":5.414,"cd":13.937,"rc":134.31},{"id":"S32","x":-1,"y":1,"thickness":5.469,"cd":14.148,"rc":130.59},{"id":"S33","x":0,"y":1,"thickness":5.444,"cd":14.157,"rc":120.2},{"id":"S34","x":1,"y":1,"thickness":5.289,"cd":14.375,"rc":135.42},{"id":"S35","x":2,"y":1,"thickness":5.395,"cd":14.031,"rc":128.21},{"id":"S36","x":3,"y":1,"thickness":5.362,"cd":13.887,"rc":123.16},{"id":"S37","x":-3,"y":2,"thickness":5.541,"cd":14.121,"rc":131.31},{"id":"S38","x":-2,"y":2,"thickness":5.523,"cd":13.926,"rc":115.37},{"id":"S39","x":-1,"y":2,"thickness":5.549,"cd":13.944,"rc":130.58},{"id":"S40","x":0,"y":2,"thickness":5.4,"cd":14.109,"rc":132.24},{"id":"S41","x":1,"y":2,"thickness":5.413,"cd":14.16,"rc":124.06},{"id":"S42","x":2,"y":2,"thickness":5.347,"cd":14.262,"rc":128.16},{"id":"S43","x":3,"y":2,"thickness":5.607,"cd":14.319,"rc":122.71},{"id":"S44","x":-2,"y":3,"thickness":5.529,"cd":14.275,"rc":135.18},{"id":"S45","x":-1,"y":3,"thickness":5.475,"cd":14.078,"rc":114.99},{"id":"S46","x":0,"y":3,"thickness":5.517,"cd":14.22,"rc":117.47},{"id":"S47","x":1,"y":3,"thickness":5.461,"cd":14.2,"rc":132.99},{"id":"S48","x":2,"y":3,"thickness":5.566,"cd":14.204,"rc":136.3},{"id":"S49","x":0,"y":4,"thickness":5.686,"cd":13.979,"rc":128.7}]},{"id":"C-03","split":"C","lot":"DEMO-L01","chamber":"CH-A","order":3,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.609,"cd":14.237,"rc":123.46},{"id":"S02","x":-2,"y":-3,"thickness":5.223,"cd":14.006,"rc":126.5},{"id":"S03","x":-1,"y":-3,"thickness":5.628,"cd":14.089,"rc":125.13},{"id":"S04","x":0,"y":-3,"thickness":5.291,"cd":14.031,"rc":130.73},{"id":"S05","x":1,"y":-3,"thickness":5.343,"cd":14.121,"rc":120.99},{"id":"S06","x":2,"y":-3,"thickness":5.63,"cd":14.127,"rc":114.92},{"id":"S07","x":-3,"y":-2,"thickness":5.529,"cd":14.096,"rc":127.04},{"id":"S08","x":-2,"y":-2,"thickness":5.372,"cd":14.123,"rc":131.33},{"id":"S09","x":-1,"y":-2,"thickness":5.695,"cd":14.281,"rc":129.89},{"id":"S10","x":0,"y":-2,"thickness":5.411,"cd":14.225,"rc":125.3},{"id":"S11","x":1,"y":-2,"thickness":5.379,"cd":14.092,"rc":131.04},{"id":"S12","x":2,"y":-2,"thickness":5.516,"cd":14.175,"rc":137.12},{"id":"S13","x":3,"y":-2,"thickness":5.597,"cd":14.392,"rc":115.36},{"id":"S14","x":-3,"y":-1,"thickness":5.588,"cd":14.056,"rc":112.79},{"id":"S15","x":-2,"y":-1,"thickness":5.366,"cd":13.968,"rc":124.59},{"id":"S16","x":-1,"y":-1,"thickness":5.218,"cd":13.966,"rc":115.27},{"id":"S17","x":0,"y":-1,"thickness":5.356,"cd":14.137,"rc":125.08},{"id":"S18","x":1,"y":-1,"thickness":5.387,"cd":14.14,"rc":120.39},{"id":"S19","x":2,"y":-1,"thickness":5.226,"cd":14.166,"rc":109.89},{"id":"S20","x":3,"y":-1,"thickness":5.378,"cd":14.143,"rc":130.11},{"id":"S21","x":-4,"y":0,"thickness":5.405,"cd":14.08,"rc":113.41},{"id":"S22","x":-3,"y":0,"thickness":5.583,"cd":14.081,"rc":127.11},{"id":"S23","x":-2,"y":0,"thickness":5.304,"cd":13.746,"rc":124.54},{"id":"S24","x":-1,"y":0,"thickness":5.304,"cd":13.975,"rc":118.65},{"id":"S25","x":0,"y":0,"thickness":5.328,"cd":14.092,"rc":135.35},{"id":"S26","x":1,"y":0,"thickness":5.336,"cd":13.853,"rc":116.01},{"id":"S27","x":2,"y":0,"thickness":5.677,"cd":14.358,"rc":118.32},{"id":"S28","x":3,"y":0,"thickness":5.428,"cd":14.349,"rc":113.27},{"id":"S29","x":4,"y":0,"thickness":5.636,"cd":14.371,"rc":120.32},{"id":"S30","x":-3,"y":1,"thickness":5.229,"cd":13.963,"rc":127.03},{"id":"S31","x":-2,"y":1,"thickness":5.431,"cd":14.025,"rc":120.41},{"id":"S32","x":-1,"y":1,"thickness":5.316,"cd":14.118,"rc":128.12},{"id":"S33","x":0,"y":1,"thickness":5.423,"cd":13.809,"rc":124.67},{"id":"S34","x":1,"y":1,"thickness":5.46,"cd":14.232,"rc":118.41},{"id":"S35","x":2,"y":1,"thickness":5.383,"cd":14.41,"rc":117.08},{"id":"S36","x":3,"y":1,"thickness":5.333,"cd":14.309,"rc":124.62},{"id":"S37","x":-3,"y":2,"thickness":5.251,"cd":13.926,"rc":150.83},{"id":"S38","x":-2,"y":2,"thickness":5.382,"cd":14.109,"rc":120.56},{"id":"S39","x":-1,"y":2,"thickness":5.433,"cd":14.167,"rc":121.95},{"id":"S40","x":0,"y":2,"thickness":5.185,"cd":14.187,"rc":118.34},{"id":"S41","x":1,"y":2,"thickness":5.323,"cd":14.044,"rc":122.69},{"id":"S42","x":2,"y":2,"thickness":5.374,"cd":14.32,"rc":122.27},{"id":"S43","x":3,"y":2,"thickness":5.423,"cd":14.249,"rc":124.58},{"id":"S44","x":-2,"y":3,"thickness":5.316,"cd":13.889,"rc":127.95},{"id":"S45","x":-1,"y":3,"thickness":5.619,"cd":13.964,"rc":120.91},{"id":"S46","x":0,"y":3,"thickness":5.377,"cd":14.175,"rc":118.94},{"id":"S47","x":1,"y":3,"thickness":5.358,"cd":13.968,"rc":126.74},{"id":"S48","x":2,"y":3,"thickness":5.502,"cd":14.227,"rc":105.76},{"id":"S49","x":0,"y":4,"thickness":5.341,"cd":14.147,"rc":122.05}]},{"id":"C-04","split":"C","lot":"DEMO-L02","chamber":"CH-B","order":4,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.686,"cd":14.098,"rc":137.65},{"id":"S02","x":-2,"y":-3,"thickness":5.45,"cd":14.107,"rc":134.09},{"id":"S03","x":-1,"y":-3,"thickness":5.598,"cd":14.109,"rc":134.32},{"id":"S04","x":0,"y":-3,"thickness":5.453,"cd":14.062,"rc":140.59},{"id":"S05","x":1,"y":-3,"thickness":5.763,"cd":14.174,"rc":114.21},{"id":"S06","x":2,"y":-3,"thickness":5.432,"cd":14.239,"rc":133.52},{"id":"S07","x":-3,"y":-2,"thickness":5.665,"cd":14.172,"rc":125.25},{"id":"S08","x":-2,"y":-2,"thickness":5.595,"cd":13.992,"rc":122.99},{"id":"S09","x":-1,"y":-2,"thickness":5.419,"cd":14.076,"rc":135.37},{"id":"S10","x":0,"y":-2,"thickness":5.378,"cd":14.106,"rc":128.05},{"id":"S11","x":1,"y":-2,"thickness":5.526,"cd":14.042,"rc":126.44},{"id":"S12","x":2,"y":-2,"thickness":5.499,"cd":14.165,"rc":124.17},{"id":"S13","x":3,"y":-2,"thickness":5.335,"cd":14.173,"rc":119.51},{"id":"S14","x":-3,"y":-1,"thickness":5.586,"cd":13.834,"rc":122.01},{"id":"S15","x":-2,"y":-1,"thickness":5.455,"cd":13.977,"rc":133.25},{"id":"S16","x":-1,"y":-1,"thickness":5.405,"cd":14.134,"rc":127.89},{"id":"S17","x":0,"y":-1,"thickness":5.484,"cd":14.211,"rc":124.51},{"id":"S18","x":1,"y":-1,"thickness":5.451,"cd":14.251,"rc":131.6},{"id":"S19","x":2,"y":-1,"thickness":5.484,"cd":14.2,"rc":126.46},{"id":"S20","x":3,"y":-1,"thickness":5.453,"cd":14.353,"rc":140.64},{"id":"S21","x":-4,"y":0,"thickness":5.63,"cd":14.063,"rc":130.35},{"id":"S22","x":-3,"y":0,"thickness":5.548,"cd":13.966,"rc":133.8},{"id":"S23","x":-2,"y":0,"thickness":5.582,"cd":14.032,"rc":133.25},{"id":"S24","x":-1,"y":0,"thickness":5.375,"cd":13.844,"rc":114.95},{"id":"S25","x":0,"y":0,"thickness":5.517,"cd":14.269,"rc":137.18},{"id":"S26","x":1,"y":0,"thickness":5.233,"cd":14.085,"rc":128.42},{"id":"S27","x":2,"y":0,"thickness":5.18,"cd":13.962,"rc":126.76},{"id":"S28","x":3,"y":0,"thickness":5.619,"cd":14.074,"rc":126.58},{"id":"S29","x":4,"y":0,"thickness":5.485,"cd":14.235,"rc":120.96},{"id":"S30","x":-3,"y":1,"thickness":5.685,"cd":13.94,"rc":122.18},{"id":"S31","x":-2,"y":1,"thickness":5.418,"cd":13.923,"rc":130.06},{"id":"S32","x":-1,"y":1,"thickness":5.412,"cd":14.248,"rc":128.05},{"id":"S33","x":0,"y":1,"thickness":5.448,"cd":14.232,"rc":135.53},{"id":"S34","x":1,"y":1,"thickness":5.405,"cd":14.162,"rc":122.43},{"id":"S35","x":2,"y":1,"thickness":5.357,"cd":13.96,"rc":137.07},{"id":"S36","x":3,"y":1,"thickness":5.378,"cd":14.109,"rc":130.8},{"id":"S37","x":-3,"y":2,"thickness":5.659,"cd":13.966,"rc":121.98},{"id":"S38","x":-2,"y":2,"thickness":5.52,"cd":14.309,"rc":145.74},{"id":"S39","x":-1,"y":2,"thickness":5.566,"cd":14.215,"rc":136.34},{"id":"S40","x":0,"y":2,"thickness":5.435,"cd":14.288,"rc":127.07},{"id":"S41","x":1,"y":2,"thickness":5.555,"cd":14.243,"rc":131.56},{"id":"S42","x":2,"y":2,"thickness":5.707,"cd":14.065,"rc":137.78},{"id":"S43","x":3,"y":2,"thickness":5.499,"cd":14.211,"rc":129.46},{"id":"S44","x":-2,"y":3,"thickness":5.556,"cd":13.821,"rc":139.07},{"id":"S45","x":-1,"y":3,"thickness":5.715,"cd":14.292,"rc":120.44},{"id":"S46","x":0,"y":3,"thickness":5.507,"cd":14.096,"rc":120.36},{"id":"S47","x":1,"y":3,"thickness":5.571,"cd":14.183,"rc":137.16},{"id":"S48","x":2,"y":3,"thickness":5.534,"cd":14.028,"rc":134.84},{"id":"S49","x":0,"y":4,"thickness":5.724,"cd":14.018,"rc":129.52}]},{"id":"C-05","split":"C","lot":"DEMO-L02","chamber":"CH-A","order":5,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.497,"cd":14.046,"rc":120.84},{"id":"S02","x":-2,"y":-3,"thickness":5.374,"cd":13.874,"rc":125.74},{"id":"S03","x":-1,"y":-3,"thickness":5.425,"cd":14.172,"rc":114.19},{"id":"S04","x":0,"y":-3,"thickness":5.616,"cd":14.182,"rc":137.06},{"id":"S05","x":1,"y":-3,"thickness":5.524,"cd":14.176,"rc":142.07},{"id":"S06","x":2,"y":-3,"thickness":5.554,"cd":13.866,"rc":127.62},{"id":"S07","x":-3,"y":-2,"thickness":5.588,"cd":13.864,"rc":128.15},{"id":"S08","x":-2,"y":-2,"thickness":5.457,"cd":13.774,"rc":128.43},{"id":"S09","x":-1,"y":-2,"thickness":5.337,"cd":14.0,"rc":127.01},{"id":"S10","x":0,"y":-2,"thickness":5.209,"cd":14.028,"rc":114.59},{"id":"S11","x":1,"y":-2,"thickness":5.217,"cd":14.331,"rc":130.35},{"id":"S12","x":2,"y":-2,"thickness":5.363,"cd":14.148,"rc":134.17},{"id":"S13","x":3,"y":-2,"thickness":5.475,"cd":14.155,"rc":122.64},{"id":"S14","x":-3,"y":-1,"thickness":5.591,"cd":14.049,"rc":127.26},{"id":"S15","x":-2,"y":-1,"thickness":5.343,"cd":14.008,"rc":123.67},{"id":"S16","x":-1,"y":-1,"thickness":5.235,"cd":13.982,"rc":117.78},{"id":"S17","x":0,"y":-1,"thickness":5.375,"cd":14.066,"rc":121.85},{"id":"S18","x":1,"y":-1,"thickness":5.455,"cd":13.985,"rc":106.28},{"id":"S19","x":2,"y":-1,"thickness":5.436,"cd":14.146,"rc":117.77},{"id":"S20","x":3,"y":-1,"thickness":5.499,"cd":14.098,"rc":138.99},{"id":"S21","x":-4,"y":0,"thickness":5.612,"cd":13.966,"rc":114.5},{"id":"S22","x":-3,"y":0,"thickness":5.355,"cd":13.887,"rc":125.22},{"id":"S23","x":-2,"y":0,"thickness":5.278,"cd":14.002,"rc":131.11},{"id":"S24","x":-1,"y":0,"thickness":5.122,"cd":14.146,"rc":128.09},{"id":"S25","x":0,"y":0,"thickness":5.307,"cd":14.124,"rc":126.46},{"id":"S26","x":1,"y":0,"thickness":5.263,"cd":14.282,"rc":127.84},{"id":"S27","x":2,"y":0,"thickness":5.522,"cd":14.163,"rc":117.03},{"id":"S28","x":3,"y":0,"thickness":5.358,"cd":14.218,"rc":116.08},{"id":"S29","x":4,"y":0,"thickness":5.403,"cd":14.123,"rc":135.46},{"id":"S30","x":-3,"y":1,"thickness":5.54,"cd":13.706,"rc":123.06},{"id":"S31","x":-2,"y":1,"thickness":5.346,"cd":14.18,"rc":110.39},{"id":"S32","x":-1,"y":1,"thickness":5.302,"cd":13.988,"rc":123.83},{"id":"S33","x":0,"y":1,"thickness":5.323,"cd":14.007,"rc":127.53},{"id":"S34","x":1,"y":1,"thickness":5.299,"cd":14.208,"rc":102.14},{"id":"S35","x":2,"y":1,"thickness":5.362,"cd":14.262,"rc":106.33},{"id":"S36","x":3,"y":1,"thickness":5.474,"cd":14.198,"rc":120.72},{"id":"S37","x":-3,"y":2,"thickness":5.671,"cd":13.957,"rc":120.89},{"id":"S38","x":-2,"y":2,"thickness":5.362,"cd":13.994,"rc":130.96},{"id":"S39","x":-1,"y":2,"thickness":5.318,"cd":14.28,"rc":110.07},{"id":"S40","x":0,"y":2,"thickness":5.457,"cd":14.251,"rc":121.14},{"id":"S41","x":1,"y":2,"thickness":5.395,"cd":13.997,"rc":111.87},{"id":"S42","x":2,"y":2,"thickness":5.422,"cd":14.069,"rc":129.96},{"id":"S43","x":3,"y":2,"thickness":5.553,"cd":13.97,"rc":123.96},{"id":"S44","x":-2,"y":3,"thickness":5.433,"cd":14.22,"rc":127.62},{"id":"S45","x":-1,"y":3,"thickness":5.684,"cd":14.137,"rc":126.51},{"id":"S46","x":0,"y":3,"thickness":5.427,"cd":14.215,"rc":128.98},{"id":"S47","x":1,"y":3,"thickness":5.397,"cd":14.408,"rc":125.29},{"id":"S48","x":2,"y":3,"thickness":5.34,"cd":14.297,"rc":114.48},{"id":"S49","x":0,"y":4,"thickness":5.527,"cd":14.107,"rc":120.6}]},{"id":"C-06","split":"C","lot":"DEMO-L02","chamber":"CH-B","order":6,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.598,"cd":14.001,"rc":129.0},{"id":"S02","x":-2,"y":-3,"thickness":5.542,"cd":13.973,"rc":123.33},{"id":"S03","x":-1,"y":-3,"thickness":5.454,"cd":14.076,"rc":120.34},{"id":"S04","x":0,"y":-3,"thickness":5.228,"cd":14.222,"rc":128.13},{"id":"S05","x":1,"y":-3,"thickness":5.431,"cd":14.082,"rc":129.21},{"id":"S06","x":2,"y":-3,"thickness":5.493,"cd":14.209,"rc":115.65},{"id":"S07","x":-3,"y":-2,"thickness":5.527,"cd":14.152,"rc":129.6},{"id":"S08","x":-2,"y":-2,"thickness":5.428,"cd":14.241,"rc":135.22},{"id":"S09","x":-1,"y":-2,"thickness":5.447,"cd":14.117,"rc":124.09},{"id":"S10","x":0,"y":-2,"thickness":5.372,"cd":13.994,"rc":123.14},{"id":"S11","x":1,"y":-2,"thickness":5.629,"cd":14.247,"rc":134.8},{"id":"S12","x":2,"y":-2,"thickness":5.611,"cd":14.136,"rc":119.37},{"id":"S13","x":3,"y":-2,"thickness":5.534,"cd":14.022,"rc":121.09},{"id":"S14","x":-3,"y":-1,"thickness":5.592,"cd":13.956,"rc":131.48},{"id":"S15","x":-2,"y":-1,"thickness":5.424,"cd":14.087,"rc":118.57},{"id":"S16","x":-1,"y":-1,"thickness":5.44,"cd":14.411,"rc":124.59},{"id":"S17","x":0,"y":-1,"thickness":5.273,"cd":13.88,"rc":131.72},{"id":"S18","x":1,"y":-1,"thickness":5.42,"cd":14.137,"rc":125.42},{"id":"S19","x":2,"y":-1,"thickness":5.329,"cd":13.906,"rc":138.51},{"id":"S20","x":3,"y":-1,"thickness":5.476,"cd":14.24,"rc":135.9},{"id":"S21","x":-4,"y":0,"thickness":5.51,"cd":13.963,"rc":132.51},{"id":"S22","x":-3,"y":0,"thickness":5.611,"cd":14.074,"rc":124.15},{"id":"S23","x":-2,"y":0,"thickness":5.531,"cd":13.969,"rc":127.91},{"id":"S24","x":-1,"y":0,"thickness":5.416,"cd":14.092,"rc":104.55},{"id":"S25","x":0,"y":0,"thickness":5.335,"cd":14.042,"rc":117.07},{"id":"S26","x":1,"y":0,"thickness":5.267,"cd":14.235,"rc":121.37},{"id":"S27","x":2,"y":0,"thickness":5.386,"cd":14.373,"rc":121.74},{"id":"S28","x":3,"y":0,"thickness":5.455,"cd":14.184,"rc":116.85},{"id":"S29","x":4,"y":0,"thickness":5.612,"cd":14.261,"rc":128.19},{"id":"S30","x":-3,"y":1,"thickness":5.443,"cd":13.96,"rc":141.65},{"id":"S31","x":-2,"y":1,"thickness":5.46,"cd":13.963,"rc":138.88},{"id":"S32","x":-1,"y":1,"thickness":5.305,"cd":13.936,"rc":114.59},{"id":"S33","x":0,"y":1,"thickness":5.319,"cd":14.163,"rc":123.61},{"id":"S34","x":1,"y":1,"thickness":5.251,"cd":14.104,"rc":127.16},{"id":"S35","x":2,"y":1,"thickness":5.535,"cd":14.214,"rc":132.48},{"id":"S36","x":3,"y":1,"thickness":5.683,"cd":14.257,"rc":126.67},{"id":"S37","x":-3,"y":2,"thickness":5.625,"cd":14.131,"rc":140.44},{"id":"S38","x":-2,"y":2,"thickness":5.538,"cd":13.979,"rc":135.09},{"id":"S39","x":-1,"y":2,"thickness":5.386,"cd":14.153,"rc":115.99},{"id":"S40","x":0,"y":2,"thickness":5.483,"cd":14.106,"rc":137.72},{"id":"S41","x":1,"y":2,"thickness":5.44,"cd":14.3,"rc":134.71},{"id":"S42","x":2,"y":2,"thickness":5.435,"cd":14.277,"rc":130.85},{"id":"S43","x":3,"y":2,"thickness":5.623,"cd":14.198,"rc":126.07},{"id":"S44","x":-2,"y":3,"thickness":5.48,"cd":13.992,"rc":132.35},{"id":"S45","x":-1,"y":3,"thickness":5.368,"cd":13.999,"rc":120.66},{"id":"S46","x":0,"y":3,"thickness":5.582,"cd":14.141,"rc":130.11},{"id":"S47","x":1,"y":3,"thickness":5.589,"cd":14.187,"rc":136.88},{"id":"S48","x":2,"y":3,"thickness":5.449,"cd":14.11,"rc":138.11},{"id":"S49","x":0,"y":4,"thickness":5.446,"cd":14.149,"rc":124.5}]},{"id":"D-01","split":"D","lot":"DEMO-L01","chamber":"CH-A","order":1,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.048,"cd":14.003,"rc":124.62},{"id":"S02","x":-2,"y":-3,"thickness":5.033,"cd":13.989,"rc":121.21},{"id":"S03","x":-1,"y":-3,"thickness":4.991,"cd":13.985,"rc":120.71},{"id":"S04","x":0,"y":-3,"thickness":5.102,"cd":14.202,"rc":109.11},{"id":"S05","x":1,"y":-3,"thickness":4.881,"cd":14.183,"rc":121.36},{"id":"S06","x":2,"y":-3,"thickness":5.111,"cd":13.924,"rc":117.49},{"id":"S07","x":-3,"y":-2,"thickness":4.993,"cd":13.894,"rc":115.55},{"id":"S08","x":-2,"y":-2,"thickness":4.988,"cd":14.159,"rc":123.57},{"id":"S09","x":-1,"y":-2,"thickness":4.872,"cd":13.949,"rc":112.72},{"id":"S10","x":0,"y":-2,"thickness":4.935,"cd":14.066,"rc":113.22},{"id":"S11","x":1,"y":-2,"thickness":5.037,"cd":13.985,"rc":117.44},{"id":"S12","x":2,"y":-2,"thickness":5.036,"cd":14.402,"rc":112.5},{"id":"S13","x":3,"y":-2,"thickness":5.085,"cd":14.092,"rc":114.99},{"id":"S14","x":-3,"y":-1,"thickness":4.931,"cd":13.863,"rc":111.95},{"id":"S15","x":-2,"y":-1,"thickness":5.001,"cd":14.24,"rc":120.64},{"id":"S16","x":-1,"y":-1,"thickness":4.913,"cd":14.055,"rc":113.7},{"id":"S17","x":0,"y":-1,"thickness":4.898,"cd":13.82,"rc":118.93},{"id":"S18","x":1,"y":-1,"thickness":4.905,"cd":13.908,"rc":110.37},{"id":"S19","x":2,"y":-1,"thickness":4.999,"cd":14.157,"rc":112.96},{"id":"S20","x":3,"y":-1,"thickness":5.069,"cd":14.239,"rc":120.33},{"id":"S21","x":-4,"y":0,"thickness":5.031,"cd":13.731,"rc":117.63},{"id":"S22","x":-3,"y":0,"thickness":5.115,"cd":13.701,"rc":111.73},{"id":"S23","x":-2,"y":0,"thickness":4.935,"cd":13.705,"rc":116.1},{"id":"S24","x":-1,"y":0,"thickness":4.949,"cd":14.124,"rc":107.17},{"id":"S25","x":0,"y":0,"thickness":5.008,"cd":14.053,"rc":116.79},{"id":"S26","x":1,"y":0,"thickness":4.941,"cd":14.117,"rc":123.68},{"id":"S27","x":2,"y":0,"thickness":4.891,"cd":14.011,"rc":117.7},{"id":"S28","x":3,"y":0,"thickness":4.995,"cd":14.111,"rc":110.09},{"id":"S29","x":4,"y":0,"thickness":5.039,"cd":14.002,"rc":115.82},{"id":"S30","x":-3,"y":1,"thickness":4.996,"cd":14.052,"rc":112.52},{"id":"S31","x":-2,"y":1,"thickness":5.013,"cd":13.86,"rc":123.58},{"id":"S32","x":-1,"y":1,"thickness":4.941,"cd":13.75,"rc":117.91},{"id":"S33","x":0,"y":1,"thickness":4.923,"cd":13.883,"rc":114.01},{"id":"S34","x":1,"y":1,"thickness":4.991,"cd":14.04,"rc":123.22},{"id":"S35","x":2,"y":1,"thickness":4.964,"cd":13.99,"rc":113.17},{"id":"S36","x":3,"y":1,"thickness":5.062,"cd":14.292,"rc":121.55},{"id":"S37","x":-3,"y":2,"thickness":4.99,"cd":14.042,"rc":113.94},{"id":"S38","x":-2,"y":2,"thickness":5.01,"cd":14.109,"rc":113.41},{"id":"S39","x":-1,"y":2,"thickness":5.033,"cd":14.069,"rc":115.58},{"id":"S40","x":0,"y":2,"thickness":5.024,"cd":14.022,"rc":112.64},{"id":"S41","x":1,"y":2,"thickness":4.936,"cd":14.217,"rc":119.44},{"id":"S42","x":2,"y":2,"thickness":4.955,"cd":13.907,"rc":104.77},{"id":"S43","x":3,"y":2,"thickness":5.024,"cd":13.994,"rc":115.51},{"id":"S44","x":-2,"y":3,"thickness":5.053,"cd":13.846,"rc":114.72},{"id":"S45","x":-1,"y":3,"thickness":5.064,"cd":14.135,"rc":115.83},{"id":"S46","x":0,"y":3,"thickness":5.07,"cd":13.969,"rc":110.91},{"id":"S47","x":1,"y":3,"thickness":5.048,"cd":14.147,"rc":116.52},{"id":"S48","x":2,"y":3,"thickness":5.056,"cd":14.064,"rc":129.61},{"id":"S49","x":0,"y":4,"thickness":5.118,"cd":13.791,"rc":119.72}]},{"id":"D-02","split":"D","lot":"DEMO-L01","chamber":"CH-B","order":2,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.094,"cd":14.092,"rc":115.77},{"id":"S02","x":-2,"y":-3,"thickness":4.998,"cd":13.835,"rc":122.55},{"id":"S03","x":-1,"y":-3,"thickness":5.068,"cd":13.991,"rc":124.31},{"id":"S04","x":0,"y":-3,"thickness":5.146,"cd":14.036,"rc":130.17},{"id":"S05","x":1,"y":-3,"thickness":5.133,"cd":14.14,"rc":119.34},{"id":"S06","x":2,"y":-3,"thickness":5.129,"cd":14.178,"rc":130.41},{"id":"S07","x":-3,"y":-2,"thickness":5.088,"cd":13.913,"rc":121.75},{"id":"S08","x":-2,"y":-2,"thickness":5.078,"cd":13.906,"rc":119.81},{"id":"S09","x":-1,"y":-2,"thickness":5.043,"cd":14.028,"rc":117.88},{"id":"S10","x":0,"y":-2,"thickness":5.117,"cd":13.977,"rc":123.76},{"id":"S11","x":1,"y":-2,"thickness":5.053,"cd":13.859,"rc":121.17},{"id":"S12","x":2,"y":-2,"thickness":5.068,"cd":14.124,"rc":122.68},{"id":"S13","x":3,"y":-2,"thickness":5.031,"cd":13.941,"rc":117.76},{"id":"S14","x":-3,"y":-1,"thickness":5.046,"cd":13.806,"rc":119.57},{"id":"S15","x":-2,"y":-1,"thickness":5.078,"cd":13.919,"rc":124.11},{"id":"S16","x":-1,"y":-1,"thickness":4.985,"cd":13.984,"rc":113.26},{"id":"S17","x":0,"y":-1,"thickness":5.053,"cd":13.983,"rc":124.45},{"id":"S18","x":1,"y":-1,"thickness":5.03,"cd":13.948,"rc":119.6},{"id":"S19","x":2,"y":-1,"thickness":5.048,"cd":14.043,"rc":120.48},{"id":"S20","x":3,"y":-1,"thickness":5.077,"cd":14.071,"rc":125.87},{"id":"S21","x":-4,"y":0,"thickness":5.102,"cd":13.863,"rc":112.04},{"id":"S22","x":-3,"y":0,"thickness":5.113,"cd":14.098,"rc":124.19},{"id":"S23","x":-2,"y":0,"thickness":5.042,"cd":13.775,"rc":125.0},{"id":"S24","x":-1,"y":0,"thickness":5.118,"cd":13.899,"rc":116.15},{"id":"S25","x":0,"y":0,"thickness":5.049,"cd":13.978,"rc":127.37},{"id":"S26","x":1,"y":0,"thickness":5.016,"cd":14.163,"rc":119.16},{"id":"S27","x":2,"y":0,"thickness":5.057,"cd":14.134,"rc":128.69},{"id":"S28","x":3,"y":0,"thickness":5.121,"cd":14.176,"rc":124.12},{"id":"S29","x":4,"y":0,"thickness":5.138,"cd":14.124,"rc":120.11},{"id":"S30","x":-3,"y":1,"thickness":5.056,"cd":13.845,"rc":121.54},{"id":"S31","x":-2,"y":1,"thickness":5.137,"cd":13.896,"rc":111.6},{"id":"S32","x":-1,"y":1,"thickness":5.021,"cd":13.946,"rc":120.6},{"id":"S33","x":0,"y":1,"thickness":5.042,"cd":14.079,"rc":117.81},{"id":"S34","x":1,"y":1,"thickness":5.108,"cd":14.034,"rc":117.94},{"id":"S35","x":2,"y":1,"thickness":5.043,"cd":14.175,"rc":119.72},{"id":"S36","x":3,"y":1,"thickness":5.115,"cd":14.11,"rc":117.36},{"id":"S37","x":-3,"y":2,"thickness":5.149,"cd":13.836,"rc":116.62},{"id":"S38","x":-2,"y":2,"thickness":4.967,"cd":14.092,"rc":119.95},{"id":"S39","x":-1,"y":2,"thickness":5.033,"cd":14.032,"rc":121.59},{"id":"S40","x":0,"y":2,"thickness":5.021,"cd":14.208,"rc":123.13},{"id":"S41","x":1,"y":2,"thickness":5.07,"cd":13.989,"rc":123.26},{"id":"S42","x":2,"y":2,"thickness":4.99,"cd":14.045,"rc":135.44},{"id":"S43","x":3,"y":2,"thickness":5.099,"cd":14.312,"rc":125.19},{"id":"S44","x":-2,"y":3,"thickness":5.164,"cd":13.751,"rc":115.98},{"id":"S45","x":-1,"y":3,"thickness":5.141,"cd":13.982,"rc":130.48},{"id":"S46","x":0,"y":3,"thickness":5.099,"cd":14.202,"rc":116.73},{"id":"S47","x":1,"y":3,"thickness":5.089,"cd":13.899,"rc":131.93},{"id":"S48","x":2,"y":3,"thickness":5.117,"cd":14.008,"rc":123.0},{"id":"S49","x":0,"y":4,"thickness":5.056,"cd":14.205,"rc":124.21}]},{"id":"D-03","split":"D","lot":"DEMO-L01","chamber":"CH-A","order":3,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.118,"cd":13.913,"rc":122.46},{"id":"S02","x":-2,"y":-3,"thickness":5.083,"cd":13.95,"rc":121.63},{"id":"S03","x":-1,"y":-3,"thickness":5.018,"cd":13.934,"rc":115.79},{"id":"S04","x":0,"y":-3,"thickness":5.019,"cd":14.069,"rc":121.13},{"id":"S05","x":1,"y":-3,"thickness":4.999,"cd":14.124,"rc":117.92},{"id":"S06","x":2,"y":-3,"thickness":5.045,"cd":13.982,"rc":120.85},{"id":"S07","x":-3,"y":-2,"thickness":5.087,"cd":13.831,"rc":111.91},{"id":"S08","x":-2,"y":-2,"thickness":4.981,"cd":13.643,"rc":123.53},{"id":"S09","x":-1,"y":-2,"thickness":5.056,"cd":13.974,"rc":107.78},{"id":"S10","x":0,"y":-2,"thickness":5.013,"cd":14.093,"rc":119.98},{"id":"S11","x":1,"y":-2,"thickness":5.015,"cd":14.178,"rc":115.7},{"id":"S12","x":2,"y":-2,"thickness":5.06,"cd":14.027,"rc":117.11},{"id":"S13","x":3,"y":-2,"thickness":5.074,"cd":14.113,"rc":115.84},{"id":"S14","x":-3,"y":-1,"thickness":5.038,"cd":13.695,"rc":116.85},{"id":"S15","x":-2,"y":-1,"thickness":5.031,"cd":13.777,"rc":124.97},{"id":"S16","x":-1,"y":-1,"thickness":4.932,"cd":14.093,"rc":113.0},{"id":"S17","x":0,"y":-1,"thickness":5.039,"cd":13.807,"rc":122.68},{"id":"S18","x":1,"y":-1,"thickness":5.012,"cd":13.808,"rc":124.91},{"id":"S19","x":2,"y":-1,"thickness":4.974,"cd":14.067,"rc":109.1},{"id":"S20","x":3,"y":-1,"thickness":5.021,"cd":14.231,"rc":115.79},{"id":"S21","x":-4,"y":0,"thickness":5.095,"cd":13.838,"rc":116.78},{"id":"S22","x":-3,"y":0,"thickness":4.948,"cd":14.047,"rc":118.28},{"id":"S23","x":-2,"y":0,"thickness":4.991,"cd":13.814,"rc":119.8},{"id":"S24","x":-1,"y":0,"thickness":4.997,"cd":13.928,"rc":123.08},{"id":"S25","x":0,"y":0,"thickness":5.026,"cd":14.089,"rc":110.98},{"id":"S26","x":1,"y":0,"thickness":4.983,"cd":13.904,"rc":121.19},{"id":"S27","x":2,"y":0,"thickness":5.002,"cd":14.11,"rc":114.33},{"id":"S28","x":3,"y":0,"thickness":5.039,"cd":14.114,"rc":124.61},{"id":"S29","x":4,"y":0,"thickness":5.001,"cd":14.26,"rc":115.14},{"id":"S30","x":-3,"y":1,"thickness":5.064,"cd":13.759,"rc":122.65},{"id":"S31","x":-2,"y":1,"thickness":5.033,"cd":13.849,"rc":129.72},{"id":"S32","x":-1,"y":1,"thickness":4.986,"cd":14.024,"rc":115.13},{"id":"S33","x":0,"y":1,"thickness":5.022,"cd":13.993,"rc":128.73},{"id":"S34","x":1,"y":1,"thickness":5.047,"cd":14.002,"rc":107.26},{"id":"S35","x":2,"y":1,"thickness":5.034,"cd":13.976,"rc":112.0},{"id":"S36","x":3,"y":1,"thickness":5.005,"cd":14.058,"rc":118.09},{"id":"S37","x":-3,"y":2,"thickness":5.007,"cd":13.797,"rc":117.95},{"id":"S38","x":-2,"y":2,"thickness":4.984,"cd":13.915,"rc":123.01},{"id":"S39","x":-1,"y":2,"thickness":5.186,"cd":13.756,"rc":120.4},{"id":"S40","x":0,"y":2,"thickness":5.017,"cd":14.015,"rc":125.47},{"id":"S41","x":1,"y":2,"thickness":5.076,"cd":13.892,"rc":113.87},{"id":"S42","x":2,"y":2,"thickness":4.972,"cd":14.149,"rc":116.6},{"id":"S43","x":3,"y":2,"thickness":4.973,"cd":14.075,"rc":112.47},{"id":"S44","x":-2,"y":3,"thickness":4.984,"cd":13.828,"rc":119.21},{"id":"S45","x":-1,"y":3,"thickness":5.005,"cd":14.089,"rc":120.32},{"id":"S46","x":0,"y":3,"thickness":5.081,"cd":14.288,"rc":122.14},{"id":"S47","x":1,"y":3,"thickness":5.056,"cd":14.091,"rc":129.93},{"id":"S48","x":2,"y":3,"thickness":5.139,"cd":14.143,"rc":119.21},{"id":"S49","x":0,"y":4,"thickness":5.116,"cd":13.882,"rc":115.6}]},{"id":"D-04","split":"D","lot":"DEMO-L02","chamber":"CH-B","order":4,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.169,"cd":14.172,"rc":113.38},{"id":"S02","x":-2,"y":-3,"thickness":5.124,"cd":14.015,"rc":117.22},{"id":"S03","x":-1,"y":-3,"thickness":5.097,"cd":13.92,"rc":119.32},{"id":"S04","x":0,"y":-3,"thickness":5.109,"cd":14.063,"rc":125.46},{"id":"S05","x":1,"y":-3,"thickness":5.089,"cd":14.144,"rc":126.11},{"id":"S06","x":2,"y":-3,"thickness":5.145,"cd":13.924,"rc":126.88},{"id":"S07","x":-3,"y":-2,"thickness":5.112,"cd":14.029,"rc":122.55},{"id":"S08","x":-2,"y":-2,"thickness":5.122,"cd":13.75,"rc":129.16},{"id":"S09","x":-1,"y":-2,"thickness":5.166,"cd":13.809,"rc":128.76},{"id":"S10","x":0,"y":-2,"thickness":5.058,"cd":13.775,"rc":130.77},{"id":"S11","x":1,"y":-2,"thickness":5.018,"cd":13.855,"rc":116.54},{"id":"S12","x":2,"y":-2,"thickness":5.082,"cd":13.976,"rc":121.94},{"id":"S13","x":3,"y":-2,"thickness":5.11,"cd":14.137,"rc":130.85},{"id":"S14","x":-3,"y":-1,"thickness":5.125,"cd":14.063,"rc":118.38},{"id":"S15","x":-2,"y":-1,"thickness":5.079,"cd":13.964,"rc":120.78},{"id":"S16","x":-1,"y":-1,"thickness":5.033,"cd":13.894,"rc":126.65},{"id":"S17","x":0,"y":-1,"thickness":5.043,"cd":13.947,"rc":121.89},{"id":"S18","x":1,"y":-1,"thickness":5.07,"cd":14.08,"rc":111.99},{"id":"S19","x":2,"y":-1,"thickness":5.112,"cd":13.979,"rc":133.07},{"id":"S20","x":3,"y":-1,"thickness":5.124,"cd":14.016,"rc":126.44},{"id":"S21","x":-4,"y":0,"thickness":5.102,"cd":14.135,"rc":123.74},{"id":"S22","x":-3,"y":0,"thickness":5.065,"cd":13.882,"rc":125.8},{"id":"S23","x":-2,"y":0,"thickness":5.059,"cd":14.04,"rc":126.94},{"id":"S24","x":-1,"y":0,"thickness":5.045,"cd":13.996,"rc":122.54},{"id":"S25","x":0,"y":0,"thickness":5.079,"cd":14.007,"rc":102.98},{"id":"S26","x":1,"y":0,"thickness":5.014,"cd":13.949,"rc":129.69},{"id":"S27","x":2,"y":0,"thickness":5.057,"cd":14.066,"rc":127.4},{"id":"S28","x":3,"y":0,"thickness":5.103,"cd":14.207,"rc":127.6},{"id":"S29","x":4,"y":0,"thickness":5.103,"cd":14.076,"rc":126.15},{"id":"S30","x":-3,"y":1,"thickness":5.114,"cd":14.077,"rc":117.12},{"id":"S31","x":-2,"y":1,"thickness":5.156,"cd":13.981,"rc":119.12},{"id":"S32","x":-1,"y":1,"thickness":5.082,"cd":13.839,"rc":115.61},{"id":"S33","x":0,"y":1,"thickness":5.059,"cd":13.971,"rc":123.44},{"id":"S34","x":1,"y":1,"thickness":5.13,"cd":14.017,"rc":122.84},{"id":"S35","x":2,"y":1,"thickness":5.08,"cd":14.037,"rc":123.88},{"id":"S36","x":3,"y":1,"thickness":5.095,"cd":14.061,"rc":130.5},{"id":"S37","x":-3,"y":2,"thickness":5.035,"cd":13.962,"rc":123.7},{"id":"S38","x":-2,"y":2,"thickness":5.156,"cd":14.098,"rc":125.96},{"id":"S39","x":-1,"y":2,"thickness":5.181,"cd":13.839,"rc":121.31},{"id":"S40","x":0,"y":2,"thickness":5.135,"cd":14.0,"rc":125.85},{"id":"S41","x":1,"y":2,"thickness":5.176,"cd":13.767,"rc":120.47},{"id":"S42","x":2,"y":2,"thickness":5.077,"cd":14.031,"rc":119.48},{"id":"S43","x":3,"y":2,"thickness":5.098,"cd":14.177,"rc":112.26},{"id":"S44","x":-2,"y":3,"thickness":5.171,"cd":13.986,"rc":121.59},{"id":"S45","x":-1,"y":3,"thickness":5.046,"cd":14.092,"rc":121.6},{"id":"S46","x":0,"y":3,"thickness":5.093,"cd":14.245,"rc":119.22},{"id":"S47","x":1,"y":3,"thickness":5.044,"cd":14.052,"rc":122.08},{"id":"S48","x":2,"y":3,"thickness":5.084,"cd":14.038,"rc":117.33},{"id":"S49","x":0,"y":4,"thickness":5.07,"cd":13.933,"rc":128.49}]},{"id":"D-05","split":"D","lot":"DEMO-L02","chamber":"CH-A","order":5,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.066,"cd":14.216,"rc":114.44},{"id":"S02","x":-2,"y":-3,"thickness":5.048,"cd":14.138,"rc":111.92},{"id":"S03","x":-1,"y":-3,"thickness":5.137,"cd":13.969,"rc":114.63},{"id":"S04","x":0,"y":-3,"thickness":5.069,"cd":14.039,"rc":117.16},{"id":"S05","x":1,"y":-3,"thickness":5.016,"cd":14.353,"rc":115.37},{"id":"S06","x":2,"y":-3,"thickness":5.057,"cd":14.134,"rc":116.16},{"id":"S07","x":-3,"y":-2,"thickness":5.046,"cd":13.903,"rc":119.53},{"id":"S08","x":-2,"y":-2,"thickness":5.069,"cd":13.932,"rc":117.83},{"id":"S09","x":-1,"y":-2,"thickness":5.022,"cd":14.045,"rc":111.13},{"id":"S10","x":0,"y":-2,"thickness":5.102,"cd":13.797,"rc":123.54},{"id":"S11","x":1,"y":-2,"thickness":5.022,"cd":13.89,"rc":117.12},{"id":"S12","x":2,"y":-2,"thickness":5.092,"cd":13.973,"rc":120.67},{"id":"S13","x":3,"y":-2,"thickness":5.078,"cd":14.129,"rc":124.94},{"id":"S14","x":-3,"y":-1,"thickness":5.095,"cd":13.765,"rc":121.77},{"id":"S15","x":-2,"y":-1,"thickness":5.015,"cd":14.223,"rc":116.06},{"id":"S16","x":-1,"y":-1,"thickness":5.019,"cd":14.001,"rc":125.29},{"id":"S17","x":0,"y":-1,"thickness":4.991,"cd":13.863,"rc":117.0},{"id":"S18","x":1,"y":-1,"thickness":4.964,"cd":14.282,"rc":117.18},{"id":"S19","x":2,"y":-1,"thickness":5.102,"cd":13.807,"rc":116.95},{"id":"S20","x":3,"y":-1,"thickness":5.093,"cd":14.142,"rc":118.18},{"id":"S21","x":-4,"y":0,"thickness":4.993,"cd":13.652,"rc":114.58},{"id":"S22","x":-3,"y":0,"thickness":5.086,"cd":14.271,"rc":118.6},{"id":"S23","x":-2,"y":0,"thickness":5.012,"cd":13.876,"rc":111.05},{"id":"S24","x":-1,"y":0,"thickness":5.068,"cd":14.037,"rc":109.2},{"id":"S25","x":0,"y":0,"thickness":5.048,"cd":13.927,"rc":122.63},{"id":"S26","x":1,"y":0,"thickness":5.019,"cd":13.874,"rc":122.78},{"id":"S27","x":2,"y":0,"thickness":5.041,"cd":14.107,"rc":112.74},{"id":"S28","x":3,"y":0,"thickness":5.127,"cd":14.148,"rc":117.05},{"id":"S29","x":4,"y":0,"thickness":5.029,"cd":14.234,"rc":119.76},{"id":"S30","x":-3,"y":1,"thickness":5.044,"cd":14.0,"rc":122.52},{"id":"S31","x":-2,"y":1,"thickness":5.036,"cd":13.872,"rc":123.01},{"id":"S32","x":-1,"y":1,"thickness":5.006,"cd":13.911,"rc":121.91},{"id":"S33","x":0,"y":1,"thickness":5.021,"cd":14.009,"rc":111.76},{"id":"S34","x":1,"y":1,"thickness":5.034,"cd":14.092,"rc":123.08},{"id":"S35","x":2,"y":1,"thickness":4.953,"cd":14.037,"rc":118.03},{"id":"S36","x":3,"y":1,"thickness":5.055,"cd":13.95,"rc":122.46},{"id":"S37","x":-3,"y":2,"thickness":5.076,"cd":14.024,"rc":122.24},{"id":"S38","x":-2,"y":2,"thickness":5.063,"cd":13.941,"rc":110.59},{"id":"S39","x":-1,"y":2,"thickness":5.013,"cd":13.9,"rc":118.38},{"id":"S40","x":0,"y":2,"thickness":4.982,"cd":14.146,"rc":119.74},{"id":"S41","x":1,"y":2,"thickness":5.028,"cd":13.985,"rc":118.24},{"id":"S42","x":2,"y":2,"thickness":5.036,"cd":13.953,"rc":119.63},{"id":"S43","x":3,"y":2,"thickness":5.107,"cd":13.984,"rc":117.59},{"id":"S44","x":-2,"y":3,"thickness":5.04,"cd":13.944,"rc":111.65},{"id":"S45","x":-1,"y":3,"thickness":5.021,"cd":14.053,"rc":126.09},{"id":"S46","x":0,"y":3,"thickness":5.131,"cd":14.081,"rc":108.82},{"id":"S47","x":1,"y":3,"thickness":5.007,"cd":14.311,"rc":115.98},{"id":"S48","x":2,"y":3,"thickness":4.996,"cd":14.084,"rc":118.37},{"id":"S49","x":0,"y":4,"thickness":5.069,"cd":13.896,"rc":110.44}]},{"id":"D-06","split":"D","lot":"DEMO-L02","chamber":"CH-B","order":6,"sites":[{"id":"S01","x":0,"y":-4,"thickness":5.1,"cd":14.227,"rc":114.29},{"id":"S02","x":-2,"y":-3,"thickness":5.103,"cd":14.162,"rc":130.24},{"id":"S03","x":-1,"y":-3,"thickness":5.089,"cd":14.201,"rc":107.91},{"id":"S04","x":0,"y":-3,"thickness":5.051,"cd":14.271,"rc":114.64},{"id":"S05","x":1,"y":-3,"thickness":5.045,"cd":14.285,"rc":116.74},{"id":"S06","x":2,"y":-3,"thickness":5.184,"cd":13.835,"rc":127.8},{"id":"S07","x":-3,"y":-2,"thickness":5.095,"cd":13.866,"rc":125.99},{"id":"S08","x":-2,"y":-2,"thickness":5.091,"cd":13.807,"rc":121.08},{"id":"S09","x":-1,"y":-2,"thickness":5.078,"cd":13.935,"rc":124.38},{"id":"S10","x":0,"y":-2,"thickness":4.936,"cd":14.078,"rc":124.17},{"id":"S11","x":1,"y":-2,"thickness":5.099,"cd":13.965,"rc":121.36},{"id":"S12","x":2,"y":-2,"thickness":5.074,"cd":13.933,"rc":106.97},{"id":"S13","x":3,"y":-2,"thickness":5.115,"cd":14.215,"rc":120.84},{"id":"S14","x":-3,"y":-1,"thickness":5.071,"cd":13.969,"rc":137.25},{"id":"S15","x":-2,"y":-1,"thickness":5.045,"cd":13.89,"rc":125.78},{"id":"S16","x":-1,"y":-1,"thickness":4.973,"cd":14.12,"rc":115.6},{"id":"S17","x":0,"y":-1,"thickness":5.05,"cd":13.992,"rc":123.76},{"id":"S18","x":1,"y":-1,"thickness":5.13,"cd":14.158,"rc":128.54},{"id":"S19","x":2,"y":-1,"thickness":5.089,"cd":13.949,"rc":124.17},{"id":"S20","x":3,"y":-1,"thickness":5.106,"cd":14.224,"rc":115.3},{"id":"S21","x":-4,"y":0,"thickness":5.12,"cd":13.777,"rc":125.5},{"id":"S22","x":-3,"y":0,"thickness":5.028,"cd":13.788,"rc":128.75},{"id":"S23","x":-2,"y":0,"thickness":5.05,"cd":13.923,"rc":118.49},{"id":"S24","x":-1,"y":0,"thickness":5.07,"cd":13.877,"rc":120.7},{"id":"S25","x":0,"y":0,"thickness":5.115,"cd":14.11,"rc":115.96},{"id":"S26","x":1,"y":0,"thickness":4.96,"cd":14.16,"rc":125.94},{"id":"S27","x":2,"y":0,"thickness":5.001,"cd":14.176,"rc":114.42},{"id":"S28","x":3,"y":0,"thickness":5.089,"cd":14.264,"rc":125.71},{"id":"S29","x":4,"y":0,"thickness":5.11,"cd":14.053,"rc":129.75},{"id":"S30","x":-3,"y":1,"thickness":5.075,"cd":14.075,"rc":127.1},{"id":"S31","x":-2,"y":1,"thickness":5.046,"cd":14.038,"rc":118.17},{"id":"S32","x":-1,"y":1,"thickness":4.949,"cd":13.955,"rc":114.9},{"id":"S33","x":0,"y":1,"thickness":5.101,"cd":14.052,"rc":122.92},{"id":"S34","x":1,"y":1,"thickness":5.078,"cd":14.102,"rc":119.27},{"id":"S35","x":2,"y":1,"thickness":5.034,"cd":13.886,"rc":123.15},{"id":"S36","x":3,"y":1,"thickness":5.092,"cd":14.038,"rc":122.23},{"id":"S37","x":-3,"y":2,"thickness":5.097,"cd":14.094,"rc":130.71},{"id":"S38","x":-2,"y":2,"thickness":5.127,"cd":13.894,"rc":116.99},{"id":"S39","x":-1,"y":2,"thickness":5.097,"cd":13.887,"rc":122.19},{"id":"S40","x":0,"y":2,"thickness":5.078,"cd":14.066,"rc":120.86},{"id":"S41","x":1,"y":2,"thickness":5.011,"cd":14.075,"rc":112.39},{"id":"S42","x":2,"y":2,"thickness":4.937,"cd":14.147,"rc":124.96},{"id":"S43","x":3,"y":2,"thickness":5.076,"cd":13.893,"rc":120.46},{"id":"S44","x":-2,"y":3,"thickness":5.009,"cd":13.93,"rc":121.65},{"id":"S45","x":-1,"y":3,"thickness":5.064,"cd":13.9,"rc":125.7},{"id":"S46","x":0,"y":3,"thickness":5.016,"cd":14.188,"rc":116.72},{"id":"S47","x":1,"y":3,"thickness":5.09,"cd":14.133,"rc":127.51},{"id":"S48","x":2,"y":3,"thickness":5.151,"cd":14.007,"rc":122.27},{"id":"S49","x":0,"y":4,"thickness":5.071,"cd":14.156,"rc":120.56}]}]}</script>
 <script>
 const RAW = JSON.parse(document.getElementById('report-data').textContent);
-
 const WAFER_PAL = ['#F2F5FA','#DDE5F0','#BCC9DC','#8FA4C2','#5877A3','#264C80','#0E1B2E'];
 
 const state = {
   lot: 'ALL',
   chamber: 'ALL',
   metric: 'thickness',
-  selectedWafers: { A: 'A-04', B: 'B-04', C: 'C-04', D: 'D-04' },
-  whiteBg: false
+  selectedWafers: { A: 'A-04', B: 'B-04', C: 'C-04', D: 'D-04' }
 };
 
 function cv(name) {
@@ -915,7 +965,6 @@ function computeStats(wafers) {
         oosPct: vals.length ? (100 * oos / vals.length) : 0
       };
     });
-    // Total distinct site having any metric OOS
     let anyOos = 0;
     ws.forEach(w => w.sites.forEach(st => {
       if (isOos(st.thickness, 'thickness') || isOos(st.cd, 'cd') || isOos(st.rc, 'rc')) anyOos++;
@@ -939,9 +988,6 @@ function computeStats(wafers) {
   return { bySplit, waferSummaries };
 }
 
-/* =====================================================================
-   C1-SMOOTH CONCAVE-FILLETED ㄱ & ㄴ OPTICAL GLASS POLYGON ENGINE
-   ===================================================================== */
 function buildGammaPath(W, H, H1, WL, R) {
   const r = Math.max(4, Math.min(R, H1 / 2 - 2, (W - WL) / 2 - 2, (H - H1) / 2 - 2));
   return [
@@ -986,7 +1032,6 @@ function syncPolygonHulls() {
   if (window.innerWidth <= 920) return;
   const R = Number(cv('--poly-fillet')) || 20;
 
-  // Zone 1: ㄱ Hull
   const zG = document.getElementById('zoneGamma');
   const gTop = document.getElementById('gammaTop');
   const gLeg = document.getElementById('gammaLeg');
@@ -997,11 +1042,8 @@ function syncPolygonHulls() {
     const dG = buildGammaPath(Wg, Hg, H1, WL, R);
     document.getElementById('svgGamma').setAttribute('viewBox', `0 0 ${Wg} ${Hg}`);
     document.getElementById('pathGammaFill').setAttribute('d', dG);
-    document.getElementById('pathGammaSpec').setAttribute('d', dG);
-    document.getElementById('frostGamma').style.clipPath = `path('${dG}')`;
   }
 
-  // Zone 2: ㄴ Hull
   const zN = document.getElementById('zoneNieun');
   const nStem = document.getElementById('nieunStem');
   const nBase = document.getElementById('nieunBase');
@@ -1012,29 +1054,18 @@ function syncPolygonHulls() {
     const dN = buildNieunPath(Wn, Hn, HT, WS, R);
     document.getElementById('svgNieun').setAttribute('viewBox', `0 0 ${Wn} ${Hn}`);
     document.getElementById('pathNieunFill').setAttribute('d', dN);
-    document.getElementById('pathNieunSpec').setAttribute('d', dN);
-    document.getElementById('frostNieun').style.clipPath = `path('${dN}')`;
   }
 }
 
-/* =====================================================================
-   RENDER ALL DATA-DRIVEN PANELS
-   ===================================================================== */
 function renderReport() {
   const wafers = filteredWafers();
   const { bySplit, waferSummaries } = computeStats(wafers);
 
-  const lotLabel = state.lot === 'ALL' ? '모든 Lot' : state.lot;
-  const chLabel = state.chamber === 'ALL' ? '모든 Chamber' : state.chamber;
   const totalSites = wafers.reduce((s, w) => s + w.sites.length, 0);
-
-  document.getElementById('scopeMeta').innerHTML = `
-    <div>${lotLabel} · ${chLabel}</div>
-    <div style="margin-top:2px;color:var(--ink-2);">4 Splits · ${wafers.length} Wafers · ${totalSites.toLocaleString()} Sites</div>
-  `;
+  document.getElementById('scopeMeta').textContent =
+    `4 Splits · ${wafers.length} Wafers · ${totalSites.toLocaleString()} Sites`;
   document.getElementById('windowCountBadge').textContent = `n = ${wafers.length} wafers`;
 
-  // Smoked Sapphire Pocket
   const sA = bySplit.A, sD = bySplit.D;
   const dRcPct = sA.rc.mean ? ((sD.rc.mean - sA.rc.mean) / sA.rc.mean) * 100 : 0;
   document.getElementById('pkDeltaRc').innerHTML = `${dRcPct.toFixed(1)}<span class="tier1-unit">%</span>`;
@@ -1074,8 +1105,8 @@ function renderWindowPlot(bySplit, waferSummaries) {
   const xP = v => pad.l + pw * ((v - xDom[0]) / (xDom[1] - xDom[0]));
   const yP = v => pad.t + ph * (1 - (v - yDom[0]) / (yDom[1] - yDom[0]));
 
-  const ink2 = cv('--ink-2'), ink3 = cv('--ink-3'), line = cv('--line');
-  const hero = cv('--hero'), oos = cv('--oos'), ctx = cv('--ctx');
+  const ink2 = cv('--ink-2'), ink3 = cv('--ink-3'), gridCol = cv('--chart-grid');
+  const hero = cv('--hero'), oos = cv('--danger'), ctx = cv('--ctx');
   const xUsl = xP(5.50), yUsl = yP(150);
 
   let svg = `<svg class="c-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="2D Operating Window">
@@ -1091,12 +1122,12 @@ function renderWindowPlot(bySplit, waferSummaries) {
 
   [4.9, 5.0, 5.2, 5.4, 5.5].forEach(tx => {
     const x = xP(tx);
-    svg += `<line x1="${x}" x2="${x}" y1="${pad.t}" y2="${pad.t + ph}" stroke="${line}" stroke-width="1" />`;
+    svg += `<line x1="${x}" x2="${x}" y1="${pad.t}" y2="${pad.t + ph}" stroke="${gridCol}" stroke-width="1" />`;
     svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="10.5" fill="${tx === 5.5 ? oos : ink3}" style="font-family:var(--font-mono)">${tx.toFixed(1)}</text>`;
   });
   [115, 130, 150].forEach(ty => {
     const y = yP(ty);
-    svg += `<line x1="${pad.l}" x2="${pad.l + pw}" y1="${y}" y2="${y}" stroke="${line}" stroke-width="1" />`;
+    svg += `<line x1="${pad.l}" x2="${pad.l + pw}" y1="${y}" y2="${y}" stroke="${gridCol}" stroke-width="1" />`;
     svg += `<text x="${pad.l - 7}" y="${y + 3.5}" text-anchor="end" font-size="10.5" fill="${ty === 150 ? oos : ink3}" style="font-family:var(--font-mono)">${ty}</text>`;
   });
 
@@ -1140,7 +1171,7 @@ function renderWindowPlot(bySplit, waferSummaries) {
     svg += `<text x="${dx + 28}" y="${dy + 4}" font-size="13" fill="${hero}" style="font-weight:600;">D · ${bySplit.D.rc.mean.toFixed(1)}Ω (최적 안전창)</text>`;
   }
 
-  svg += `<line x1="${pad.l}" x2="${pad.l + pw}" y1="${pad.t + ph}" y2="${pad.t + ph}" stroke="${line}" stroke-width="1.2" />`;
+  svg += `<line x1="${pad.l}" x2="${pad.l + pw}" y1="${pad.t + ph}" y2="${pad.t + ph}" stroke="${gridCol}" stroke-width="1.2" />`;
   svg += `</svg>`;
   document.getElementById('windowPlot').innerHTML = svg;
 }
@@ -1176,8 +1207,8 @@ function renderSmallMultiples(bySplit) {
     gn.textContent = `${bySplit.D.cd.oosPct.toFixed(1)}%`;
   }
 
-  const ink2 = cv('--ink-2'), ink3 = cv('--ink-3'), line = cv('--line');
-  const hero = cv('--hero'), oos = cv('--oos');
+  const ink2 = cv('--ink-2'), ink3 = cv('--ink-3'), borderSub = cv('--border-subtle');
+  const hero = cv('--hero'), oos = cv('--danger');
   const colorOf = v => WAFER_PAL[Math.floor(Math.max(0, Math.min(0.999, (v - dMin) / (dMax - dMin))) * WAFER_PAL.length)];
 
   const grid = document.getElementById('wfrGrid');
@@ -1206,7 +1237,7 @@ function renderSmallMultiples(bySplit) {
       if (bad) oosCnt++;
       const px = cx + st.x * step - die / 2;
       const py = cy + st.y * step - die / 2;
-      diesSvg += `<rect class="die-c" tabindex="0" data-wfr="${w.id}" data-idx="${idx}" x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${die}" height="${die}" rx="1.3" fill="${colorOf(v)}" stroke="${bad ? oos : 'rgba(255,255,255,0.9)'}" stroke-width="${bad ? 1.65 : 0.55}" />`;
+      diesSvg += `<rect class="die-c" tabindex="0" data-wfr="${w.id}" data-idx="${idx}" x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${die}" height="${die}" rx="1.3" fill="${colorOf(v)}" stroke="${bad ? oos : 'rgba(255,255,255,0.92)'}" stroke-width="${bad ? 1.65 : 0.55}" />`;
       const rk = Math.round(Math.hypot(st.x, st.y) * 2) / 2;
       if (!rBins[rk]) rBins[rk] = [];
       rBins[rk].push(v);
@@ -1220,7 +1251,7 @@ function renderSmallMultiples(bySplit) {
     const poly = rKeys.map((rk, i) => `${i === 0 ? 'M' : 'L'} ${rX(rk).toFixed(1)} ${rY(mean(rBins[rk])).toFixed(1)}`).join(' ');
     const cStroke = isD ? hero : (oosCnt > 0 ? oos : ink2);
 
-    let radSvg = `<rect x="${rx0}" y="${ry0}" width="${rx1 - rx0}" height="${ry1 - ry0}" fill="rgba(14,27,46,0.035)" rx="4" />`;
+    let radSvg = `<rect x="${rx0}" y="${ry0}" width="${rx1 - rx0}" height="${ry1 - ry0}" fill="#F8FAFC" stroke="${borderSub}" stroke-width="0.8" rx="4" />`;
     if (meta.usl !== null) radSvg += `<line x1="${rx0}" x2="${rx1}" y1="${rY(meta.usl)}" y2="${rY(meta.usl)}" stroke="${oos}" stroke-width="0.9" stroke-dasharray="3 2" />`;
     radSvg += `<path d="${poly}" fill="none" stroke="${cStroke}" stroke-width="${isD ? 2.1 : 1.5}" />`;
     radSvg += `<text x="${rx0}" y="${ry1 + 11}" font-size="9" fill="${ink3}" style="font-family:var(--font-mono)">Center</text>`;
@@ -1236,7 +1267,7 @@ function renderSmallMultiples(bySplit) {
         </div>
         <div class="wt-val">${meanVal.toFixed(meta.decimals)}<small>${meta.unit}</small></div>
         <svg class="c-svg" viewBox="0 0 ${W} ${H}">
-          <circle cx="${cx}" cy="${cy}" r="${R}" fill="#FFFFFF" stroke="${line}" stroke-width="1" />
+          <circle cx="${cx}" cy="${cy}" r="${R}" fill="#FFFFFF" stroke="${borderSub}" stroke-width="1" />
           ${diesSvg}
           ${radSvg}
         </svg>
@@ -1252,7 +1283,6 @@ function renderSmallMultiples(bySplit) {
   });
 
   const hoverTxt = document.getElementById('waferHoverTxt');
-  const defH = '셀 마우스오버·클릭 시 좌표 및 실측치 표시';
   const showDie = el => {
     const w = RAW.wafers.find(x => x.id === el.dataset.wfr);
     const st = w.sites[Number(el.dataset.idx)];
@@ -1270,7 +1300,7 @@ function renderSmallMultiples(bySplit) {
 }
 
 function renderMatrixTable(bySplit) {
-  const hero = cv('--hero'), oos = cv('--oos'), line = cv('--line'), ink1 = cv('--ink-1');
+  const hero = cv('--hero'), oos = cv('--danger'), line = cv('--border-subtle'), ink1 = cv('--ink-1'), ok = cv('--success');
   const baseRc = bySplit.A.rc.mean;
 
   const miniScale = (mVal, sdVal, lsl, usl, d0, d1, isD, bad) => {
@@ -1301,36 +1331,12 @@ function renderMatrixTable(bySplit) {
         <td class="num" style="color:${isD ? hero : ink1};">${sm.rc.mean.toFixed(1)}<span class="sd-sub">±${sm.rc.sd.toFixed(1)}</span></td>
         <td class="num" style="color:${isD ? hero : 'var(--ink-2)'};">${sp.id === 'A' ? '—' : dPct.toFixed(1) + '%'}</td>
         <td class="num" style="color:${sm.thickness.oos > 0 ? oos : 'var(--ink-2)'};">${sm.thickness.oosPct.toFixed(1)}%</td>
-        <td class="num" style="color:${sm.rc.oos > 0 ? oos : (isD ? hero : 'var(--ink-2)')};">${sm.rc.oosPct.toFixed(1)}%</td>
+        <td class="num" style="color:${sm.rc.oos > 0 ? oos : (isD ? ok : 'var(--ink-2)')};">${sm.rc.oosPct.toFixed(1)}%</td>
       </tr>
     `;
   }).join('');
 }
 
-/* =====================================================================
-   CSV EXPORT (UTF-8 BOM, Filtered Scope)
-   ===================================================================== */
-function exportCsv() {
-  const wafers = filteredWafers();
-  const rows = [['synthetic','split','wafer_id','lot','chamber','site_id','x','y','thickness_nm','cd_nm','rc_ohm']];
-  wafers.forEach(w => {
-    w.sites.forEach(s => {
-      rows.push(['TRUE', w.split, w.id, w.lot, w.chamber, s.id, s.x, s.y, s.thickness, s.cd, s.rc]);
-    });
-  });
-  const csv = '\uFEFF' + rows.map(r => r.join(',')).join('\r\n');
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `EXP026_SwissContrast_${state.lot}_${state.chamber}.csv`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-}
-
-// Event Listeners
 document.getElementById('selLot').addEventListener('change', e => {
   state.lot = e.target.value;
   renderReport();
@@ -1344,28 +1350,6 @@ document.getElementById('metricSeg').addEventListener('click', e => {
   state.metric = b.dataset.metric;
   document.querySelectorAll('#metricSeg button').forEach(x => x.classList.toggle('is-active', x === b));
   renderReport();
-});
-document.getElementById('btnWhite').addEventListener('click', function() {
-  state.whiteBg = !state.whiteBg;
-  this.classList.toggle('is-active', state.whiteBg);
-  document.getElementById('stageShell').classList.toggle('is-pure-white', state.whiteBg);
-});
-document.getElementById('btnClean').addEventListener('click', () => {
-  document.body.classList.add('is-clean');
-  requestAnimationFrame(syncPolygonHulls);
-});
-document.getElementById('btnExitClean').addEventListener('click', () => {
-  document.body.classList.remove('is-clean');
-  requestAnimationFrame(syncPolygonHulls);
-});
-document.getElementById('btnPrint').addEventListener('click', () => window.print());
-document.getElementById('btnCsv').addEventListener('click', exportCsv);
-
-window.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    document.body.classList.remove('is-clean');
-    requestAnimationFrame(syncPolygonHulls);
-  }
 });
 
 const ro = new ResizeObserver(() => syncPolygonHulls());

@@ -1,70 +1,114 @@
-/* Swiss Contrast Pocket — Subtle Glass Edition (v1.0.0)
- * Light 90% Frosted Interlocking Polygon (ㄱ·ㄴ) + 10% Smoked Sapphire Contrast Pocket.
- * Zero external CDN dependencies. See Design.md for architecture & Codex instructions.
- */
+/* ==========================================================================
+ * Swiss Contrast Pocket — Crisp Bevel Edition (v1.1.0)
+ * Enterprise Report & Dashboard Complete Design Token System (171 Tokens)
+ * - Default Canvas: Pure #FFFFFF (zero background glare/grid/aura)
+ * - Depth Model: Crisp Optical Bevel + Tight Shadow (zero backdrop-filter blur)
+ * - Layout: Interlocking ㄱ·ㄴ Polygon Hulls + Standard Modular Dashboard Cards
+ * ========================================================================== */
 :root {
-  /* 1. Ambient Stage & Micro-Grid */
-  --stage-bg: #EAEEF4;
-  --stage-aura:
-    radial-gradient(ellipse 68% 360px at 14% 0%, rgba(0, 94, 235, 0.075), transparent 70%),
-    radial-gradient(ellipse 58% 340px at 88% 72%, rgba(14, 27, 46, 0.06), transparent 72%);
-  --stage-grid:
-    linear-gradient(to right, rgba(14, 27, 46, 0.026) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(14, 27, 46, 0.026) 1px, transparent 1px);
-  --stage-grid-size: 28px 28px;
+  /* ------------------------------------------------------------------------
+   * 1. SURFACES & CANVAS (Pure White Default — Zero Background Distraction)
+   * ------------------------------------------------------------------------ */
+  --bg-canvas: #FFFFFF;
+  --surface-0: #FFFFFF;
+  --surface-1: #F8FAFC;
+  --surface-2: #F1F5F9;
+  --surface-3: #E2E8F0;
+  --surface-translucent: rgba(255, 255, 255, 0.96);
+  --surface-overlay: rgba(14, 27, 46, 0.42);
 
-  /* 2. Frosted White Glass Polygon Hulls (ㄱ·ㄴ Main Plates) */
-  --hull-fill-top: rgba(255, 255, 255, 0.94);
-  --hull-fill-bottom: rgba(248, 250, 254, 0.85);
-  --hull-stroke-outer: rgba(14, 27, 46, 0.11);
-  --hull-stroke-specular: rgba(255, 255, 255, 0.96);
+  /* ㄱ·ㄴ Polygon Hull & Crisp Bevel Card Surfaces (Opaque, Razor-Sharp, Zero Blur) */
+  --hull-fill-top: #FFFFFF;
+  --hull-fill-bottom: #F7F9FC;
+  --hull-stroke-outer: #CBD5E1;
+  --hull-stroke-specular: #FFFFFF;
+  --card-bevel-bg: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
 
-  /* 3. Frosted Light Glass Cutout Cards & Controls */
-  --glass-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.93) 0%, rgba(247, 250, 254, 0.81) 100%);
-  --glass-tile-bg: rgba(255, 255, 255, 0.72);
-  --glass-well-bg: rgba(14, 27, 46, 0.042);
-  --glass-blur: blur(18px) saturate(135%);
-  --glass-rim-light: rgba(255, 255, 255, 0.94);
-  --glass-keyline: rgba(14, 27, 46, 0.095);
-  --glass-shadow:
-    0 1px 2px rgba(14, 27, 46, 0.04),
-    0 14px 32px -10px rgba(14, 27, 46, 0.075),
-    inset 0 1px 0 rgba(255, 255, 255, 0.96);
-
-  /* 4. Smoked Sapphire-Navy Contrast Pocket (10% Focal Anchor) */
+  /* ------------------------------------------------------------------------
+   * 2. SMOKED SAPPHIRE CONTRAST POCKET (10% Focal Anchor)
+   * ------------------------------------------------------------------------ */
   --pocket-bg:
-    radial-gradient(circle at 88% 10%, rgba(96, 165, 250, 0.17), transparent 56%),
-    linear-gradient(152deg, rgba(19, 36, 62, 0.94) 0%, rgba(10, 20, 37, 0.97) 100%);
-  --pocket-border: rgba(148, 184, 235, 0.24);
-  --pocket-shadow:
-    0 2px 6px rgba(10, 20, 37, 0.16),
-    0 18px 38px -10px rgba(10, 20, 37, 0.34),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 1px 0 0 rgba(255, 255, 255, 0.08);
+    radial-gradient(circle at 88% 10%, rgba(96, 165, 250, 0.16), transparent 54%),
+    linear-gradient(152deg, #13243E 0%, #0B1628 100%);
+  --pocket-border: rgba(148, 184, 235, 0.28);
   --pocket-ink: #F8FAFC;
   --pocket-muted: #9CB0C9;
   --pocket-divider: rgba(148, 184, 235, 0.18);
   --pocket-hero-num: #69AEFF;
+  --pocket-track-bg: rgba(255, 255, 255, 0.10);
 
-  /* 5. Typography & Structural Ink (Light 90% Base) */
+  /* ------------------------------------------------------------------------
+   * 3. TEXT & INK HIERARCHY (WCAG AA/AAA on #FFFFFF)
+   * ------------------------------------------------------------------------ */
   --ink-1: #0E1B2E;
-  --ink-2: #42526B;
-  --ink-3: #74849C;
-  --line: rgba(14, 27, 46, 0.09);
-  --line-strong: rgba(14, 27, 46, 0.24);
+  --ink-2: #3E4E68;
+  --ink-3: #6B7B94;
+  --ink-disabled: #94A3B8;
+  --ink-inverse: #F8FAFC;
+  --ink-inverse-muted: #9CB0C9;
 
-  /* 6. Single Hero Focus + Semantic Thresholds + Achromatic Context */
+  /* ------------------------------------------------------------------------
+   * 4. BORDERS & DIVIDERS
+   * ------------------------------------------------------------------------ */
+  --border-subtle: #E5EAF2;
+  --border-default: #CBD5E1;
+  --border-strong: #94A3B8;
+  --border-heavy: #0E1B2E;
+  --bevel-highlight: inset 0 1px 0 #FFFFFF;
+  --line: #E5EAF2;
+  --line-strong: #94A3B8;
+
+  /* ------------------------------------------------------------------------
+   * 5. SEMANTIC STATUS TOKENS (Complete 5-Role Enterprise Set)
+   * ------------------------------------------------------------------------ */
+  /* Primary / Optimal Hero */
   --hero: #005EEB;
-  --hero-soft: rgba(0, 94, 235, 0.085);
-  --hero-border: rgba(0, 94, 235, 0.34);
-  --oos: #DE2435;
-  --oos-soft: rgba(222, 36, 53, 0.085);
-  --warn: #B85C00;
-  --warn-soft: rgba(184, 92, 0, 0.09);
-  --ctx: #93A3B8;
-  --ctx-soft: rgba(147, 163, 184, 0.16);
+  --hero-hover: #004BB8;
+  --hero-soft: #EDF4FF;
+  --hero-border: #B2D1FF;
+  --accent: var(--hero);
+  --accent-soft: var(--hero-soft);
 
-  /* 7. Perceptual 7-Step Wafer Luminance Scale */
+  /* Success / Pass / In-Spec */
+  --success: #067647;
+  --success-soft: #ECFDF3;
+  --success-border: #ABEFC6;
+
+  /* Warning / Marginal / Caution */
+  --warning: #B54708;
+  --warning-soft: #FFFAEB;
+  --warning-border: #FEDF89;
+
+  /* Danger / OOS / Spec Breach */
+  --danger: #D92D20;
+  --danger-soft: #FEF3F2;
+  --danger-border: #FECDCA;
+  --oos: var(--danger);
+  --oos-soft: var(--danger-soft);
+
+  /* Info / Reference Note */
+  --info: #026AA2;
+  --info-soft: #F0F9FF;
+  --info-border: #B9E6FE;
+
+  /* Neutral Comparison Context */
+  --ctx: #94A3B8;
+  --ctx-soft: #F1F5F9;
+
+  /* ------------------------------------------------------------------------
+   * 6. DATA VISUALIZATION PALETTES (Single-Hero + 8-Series + Seq + Diverging)
+   * ------------------------------------------------------------------------ */
+  /* 8-Series Categorical Palette (Multi-Lot, Multi-Chamber, Time-Series) */
+  --chart-1: #005EEB; /* Electric Cobalt */
+  --chart-2: #0D9488; /* Precision Teal */
+  --chart-3: #D97706; /* Signal Amber */
+  --chart-4: #6D28D9; /* Deep Violet */
+  --chart-5: #DB2777; /* Cerise Rose */
+  --chart-6: #059669; /* Emerald */
+  --chart-7: #2563EB; /* Royal Blue */
+  --chart-8: #475569; /* Neutral Slate */
+
+  /* 7-Step Sequential Scale (Wafer / Density / Intensity) */
   --wafer-1: #F2F5FA;
   --wafer-2: #DDE5F0;
   --wafer-3: #BCC9DC;
@@ -73,26 +117,140 @@
   --wafer-6: #264C80;
   --wafer-7: #0E1B2E;
 
-  /* 8. Interlocking Polygon Geometry & Spacing */
+  /* 7-Step Diverging Scale (Target Deviation: Negative <-> Target <-> Positive) */
+  --div-neg-3: #1D4ED8;
+  --div-neg-2: #60A5FA;
+  --div-neg-1: #DBEAFE;
+  --div-zero:  #F8FAFC;
+  --div-pos-1: #FEE2E2;
+  --div-pos-2: #F87171;
+  --div-pos-3: #DC2626;
+
+  /* Chart Structural & SPC Reference Line Tokens */
+  --chart-grid: #E9EEF5;
+  --chart-axis: #94A3B8;
+  --chart-crosshair: #64748B;
+  --chart-target: #0E1B2E;
+  --chart-usl: #D92D20;
+  --chart-lsl: #D92D20;
+  --chart-ucl: #B54708;
+  --chart-lcl: #B54708;
+  --chart-band-spec: rgba(0, 94, 235, 0.045);
+  --chart-band-ci: rgba(0, 94, 235, 0.12);
+
+  /* ------------------------------------------------------------------------
+   * 7. SPACING SCALE (4px Base Grid — Complete 11 Steps)
+   * ------------------------------------------------------------------------ */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ------------------------------------------------------------------------
+   * 8. TYPOGRAPHY SCALE (Complete 9 Sizes + Weights 400/500/600 + Leading)
+   * ------------------------------------------------------------------------ */
+  --font-ui: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --font-2xs: 0.6875rem;  /* 11px — Axis ticks, micro meta */
+  --font-xs:  0.75rem;    /* 12px — Captions, badges, table headers */
+  --font-sm:  0.8125rem;  /* 13px — Dense table cells, secondary controls */
+  --font-base: 0.875rem;  /* 14px — Standard body prose */
+  --font-md:  1rem;       /* 16px — Card / sub-panel headings (H3) */
+  --font-lg:  1.1875rem;  /* 19px — Section conclusion headings (H2) */
+  --font-xl:  1.5rem;     /* 24px — Secondary KPI / Page sub-hero */
+  --font-2xl: 1.875rem;   /* 30px — Document H1 & Major Display Stat */
+  --font-hero: 3.625rem;  /* 58px — Pocket Hero Metric */
+
+  /* Aliases for v1.0 compatibility */
+  --text-tier-1: var(--font-hero);
+  --text-tier-2: var(--font-2xl);
+  --text-tier-3: var(--font-lg);
+  --text-tier-4: var(--font-base);
+  --text-tier-5: var(--font-xs);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --leading-none: 1;
+  --leading-tight: 1.16;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+
+  /* ------------------------------------------------------------------------
+   * 9. GEOMETRY, CRISP ELEVATION & COMPONENT METRICS
+   * ------------------------------------------------------------------------ */
   --poly-fillet: 20;
   --poly-gap: 16px;
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-card: 20px;
   --radius-sub: 12px;
   --radius-control: 10px;
   --radius-pill: 9999px;
   --content-max: 1160px;
+  --container-report: 1160px;
+  --container-dashboard: 1440px;
+  --sidebar-w: 240px;
+  --header-h: 56px;
+  --grid-gap-sm: 12px;
+  --grid-gap-md: 16px;
+  --grid-gap-lg: 24px;
 
-  /* 9. 5-Tier Modular Typography Scale (Weights 400 / 500 / 600 Only) */
-  --font-ui: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-  --font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
-  --text-tier-1: 3.75rem;    /* 60px Hero Metric */
-  --text-tier-2: 1.875rem;   /* 30px H1 & Secondary Display Stat */
-  --text-tier-3: 1.1875rem;  /* 19px Section Conclusion Headline */
-  --text-tier-4: 0.875rem;   /* 14px Clean Body & Table Cell */
-  --text-tier-5: 0.71875rem; /* 11.5px Tabular Mono Spec / Axis */
+  /* Crisp Non-Blurry Elevation Stack */
+  --shadow-xs: 0 1px 2px rgba(14, 27, 46, 0.04);
+  --shadow-card:
+    0 1px 2px rgba(14, 27, 46, 0.045),
+    0 8px 20px -6px rgba(14, 27, 46, 0.06),
+    inset 0 1px 0 #FFFFFF;
+  --shadow-popover:
+    0 4px 12px rgba(14, 27, 46, 0.08),
+    0 16px 32px -8px rgba(14, 27, 46, 0.14);
+  --pocket-shadow:
+    0 2px 6px rgba(11, 22, 40, 0.15),
+    0 14px 28px -8px rgba(11, 22, 40, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 1px 0 0 rgba(255, 255, 255, 0.08);
 
-  /* 10. Motion & Focus */
-  --focus-ring: 0 0 0 3px rgba(0, 94, 235, 0.28);
+  /* Interactive States, Inputs, Tooltips, Badges & Tables */
+  --state-hover-bg: #F8FAFC;
+  --state-active-bg: #F1F5F9;
+  --state-selected-bg: #EDF4FF;
+  --state-disabled-bg: #F1F5F9;
+  --input-bg: #FFFFFF;
+  --input-border: #CBD5E1;
+  --input-border-hover: #94A3B8;
+  --input-border-focus: #005EEB;
+  --input-placeholder: #94A3B8;
+  --tooltip-bg: #0E1B2E;
+  --tooltip-ink: #F8FAFC;
+  --tooltip-border: rgba(148, 184, 235, 0.24);
+  --control-h-sm: 30px;
+  --control-h-md: 36px;
+  --control-h-lg: 42px;
+  --table-head-bg: #F8FAFC;
+  --table-row-hover: #F1F5F9;
+  --table-stripe: #FAFBFD;
+  --table-cell-py: 10px;
+  --table-cell-px: 12px;
+
+  --focus-ring: 0 0 0 3px rgba(0, 94, 235, 0.24);
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --dur-fast: 130ms;
+  --dur-normal: 200ms;
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-popover: 50;
+  --z-modal: 80;
 }
