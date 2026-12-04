@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Contact 공정 복합 평가 — Swiss Contrast Pocket (v1.2)</title>
+<title>Contact Preclean × Capping Split 평가 — Swiss Contrast Pocket (v1.3)</title>
 <style>
 /* ==========================================================================
- * Swiss Contrast Pocket — Ergonomic Tab & Crisp Bevel Edition (v1.2.0)
+ * Swiss Contrast Pocket — Precision Wording & Ergonomic Tab Edition (v1.3.0)
  * Enterprise Report & Dashboard Complete Design Token System (195 Tokens)
  * - Default Canvas: Pure #FFFFFF (zero background glare/grid/aura)
- * - Ergonomic Typography: +2pt upscaled px-locked scale (13px minimum floor)
+ * - Precision Typography: Tuned px-locked scale (12.5px floor, 15.5px base)
  * - Category Architecture: Top-Level Category Tabs (max 2-3 visual blocks/tab)
- * - Progressive Disclosure: Default-collapsed bottom Detail Tray w/ sticky scroll
+ * - Progressive Disclosure: Default-collapsed bottom Raw Data Tray
  * ========================================================================== */
 :root {
   /* ------------------------------------------------------------------------
@@ -162,22 +162,22 @@
   --space-16: 64px;
 
   /* ------------------------------------------------------------------------
-   * 8. ERGONOMIC TYPOGRAPHY SCALE (+1.5~2pt Upscaled · PX-Locked · 13px Floor)
+   * 8. PRECISION TYPOGRAPHY SCALE (Tuned -0.5pt Sweet Spot · PX-Locked)
    *    Locked in px so root font-size changes never compound-shrink small text.
    * ------------------------------------------------------------------------ */
   --font-ui: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
   --font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
 
-  --font-min-floor: 13px; /* Hard ergonomic minimum — never use < 13px anywhere */
-  --font-2xs:  13px;      /* Axis ticks, micro badges, chart annotations */
-  --font-xs:   14px;      /* Captions, table headers, metadata labels */
-  --font-sm:   15px;      /* Table data cells, filter controls, secondary copy */
-  --font-base: 16.5px;    /* Standard body prose (+2pt ergonomic upgrade) */
-  --font-md:   18.5px;    /* Card / sub-panel headings (H3) */
-  --font-lg:   21.5px;    /* Section conclusion headings (H2) */
-  --font-xl:   26px;      /* Secondary KPI / sub-hero stat */
-  --font-2xl:  32px;      /* Document H1 & major display stat */
-  --font-hero: 60px;      /* Pocket Hero Metric */
+  --font-min-floor: 12.5px; /* Hard minimum — never use < 12.5px anywhere */
+  --font-2xs:  12.5px;      /* Axis ticks, micro badges, chart annotations */
+  --font-xs:   13.5px;      /* Captions, table headers, metadata labels */
+  --font-sm:   14.5px;      /* Table data cells, filter controls, secondary copy */
+  --font-base: 15.5px;      /* Standard body prose (sweet-spot legibility) */
+  --font-md:   17.5px;      /* Card / sub-panel headings (H3) */
+  --font-lg:   20.5px;      /* Section conclusion headings (H2) */
+  --font-xl:   25px;        /* Secondary KPI / sub-hero stat */
+  --font-2xl:  30px;        /* Document H1 & major display stat */
+  --font-hero: 58px;        /* Pocket Hero Metric */
 
   /* Aliases for compatibility */
   --text-tier-1: var(--font-hero);
@@ -238,12 +238,12 @@
    * ------------------------------------------------------------------------ */
   --tab-bar-bg: #F1F5F9;
   --tab-bar-border: #E2E8F0;
-  --tab-bar-padding: 5px;
-  --tab-bar-radius: 14px;
-  --tab-height: 44px;
-  --tab-px: 18px;
-  --tab-radius: 10px;
-  --tab-font-size: 15.5px;
+  --tab-bar-padding: 4px;
+  --tab-bar-radius: 13px;
+  --tab-height: 40px;
+  --tab-px: 16px;
+  --tab-radius: 9px;
+  --tab-font-size: 14.5px;
   --tab-ink: #3E4E68;
   --tab-ink-hover: #0E1B2E;
   --tab-active-bg: #FFFFFF;
@@ -279,14 +279,14 @@
   --tooltip-bg: #0E1B2E;
   --tooltip-ink: #F8FAFC;
   --tooltip-border: rgba(148, 184, 235, 0.24);
-  --control-h-sm: 34px;
-  --control-h-md: 40px;
-  --control-h-lg: 46px;
+  --control-h-sm: 32px;
+  --control-h-md: 38px;
+  --control-h-lg: 44px;
   --table-head-bg: #F8FAFC;
   --table-row-hover: #F1F5F9;
   --table-stripe: #FAFBFD;
-  --table-cell-py: 12px;
-  --table-cell-px: 14px;
+  --table-cell-py: 11px;
+  --table-cell-px: 13px;
 
   --focus-ring: 0 0 0 3px rgba(0, 94, 235, 0.24);
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
@@ -312,9 +312,6 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* =====================================================================
-     PURE WHITE STAGE & ERGONOMIC CONTAINER
-     ===================================================================== */
   .stage-shell {
     min-height: 100vh;
     padding: var(--space-6) var(--space-6) var(--space-12);
@@ -330,22 +327,22 @@
   }
 
   /* =====================================================================
-     PERSISTENT MASTHEAD (Clean Title + Quiet Scope Filters, Zero Clutter)
+     MASTHEAD
      ===================================================================== */
   .masthead {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: flex-end;
-    gap: 16px 24px;
-    padding-bottom: 4px;
+    gap: 14px 24px;
+    padding-bottom: 2px;
   }
 
   .header-right {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 8px;
+    gap: 6px;
   }
   @media (max-width: 760px) { .header-right { align-items: flex-start; } }
 
@@ -361,7 +358,7 @@
     background-color: var(--surface-0);
     border: 1px solid var(--border-default);
     border-radius: var(--radius-pill);
-    padding: 0 30px 0 14px;
+    padding: 0 28px 0 13px;
     font-family: inherit;
     font-size: var(--font-xs);
     font-weight: var(--weight-medium);
@@ -369,7 +366,7 @@
     cursor: pointer;
     box-shadow: var(--shadow-xs);
     background-image: linear-gradient(45deg, transparent 50%, #3E4E68 50%), linear-gradient(135deg, #3E4E68 50%, transparent 50%);
-    background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%;
+    background-position: calc(100% - 14px) 52%, calc(100% - 9px) 52%;
     background-size: 5px 5px, 5px 5px;
     background-repeat: no-repeat;
   }
@@ -380,7 +377,7 @@
   }
 
   /* =====================================================================
-     MACRO CATEGORY TAB BAR (Splits Major Topics — Prevents Scroll Fatigue)
+     CATEGORY TABS
      ===================================================================== */
   .cat-nav-row {
     display: flex;
@@ -424,8 +421,8 @@
     font-size: var(--font-2xs);
     font-weight: var(--weight-semibold);
     color: var(--ink-3);
-    padding: 2px 6px;
-    border-radius: 6px;
+    padding: 1px 6px;
+    border-radius: 5px;
     background: rgba(14, 27, 46, 0.05);
   }
   .cat-tab[aria-selected="true"] {
@@ -443,7 +440,7 @@
   .tab-panel[hidden] { display: none !important; }
 
   /* =====================================================================
-     TYPOGRAPHY (+1.5~2pt Ergonomic Scale · 13px Hard Minimum Floor)
+     TYPOGRAPHY
      ===================================================================== */
   .t-micro {
     font-family: var(--font-mono);
@@ -461,21 +458,9 @@
     color: var(--hero);
     background: var(--hero-soft);
     border: 1px solid var(--hero-border);
-    padding: 4px 11px;
-    border-radius: var(--radius-pill);
-    margin-bottom: 8px;
-  }
-  .demo-pill {
-    display: inline-block;
-    font-family: var(--font-mono);
-    font-size: var(--font-2xs);
-    font-weight: var(--weight-semibold);
-    color: var(--warning);
-    background: var(--warning-soft);
-    border: 1px solid var(--warning-border);
     padding: 3px 10px;
     border-radius: var(--radius-pill);
-    margin-left: 6px;
+    margin-bottom: 8px;
   }
   .status-badge {
     display: inline-flex; align-items: center; gap: 6px;
@@ -500,7 +485,7 @@
     color: var(--ink-1);
   }
   .lead-line {
-    margin: 6px 0 0;
+    margin: 5px 0 0;
     font-size: var(--font-base);
     color: var(--ink-2);
     font-weight: var(--weight-regular);
@@ -522,7 +507,7 @@
   }
 
   /* =====================================================================
-     TAB 01 & TAB 02: INTERLOCKING ㄱ·ㄴ CRISP BEVEL POLYGONS
+     INTERLOCKING ㄱ·ㄴ CRISP BEVEL POLYGONS
      ===================================================================== */
   .zone-gamma, .zone-nieun {
     position: relative;
@@ -542,20 +527,19 @@
     overflow: visible;
   }
 
-  /* Zone 1 (ㄱ Gamma) */
   .gamma-top {
     grid-column: 1 / -1;
     position: relative; z-index: 2;
-    padding: 22px 30px 18px;
+    padding: 20px 28px 16px;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px 24px;
+    gap: 14px 24px;
     border-bottom: 1px solid var(--border-subtle);
   }
   .exec-kpi {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
   }
   .exec-kpi-lbl {
     font-size: var(--font-xs);
@@ -577,10 +561,9 @@
   .gamma-leg {
     grid-column: 1 / 8;
     position: relative; z-index: 2;
-    padding: 20px 30px 28px;
+    padding: 18px 28px 26px;
   }
 
-  /* Signature 10% Smoked Sapphire Contrast Pocket */
   .gamma-pocket {
     grid-column: 8 / -1;
     position: relative; z-index: 2;
@@ -589,12 +572,12 @@
     border: 1px solid var(--pocket-border);
     border-radius: var(--radius-card);
     box-shadow: var(--pocket-shadow);
-    padding: 26px 28px 24px;
+    padding: 24px 26px 22px;
     color: var(--pocket-ink);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 18px;
+    gap: 16px;
   }
 
   .pocket-hero-row {
@@ -608,38 +591,38 @@
     color: var(--pocket-hero-num);
     font-variant-numeric: tabular-nums;
   }
-  .tier1-unit { font-size: 26px; font-weight: var(--weight-medium); letter-spacing: -0.02em; margin-left: 2px; }
+  .tier1-unit { font-size: 24px; font-weight: var(--weight-medium); letter-spacing: -0.02em; margin-left: 2px; }
 
   .pocket-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px;
-    padding-top: 14px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px;
+    padding-top: 13px;
     border-top: 1px solid var(--pocket-divider);
   }
   .pg-lbl { font-size: var(--font-xs); color: var(--pocket-muted); }
   .pg-val {
-    margin-top: 3px;
-    font-size: 28px;
+    margin-top: 2px;
+    font-size: 26px;
     font-weight: var(--weight-semibold);
     letter-spacing: -0.03em;
     line-height: 1.12;
     color: var(--pocket-ink);
     font-variant-numeric: tabular-nums;
   }
-  .pg-val small { font-size: var(--font-sm); font-weight: var(--weight-regular); color: var(--pocket-muted); margin-left: 4px; }
+  .pg-val small { font-size: var(--font-sm); font-weight: var(--weight-regular); color: var(--pocket-muted); margin-left: 3px; }
 
   .pocket-bars {
-    display: flex; flex-direction: column; gap: 8px;
-    padding-top: 14px;
+    display: flex; flex-direction: column; gap: 7px;
+    padding-top: 13px;
     border-top: 1px solid var(--pocket-divider);
   }
   .pb-row {
-    display: grid; grid-template-columns: 92px 1fr 68px; align-items: center; gap: 10px;
+    display: grid; grid-template-columns: 88px 1fr 64px; align-items: center; gap: 10px;
     font-size: var(--font-xs); font-variant-numeric: tabular-nums;
   }
   .pb-name { color: var(--pocket-muted); font-weight: var(--weight-medium); }
   .pb-row.is-d .pb-name { color: #FFFFFF; font-weight: var(--weight-semibold); }
   .pb-track {
-    height: 8px; border-radius: var(--radius-pill);
+    height: 7px; border-radius: var(--radius-pill);
     background: var(--pocket-track-bg);
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.32);
     overflow: hidden;
@@ -650,15 +633,15 @@
   }
   .pb-row.is-d .pb-val { color: #FFFFFF; font-weight: var(--weight-semibold); }
 
-  /* Zone 2 (ㄴ Ni-eun: Spatial Uniformity — Calm & Focused without Raw Table) */
+  /* Zone 2 (ㄴ Ni-eun) */
   .nieun-stem {
     grid-column: 1 / 5;
     position: relative; z-index: 2;
-    padding: 26px 26px 20px 30px;
+    padding: 24px 24px 18px 28px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 18px;
+    gap: 16px;
   }
   .nieun-cutout {
     grid-column: 5 / -1;
@@ -668,44 +651,44 @@
     border: 1px solid var(--border-default);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
-    padding: 20px 22px 18px;
+    padding: 18px 22px 16px;
   }
   .nieun-base {
     grid-column: 1 / -1;
     position: relative; z-index: 2;
-    padding: 20px 30px 26px;
+    padding: 18px 28px 24px;
   }
 
   .stem-well {
     display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
-    padding: 16px;
+    padding: 14px 16px;
     border-radius: var(--radius-md);
     background: var(--surface-2);
     border: 1px solid var(--border-subtle);
     box-shadow: inset 0 1px 2px rgba(14, 27, 46, 0.035), 0 1px 0 #FFFFFF;
   }
   .sw-num {
-    font-size: 32px; font-weight: var(--weight-semibold); letter-spacing: -0.04em; line-height: 1.05;
+    font-size: 30px; font-weight: var(--weight-semibold); letter-spacing: -0.04em; line-height: 1.05;
     font-variant-numeric: tabular-nums;
   }
   .sw-num.is-bad { color: var(--danger); }
   .sw-num.is-good { color: var(--success); }
-  .sw-cap { margin-top: 5px; font-size: var(--font-xs); color: var(--ink-2); }
+  .sw-cap { margin-top: 4px; font-size: var(--font-xs); color: var(--ink-2); }
 
   .seg-bar {
     display: inline-flex;
     flex-wrap: wrap;
     background: var(--surface-2);
     border: 1px solid var(--border-subtle);
-    padding: 4px;
+    padding: 3px;
     border-radius: var(--radius-pill);
-    gap: 3px;
+    gap: 2px;
     align-self: flex-start;
   }
   .seg-btn {
     appearance: none; border: none; background: transparent;
     color: var(--ink-2);
-    padding: 7px 15px;
+    padding: 6px 14px;
     border-radius: var(--radius-pill);
     font-size: var(--font-xs); font-weight: var(--weight-medium);
     cursor: pointer; font-family: inherit;
@@ -722,12 +705,12 @@
   .wfr-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
+    gap: 11px;
   }
   @media (max-width: 720px) { .wfr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
   .w-tile {
-    padding: 12px 12px 10px;
+    padding: 11px 11px 9px;
     border-radius: var(--radius-sub);
     background: var(--surface-0);
     border: 1px solid var(--border-subtle);
@@ -738,7 +721,7 @@
     border-color: var(--hero-border);
     box-shadow: 0 4px 12px -4px rgba(0, 94, 235, 0.12), inset 0 1px 0 #FFFFFF;
   }
-  .wt-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .wt-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 3px; }
   .wt-sel {
     appearance: none;
     background: transparent;
@@ -748,7 +731,7 @@
     font-weight: var(--weight-semibold);
     color: var(--ink-1);
     cursor: pointer;
-    padding: 0 14px 0 0;
+    padding: 0 13px 0 0;
     background-image: linear-gradient(45deg, transparent 50%, #64748B 50%), linear-gradient(135deg, #64748B 50%, transparent 50%);
     background-position: calc(100% - 5px) 55%, 100% 55%;
     background-size: 4px 4px, 4px 4px;
@@ -759,8 +742,8 @@
   .wt-oos.bad { color: var(--danger); font-weight: var(--weight-semibold); }
   .wt-oos.ok { color: var(--success); font-weight: var(--weight-semibold); }
   .wt-val {
-    font-size: 20px; font-weight: var(--weight-semibold); letter-spacing: -0.025em; color: var(--ink-1);
-    font-variant-numeric: tabular-nums; margin-bottom: 6px;
+    font-size: 19px; font-weight: var(--weight-semibold); letter-spacing: -0.025em; color: var(--ink-1);
+    font-variant-numeric: tabular-nums; margin-bottom: 5px;
   }
   .wt-val small { font-size: var(--font-xs); font-weight: var(--weight-regular); color: var(--ink-3); margin-left: 3px; }
 
@@ -775,13 +758,13 @@
   .zone-cards {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 9px;
   }
   .zone-stat-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 11px 14px;
+    padding: 10px 14px;
     border-radius: var(--radius-md);
     background: var(--surface-1);
     border: 1px solid var(--border-subtle);
@@ -789,7 +772,7 @@
   }
 
   /* =====================================================================
-     TAB 03: MODULAR DASHBOARD CARDS (Multi-Series Lot & Chamber Variance)
+     TAB 03: MODULAR CARDS
      ===================================================================== */
   .mod-grid {
     display: grid;
@@ -802,10 +785,10 @@
     border: 1px solid var(--border-default);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
-    padding: 24px 28px;
+    padding: 22px 26px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 14px;
   }
 
   @media (max-width: 960px) {
@@ -817,7 +800,7 @@
       border: 1px solid var(--border-default);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-card);
-      padding: 22px;
+      padding: 20px;
       margin-bottom: 12px;
     }
     .gamma-pocket, .nieun-cutout, .mod-card {
@@ -828,7 +811,7 @@
   }
 
   /* =====================================================================
-     ERGONOMIC COLLAPSIBLE DETAIL TRAY (Default Closed · Sticky Scroll)
+     BOTTOM COLLAPSIBLE RAW DATA TRAY
      ===================================================================== */
   .detail-tray {
     background: var(--tray-bg);
@@ -840,8 +823,8 @@
 
   .tray-summary {
     list-style: none;
-    min-height: var(--tray-summary-h);
-    padding: 12px 24px;
+    min-height: 52px;
+    padding: 10px 22px;
     background: var(--tray-header-bg);
     cursor: pointer;
     display: flex;
@@ -857,20 +840,19 @@
 
   .tray-title-group {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     gap: 10px;
   }
   .tray-chevron {
-    width: 26px; height: 26px;
-    border-radius: 8px;
+    width: 24px; height: 24px;
+    border-radius: 7px;
     background: var(--hero-soft);
     border: 1px solid var(--hero-border);
     color: var(--hero);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: var(--weight-semibold);
     transition: transform var(--dur-normal) var(--ease-out);
   }
@@ -885,18 +867,10 @@
     font-weight: var(--weight-semibold);
     color: var(--ink-1);
   }
-  .tray-hint {
-    font-size: var(--font-2xs);
-    color: var(--ink-3);
-    background: var(--surface-2);
-    border: 1px solid var(--border-subtle);
-    padding: 3px 10px;
-    border-radius: var(--radius-pill);
-  }
 
   .tray-body {
     border-top: 1px solid var(--border-subtle);
-    padding: 16px 24px 20px;
+    padding: 14px 22px 18px;
     background: var(--surface-0);
   }
   .tray-controls {
@@ -925,7 +899,7 @@
     top: 0;
     z-index: 2;
     text-align: left;
-    padding: 11px var(--table-cell-px);
+    padding: 10px var(--table-cell-px);
     font-size: var(--font-xs);
     font-weight: var(--weight-semibold);
     color: var(--ink-2);
@@ -951,7 +925,7 @@
   .sd-sub { color: var(--ink-3); font-size: var(--font-2xs); font-weight: var(--weight-regular); margin-left: 4px; }
 
   .foot-contract {
-    padding-top: 4px;
+    padding-top: 2px;
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px;
     font-size: var(--font-2xs); color: var(--ink-3);
   }
@@ -977,27 +951,24 @@
 <div class="stage-shell">
   <main class="board">
     <!-- =================================================================
-         PERSISTENT MASTHEAD (Title + Executive Conclusion + Quiet Filters)
+         MASTHEAD
          ================================================================= -->
     <header class="masthead">
       <div>
-        <div>
-          <span class="kicker-pill">CONTACT MODULE · EXP-026</span>
-          <span class="demo-pill">DEMO · 가상 데이터</span>
-        </div>
-        <h1 class="h1-main">Preclean × Capping 복합 공정 평가</h1>
-        <p class="lead-line" id="leadSummary"><strong>Split D</strong> 적용 시 접촉저항 18.2% 절감 및 전 측정 영역 두께·저항 동시 규격 통과</p>
+        <div><span class="kicker-pill">CONTACT · EXP-026</span></div>
+        <h1 class="h1-main">Contact Preclean × Capping Split 평가</h1>
+        <p class="lead-line" id="leadSummary"><strong>Split D</strong>에서 Rcnt 18.2% 감소 및 전 구간 Spec 만족</p>
       </div>
 
       <div class="header-right">
-        <div class="inline-filters" aria-label="범위 필터">
-          <select class="mini-select" id="selLot" aria-label="Lot 선택">
-            <option value="ALL">모든 Lot</option>
+        <div class="inline-filters" aria-label="Lot and Chamber Filter">
+          <select class="mini-select" id="selLot" aria-label="Lot">
+            <option value="ALL">All Lots</option>
             <option value="DEMO-L01">DEMO-L01</option>
             <option value="DEMO-L02">DEMO-L02</option>
           </select>
-          <select class="mini-select" id="selChamber" aria-label="Chamber 선택">
-            <option value="ALL">모든 Chamber</option>
+          <select class="mini-select" id="selChamber" aria-label="Chamber">
+            <option value="ALL">All Chambers</option>
             <option value="CH-A">CH-A</option>
             <option value="CH-B">CH-B</option>
           </select>
@@ -1007,25 +978,25 @@
     </header>
 
     <!-- =================================================================
-         MACRO CATEGORY TABS (1 Tab = 1 Focused Subject, Zero Fatigue)
+         CATEGORY TABS
          ================================================================= -->
-    <nav class="cat-nav-row" aria-label="보고서 대분류 카테고리">
+    <nav class="cat-nav-row" aria-label="Category Tabs">
       <div class="cat-tabs" id="catTabs" role="tablist">
         <button class="cat-tab" role="tab" id="tabBtnOverview" aria-selected="true" aria-controls="panelOverview" data-tab="overview" type="button">
-          <span class="tab-idx">01</span>핵심 결론 · 공정 안전창
+          <span class="tab-idx">01</span>Summary · Process Window
         </button>
         <button class="cat-tab" role="tab" id="tabBtnSpatial" aria-selected="false" aria-controls="panelSpatial" data-tab="spatial" type="button">
-          <span class="tab-idx">02</span>300mm 공간 균일도
+          <span class="tab-idx">02</span>Wafer Map · Uniformity
         </button>
         <button class="cat-tab" role="tab" id="tabBtnVariance" aria-selected="false" aria-controls="panelVariance" data-tab="variance" type="button">
-          <span class="tab-idx">03</span>Lot · 설비 산포 비교
+          <span class="tab-idx">03</span>Chamber · Lot 산포
         </button>
       </div>
-      <span class="status-badge is-pass" id="topPassBadge">최적 조건 Split D · 전 항목 규격 100% 통과</span>
+      <span class="status-badge is-pass" id="topPassBadge">Split D · Spec In 100%</span>
     </nav>
 
     <!-- =================================================================
-         TAB PANEL 01: ㄱ (GAMMA) POLYGON + SMOKED SAPPHIRE POCKET
+         TAB 01: SUMMARY & PROCESS WINDOW
          ================================================================= -->
     <section class="tab-panel" id="panelOverview" role="tabpanel" aria-labelledby="tabBtnOverview">
       <div class="zone-gamma" id="zoneGamma">
@@ -1043,54 +1014,51 @@
           <path id="pathGammaFill" fill="url(#hullFillG)" stroke="#CBD5E1" stroke-width="1.25" filter="url(#crispDropG)" />
         </svg>
 
-        <!-- Top Arm of ㄱ (3 Concise Executive Takeaways) -->
         <div class="gamma-top" id="gammaTop">
           <div class="exec-kpi">
-            <span class="exec-kpi-lbl">권고 공정 조합</span>
-            <span class="exec-kpi-val"><em>Split D</em> · Preclean + Capping</span>
+            <span class="exec-kpi-lbl">추천 조합</span>
+            <span class="exec-kpi-val"><em>Split D</em> (Preclean + Capping)</span>
           </div>
           <div class="exec-kpi">
-            <span class="exec-kpi-lbl">두께 · 저항 · CD 동시 합격률</span>
-            <span class="exec-kpi-val" id="execPassRate">100.0% 통과 (이탈 0건)</span>
+            <span class="exec-kpi-lbl">Spec In 비율</span>
+            <span class="exec-kpi-val" id="execPassRate">100.0% (OOS 0건)</span>
           </div>
           <div class="exec-kpi">
-            <span class="exec-kpi-lbl">접촉저항 산포 (σ_site) 개선</span>
-            <span class="exec-kpi-val" id="execSigma">8.2 Ω → 5.7 Ω (-30.4%)</span>
+            <span class="exec-kpi-lbl">Rcnt 산포 (1σ)</span>
+            <span class="exec-kpi-val" id="execSigma">8.2 → 5.7 Ω (-30.4%)</span>
           </div>
         </div>
 
-        <!-- Left Leg of ㄱ (Cols 1-7): 2D Process Window -->
         <div class="gamma-leg" id="gammaLeg">
           <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
             <div>
-              <h2 class="h2-sec">2D 공정 안전창 (Cap Thickness × Contact Rc)</h2>
-              <p class="sub-sec">복합 조건 D만 두께 상한(5.5nm) 및 저항 상한(150Ω) 안쪽 안전창에 전수 수렴</p>
+              <h2 class="h2-sec">Process Window (Cap Thk vs. Rcnt)</h2>
+              <p class="sub-sec">Split D만 Thk USL(5.5nm) 및 Rcnt USL(150Ω) 동시 만족</p>
             </div>
             <span class="t-micro" id="windowCountBadge">n = 24 wafers</span>
           </div>
           <div id="windowPlot"></div>
         </div>
 
-        <!-- Interlocked Smoked Sapphire Contrast Pocket (Cols 8-12) -->
-        <aside class="gamma-pocket" aria-label="Split D 핵심 성과 포켓">
+        <aside class="gamma-pocket" aria-label="Split D Summary">
           <div>
-            <div class="t-micro" style="color:var(--pocket-muted);margin-bottom:6px;">OPTIMAL · SPLIT D (VS BASELINE A)</div>
+            <div class="t-micro" style="color:var(--pocket-muted);margin-bottom:6px;">BEST SPLIT · D (vs. Ref A)</div>
             <div class="pocket-hero-row">
               <div class="tier1-stat" id="pkDeltaRc">-18.2<span class="tier1-unit">%</span></div>
               <div style="text-align:right;">
-                <div style="font-size:17px;font-weight:600;" id="pkRcPair">146.4 → 119.8 Ω</div>
-                <div style="font-size:14px;color:var(--pocket-muted);">평균 접촉저항(Rc) 변화</div>
+                <div style="font-size:16.5px;font-weight:600;" id="pkRcPair">146.4 → 119.8 Ω</div>
+                <div style="font-size:13.5px;color:var(--pocket-muted);">Mean Rcnt</div>
               </div>
             </div>
           </div>
 
           <div class="pocket-grid">
             <div>
-              <div class="pg-lbl">Cap Thickness (D)</div>
+              <div class="pg-lbl">Cap Thk (Split D)</div>
               <div class="pg-val" id="pkThk">5.052<small>nm</small></div>
             </div>
             <div>
-              <div class="pg-lbl">전 항목 이탈률 (D)</div>
+              <div class="pg-lbl">Total OOS (Split D)</div>
               <div class="pg-val" id="pkOos">0.0<small>% (0/294)</small></div>
             </div>
           </div>
@@ -1101,7 +1069,7 @@
     </section>
 
     <!-- =================================================================
-         TAB PANEL 02: ㄴ (NI-EUN) POLYGON + 4-UP WAFER SPATIAL CUTOUT
+         TAB 02: WAFER MAP & UNIFORMITY
          ================================================================= -->
     <section class="tab-panel" id="panelSpatial" role="tabpanel" aria-labelledby="tabBtnSpatial" hidden>
       <div class="zone-nieun" id="zoneNieun">
@@ -1119,52 +1087,49 @@
           <path id="pathNieunFill" fill="url(#hullFillN)" stroke="#CBD5E1" stroke-width="1.25" filter="url(#crispDropN)" />
         </svg>
 
-        <!-- Upper-Left Stem of ㄴ (Cols 1-4) -->
         <div class="nieun-stem" id="nieunStem">
           <div>
-            <span class="t-micro" style="color:var(--hero);font-weight:600;">SPATIAL DIAGNOSTIC</span>
-            <h2 class="h2-sec" style="margin-top:4px;" id="stemHeadline">에지 과증착 완전 억제</h2>
-            <p class="sub-sec" id="stemDesc">C 단독의 웨이퍼 외곽 두께 치솟음이 D에서 평탄화됨</p>
+            <span class="t-micro" style="color:var(--hero);font-weight:600;">UNIFORMITY</span>
+            <h2 class="h2-sec" style="margin-top:4px;" id="stemHeadline">Edge Thk 치우침 개선</h2>
+            <p class="sub-sec" id="stemDesc">Split C의 Edge 두꺼워짐 현상이 Split D에서 해소됨</p>
           </div>
 
           <div class="stem-well">
             <div>
               <div class="sw-num is-bad" id="badStatNum">29.6%</div>
-              <div class="sw-cap" id="badStatCap">Split C 두께 이탈</div>
+              <div class="sw-cap" id="badStatCap">Split C OOS</div>
             </div>
             <div>
               <div class="sw-num is-good" id="goodStatNum">0.0%</div>
-              <div class="sw-cap">Split D 이탈률</div>
+              <div class="sw-cap">Split D OOS</div>
             </div>
           </div>
 
           <div>
-            <div class="t-micro" style="margin-bottom:8px;">계측 채널 전환</div>
-            <div class="seg-bar" id="metricSeg" role="group" aria-label="계측 채널">
-              <button class="seg-btn is-active" data-metric="thickness" type="button">Thickness</button>
-              <button class="seg-btn" data-metric="rc" type="button">Rc (Ω)</button>
+            <div class="t-micro" style="margin-bottom:7px;">Parameter</div>
+            <div class="seg-bar" id="metricSeg" role="group" aria-label="Parameter">
+              <button class="seg-btn is-active" data-metric="thickness" type="button">Cap Thk</button>
+              <button class="seg-btn" data-metric="rc" type="button">Rcnt</button>
               <button class="seg-btn" data-metric="cd" type="button">CD</button>
             </div>
           </div>
         </div>
 
-        <!-- Interlocked Crisp Bevel 4-Up Wafer Cutout (Cols 5-12) -->
         <div class="nieun-cutout">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:8px;flex-wrap:wrap;">
-            <span style="font-size:var(--font-md);font-weight:600;color:var(--ink-1);">300mm Split별 대표 Wafer 공간 분포</span>
-            <span class="t-micro" id="waferHoverTxt">셀 마우스오버·클릭 시 좌표 및 실측치 표시</span>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:8px;flex-wrap:wrap;min-height:24px;">
+            <span style="font-size:var(--font-md);font-weight:600;color:var(--ink-1);">Wafer Map (Split별 대표 Wafer)</span>
+            <span class="t-micro" id="waferHoverTxt"></span>
           </div>
           <div class="wfr-grid" id="wfrGrid"></div>
         </div>
 
-        <!-- Lower Base of ㄴ (Cols 1-12): Unified Radial Profile Comparison -->
         <div class="nieun-base" id="nieunBase">
           <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
             <div>
-              <h2 class="h2-sec">Center → Edge 반경 프로파일 통합 비교</h2>
-              <p class="sub-sec">웨이퍼 중심(r=0)부터 최외곽(Edge)까지 전 반경 평균 곡선 대조</p>
+              <h2 class="h2-sec">Radial Profile (Center → Edge)</h2>
+              <p class="sub-sec">반경별 평균 추이 비교</p>
             </div>
-            <span class="t-micro" id="radialUnitLabel">단위: nm · 규격선 포함</span>
+            <span class="t-micro" id="radialSpecLabel">USL 5.5 nm</span>
           </div>
           <div class="radial-layout">
             <div id="radialComparePlot"></div>
@@ -1175,24 +1140,24 @@
     </section>
 
     <!-- =================================================================
-         TAB PANEL 03: MODULAR CARDS (Chamber & Lot Repeatability)
+         TAB 03: CHAMBER & LOT VARIANCE
          ================================================================= -->
     <section class="tab-panel" id="panelVariance" role="tabpanel" aria-labelledby="tabBtnVariance" hidden>
       <div class="mod-grid">
         <article class="mod-card">
           <div>
-            <span class="t-micro" style="color:var(--hero);font-weight:600;">CHAMBER MATCHING · CH-A VS CH-B</span>
-            <h2 class="h2-sec" style="margin-top:4px;">설비(Chamber) 간 접촉저항(Rc) 편차 비교</h2>
-            <p class="sub-sec">Split D는 CH-A / CH-B 양 설비 모두 122Ω 이하로 안정적인 매칭 유지</p>
+            <span class="t-micro" style="color:var(--hero);font-weight:600;">CHAMBER MATCHING</span>
+            <h2 class="h2-sec" style="margin-top:4px;">Chamber 간 Rcnt 편차 (CH-A vs. CH-B)</h2>
+            <p class="sub-sec">Split D는 두 Chamber 모두 122Ω 이하 · 편차 3.9Ω 유지</p>
           </div>
           <div id="chamberPlot"></div>
         </article>
 
         <article class="mod-card">
           <div>
-            <span class="t-micro" style="color:var(--chart-2);font-weight:600;">LOT REPEATABILITY · L01 VS L02</span>
-            <h2 class="h2-sec" style="margin-top:4px;">Lot 간 Cap Thickness 평균 및 재현성</h2>
-            <p class="sub-sec">Split C의 Lot 간 외곽 과증착 흔들림 대비 Split D는 Target(5.0nm) 근접 수렴</p>
+            <span class="t-micro" style="color:var(--chart-2);font-weight:600;">LOT-TO-LOT</span>
+            <h2 class="h2-sec" style="margin-top:4px;">Lot 간 Cap Thk 재현성 (L01 vs. L02)</h2>
+            <p class="sub-sec">Split D는 두 Lot 모두 Target(5.0nm) 부근 유지</p>
           </div>
           <div id="lotPlot"></div>
         </article>
@@ -1200,34 +1165,33 @@
     </section>
 
     <!-- =================================================================
-         ERGONOMIC COLLAPSIBLE DETAIL TRAY (Default Collapsed · Bottom)
+         BOTTOM COLLAPSIBLE RAW DATA TRAY
          ================================================================= -->
     <details class="detail-tray" id="detailTray">
       <summary class="tray-summary">
         <div class="tray-title-group">
           <span class="tray-chevron" aria-hidden="true">▸</span>
-          <span class="tray-title">세부 정량 데이터 및 Wafer 측정 원장</span>
-          <span class="tray-hint" id="trayStateHint">클릭하여 펼치기 (단축키 D)</span>
+          <span class="tray-title">Summary Table &amp; Raw Data</span>
         </div>
-        <span class="t-micro" id="trayCountMeta">Split 요약 4행 · 개별 Wafer 24매 · 1,176 Sites</span>
+        <span class="t-micro" id="trayCountMeta">4 Splits · 24 Wafers (n = 1,176)</span>
       </summary>
 
       <div class="tray-body">
         <div class="tray-controls">
-          <div class="seg-bar" id="trayViewSeg" role="group" aria-label="세부 테이블 종류">
-            <button class="seg-btn is-active" data-view="summary" type="button">표 1 · Split별 정량 요약표</button>
-            <button class="seg-btn" data-view="wafers" type="button">표 2 · Wafer 24매 개별 원장</button>
+          <div class="seg-bar" id="trayViewSeg" role="group" aria-label="Data View">
+            <button class="seg-btn is-active" data-view="summary" type="button">Split Summary</button>
+            <button class="seg-btn" data-view="wafers" type="button">Wafer Raw Data</button>
           </div>
 
-          <div class="seg-bar" id="waferFilterSeg" role="group" aria-label="Wafer Split 필터" hidden>
-            <button class="seg-btn is-active" data-wsp="ALL" type="button">전체 Split</button>
+          <div class="seg-bar" id="waferFilterSeg" role="group" aria-label="Split Filter" hidden>
+            <button class="seg-btn is-active" data-wsp="ALL" type="button">All</button>
             <button class="seg-btn" data-wsp="A" type="button">A</button>
             <button class="seg-btn" data-wsp="B" type="button">B</button>
             <button class="seg-btn" data-wsp="C" type="button">C</button>
             <button class="seg-btn" data-wsp="D" type="button">D</button>
           </div>
 
-          <span class="t-micro" id="trayNote">평균 ± σ_site (pooled ddof=1 · 헤더 고정 스크롤)</span>
+          <span class="t-micro">Mean ± 1σ (ddof=1)</span>
         </div>
 
         <div class="tray-scroll" id="traySummaryWrap">
@@ -1235,15 +1199,15 @@
             <thead>
               <tr>
                 <th>Split</th>
-                <th>공정 조합</th>
-                <th class="num">표본 (wfr/site)</th>
-                <th class="num">Thickness (nm)</th>
-                <th>규격 위치 (4.5–5.5)</th>
-                <th class="num">Contact CD (nm)</th>
-                <th class="num">Contact Rc (Ω)</th>
-                <th class="num">ΔRc vs A</th>
-                <th class="num">Thk 이탈</th>
-                <th class="num">Rc 이탈</th>
+                <th>조건</th>
+                <th class="num">N (Wfr/Site)</th>
+                <th class="num">Cap Thk (nm)</th>
+                <th>Spec Window (4.5–5.5)</th>
+                <th class="num">CD (nm)</th>
+                <th class="num">Rcnt (Ω)</th>
+                <th class="num">ΔRcnt (vs. A)</th>
+                <th class="num">Thk OOS</th>
+                <th class="num">Rcnt OOS</th>
               </tr>
             </thead>
             <tbody id="tblBody"></tbody>
@@ -1258,11 +1222,11 @@
                 <th>Split</th>
                 <th>Lot</th>
                 <th>Chamber</th>
-                <th class="num">Thickness 평균 (nm)</th>
-                <th class="num">Contact CD 평균 (nm)</th>
-                <th class="num">Contact Rc 평균 (Ω)</th>
-                <th class="num">규격 이탈 Site</th>
-                <th>종합 판정</th>
+                <th class="num">Cap Thk (nm)</th>
+                <th class="num">CD (nm)</th>
+                <th class="num">Rcnt (Ω)</th>
+                <th class="num">OOS Sites</th>
+                <th>Status</th>
               </tr>
             </thead>
             <tbody id="tblWaferBody"></tbody>
@@ -1272,8 +1236,8 @@
     </details>
 
     <footer class="foot-contract">
-      <span>※ 가상 공정 데이터(seed 261021) 기반 디자인 레퍼런스 · 실제 공정 사양·수율 아님 · 미측정 좌표 보간 없음</span>
-      <span>Swiss Contrast Pocket (Ergonomic Tab &amp; Crisp Bevel v1.2 · 195 Tokens)</span>
+      <span>Synthetic Demo Data (seed 261021)</span>
+      <span>Swiss Contrast Pocket v1.3</span>
     </footer>
   </main>
 </div>
@@ -1282,6 +1246,7 @@
 <script>
 const RAW = JSON.parse(document.getElementById('report-data').textContent);
 const WAFER_PAL = ['#F2F5FA','#DDE5F0','#BCC9DC','#8FA4C2','#5877A3','#264C80','#0E1B2E'];
+const SPLIT_COND = { A: 'Ref (기본)', B: 'Preclean', C: 'Capping', D: 'Preclean + Capping' };
 
 const state = {
   tab: 'overview',
@@ -1460,7 +1425,7 @@ function renderReport() {
   document.getElementById('scopeMeta').textContent =
     `4 Splits · ${wafers.length} Wafers · ${totalSites.toLocaleString()} Sites`;
   document.getElementById('trayCountMeta').textContent =
-    `Split 요약 4행 · 개별 Wafer ${wafers.length}매 · ${totalSites.toLocaleString()} Sites`;
+    `4 Splits · ${wafers.length} Wafers (n = ${totalSites.toLocaleString()})`;
   document.getElementById('windowCountBadge').textContent = `n = ${wafers.length} wafers`;
 
   const sA = bySplit.A, sD = bySplit.D;
@@ -1472,12 +1437,13 @@ function renderReport() {
   document.getElementById('pkThk').innerHTML = `${sD.thickness.mean.toFixed(3)}<small>nm</small>`;
   document.getElementById('pkOos').innerHTML = `${sD.anyOosPct.toFixed(1)}<small>% (${sD.anyOos}/${sD.sites})</small>`;
   document.getElementById('execPassRate').textContent =
-    `${(100 - sD.anyOosPct).toFixed(1)}% 통과 (이탈 ${sD.anyOos}건)`;
+    `${(100 - sD.anyOosPct).toFixed(1)}% (OOS ${sD.anyOos}건)`;
   document.getElementById('execSigma').textContent =
-    `${sA.rc.sd.toFixed(1)} Ω → ${sD.rc.sd.toFixed(1)} Ω (${dSigPct.toFixed(1)}%)`;
+    `${sA.rc.sd.toFixed(1)} → ${sD.rc.sd.toFixed(1)} Ω (${dSigPct.toFixed(1)}%)`;
   document.getElementById('leadSummary').innerHTML =
-    `<strong>Split D</strong> 적용 시 접촉저항 ${Math.abs(dRcPct).toFixed(1)}% 절감 및 선택 범위(${sD.sites} sites) 두께·저항 동시 규격 통과`;
+    `<strong>Split D</strong>에서 Rcnt ${Math.abs(dRcPct).toFixed(1)}% 감소 및 선택 구간(${sD.sites} sites) Spec 만족`;
 
+  const shortNames = { A: 'Ref', B: 'Preclean', C: 'Capping', D: 'Combined' };
   document.getElementById('pocketBars').innerHTML = RAW.splits.map(sp => {
     const rc = bySplit[sp.id].rc.mean;
     const pct = Math.max(6, Math.min(100, Math.round(((rc - 95) / (165 - 95)) * 100)));
@@ -1487,7 +1453,7 @@ function renderReport() {
       : (sp.id === 'A' ? '#F87171' : 'rgba(148, 184, 235, 0.42)');
     return `
       <div class="pb-row ${isD ? 'is-d' : ''}">
-        <span class="pb-name">${sp.id} · ${sp.name}</span>
+        <span class="pb-name">${sp.id} · ${shortNames[sp.id]}</span>
         <div class="pb-track"><div class="pb-fill" style="width:${pct}%;background:${fillStyle}"></div></div>
         <span class="pb-val">${rc.toFixed(1)} Ω</span>
       </div>
@@ -1503,8 +1469,8 @@ function renderReport() {
 }
 
 function renderWindowPlot(bySplit, waferSummaries) {
-  const W = 580, H = 264;
-  const pad = { l: 48, r: 20, t: 16, b: 34 };
+  const W = 580, H = 260;
+  const pad = { l: 46, r: 20, t: 16, b: 32 };
   const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
   const xDom = [4.80, 5.66], yDom = [106, 160];
   const xP = v => pad.l + pw * ((v - xDom[0]) / (xDom[1] - xDom[0]));
@@ -1514,7 +1480,7 @@ function renderWindowPlot(bySplit, waferSummaries) {
   const hero = cv('--hero'), oos = cv('--danger'), ctx = cv('--ctx');
   const xUsl = xP(5.50), yUsl = yP(150);
 
-  let svg = `<svg class="c-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="2D Operating Window">
+  let svg = `<svg class="c-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Process Window">
     <defs>
       <marker id="arrHero" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
         <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="${hero}" />
@@ -1528,18 +1494,18 @@ function renderWindowPlot(bySplit, waferSummaries) {
   [4.9, 5.0, 5.2, 5.4, 5.5].forEach(tx => {
     const x = xP(tx);
     svg += `<line x1="${x}" x2="${x}" y1="${pad.t}" y2="${pad.t + ph}" stroke="${gridCol}" stroke-width="1" />`;
-    svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="13" fill="${tx === 5.5 ? oos : ink3}" style="font-family:var(--font-mono)">${tx.toFixed(1)}</text>`;
+    svg += `<text x="${x}" y="${H - 8}" text-anchor="middle" font-size="12.5" fill="${tx === 5.5 ? oos : ink3}" style="font-family:var(--font-mono)">${tx.toFixed(1)}</text>`;
   });
   [115, 130, 150].forEach(ty => {
     const y = yP(ty);
     svg += `<line x1="${pad.l}" x2="${pad.l + pw}" y1="${y}" y2="${y}" stroke="${gridCol}" stroke-width="1" />`;
-    svg += `<text x="${pad.l - 8}" y="${y + 4.5}" text-anchor="end" font-size="13" fill="${ty === 150 ? oos : ink3}" style="font-family:var(--font-mono)">${ty}</text>`;
+    svg += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-size="12.5" fill="${ty === 150 ? oos : ink3}" style="font-family:var(--font-mono)">${ty}</text>`;
   });
 
   svg += `<line x1="${xUsl}" x2="${xUsl}" y1="${pad.t}" y2="${pad.t + ph}" stroke="${oos}" stroke-width="1.3" stroke-dasharray="4 3" />`;
   svg += `<line x1="${pad.l}" x2="${pad.l + pw}" y1="${yUsl}" y2="${yUsl}" stroke="${oos}" stroke-width="1.3" stroke-dasharray="4 3" />`;
-  svg += `<text x="${xUsl - 7}" y="${pad.t + 15}" text-anchor="end" font-size="13" fill="${oos}" style="font-weight:600;">두께 상한 5.5nm</text>`;
-  svg += `<text x="${pad.l + 8}" y="${yUsl - 6}" font-size="13" fill="${oos}" style="font-weight:600;">저항 상한 150Ω</text>`;
+  svg += `<text x="${xUsl - 7}" y="${pad.t + 14}" text-anchor="end" font-size="12.5" fill="${oos}" style="font-weight:600;">Thk USL 5.5nm</text>`;
+  svg += `<text x="${pad.l + 8}" y="${yUsl - 6}" font-size="12.5" fill="${oos}" style="font-weight:600;">Rcnt USL 150Ω</text>`;
 
   const ax = xP(bySplit.A.thickness.mean), ay = yP(bySplit.A.rc.mean);
   const dx = xP(bySplit.D.thickness.mean), dy = yP(bySplit.D.rc.mean);
@@ -1559,21 +1525,21 @@ function renderWindowPlot(bySplit, waferSummaries) {
     }
     ws.forEach(w => {
       const bad = w.thickness > 5.5 || w.rc > 150;
-      svg += `<circle cx="${xP(w.thickness)}" cy="${yP(w.rc)}" r="${isD ? 4.2 : 3.4}" fill="${isD ? hero : (bad ? oos : ctx)}" stroke="#FFFFFF" stroke-width="1.1"><title>${w.id} (${w.lot}·${w.chamber}): ${w.thickness.toFixed(3)} nm, ${w.rc.toFixed(1)} Ω</title></circle>`;
+      svg += `<circle cx="${xP(w.thickness)}" cy="${yP(w.rc)}" r="${isD ? 4.2 : 3.4}" fill="${isD ? hero : (bad ? oos : ctx)}" stroke="#FFFFFF" stroke-width="1.1"><title>${w.id} (${w.lot}·${w.chamber}): Thk ${w.thickness.toFixed(3)} nm, Rcnt ${w.rc.toFixed(1)} Ω</title></circle>`;
     });
   });
 
   if (bySplit.A.wafers) {
-    svg += `<text x="${ax + 30}" y="${ay + 5}" font-size="13.5" fill="${oos}" style="font-weight:600;">A · ${bySplit.A.rc.mean.toFixed(1)}Ω (${bySplit.A.rc.oosPct.toFixed(0)}% 이탈)</text>`;
+    svg += `<text x="${ax + 30}" y="${ay + 4}" font-size="13" fill="${oos}" style="font-weight:600;">A · ${bySplit.A.rc.mean.toFixed(1)}Ω (OOS ${bySplit.A.rc.oosPct.toFixed(0)}%)</text>`;
   }
   if (bySplit.B.wafers) {
-    svg += `<text x="${xP(bySplit.B.thickness.mean) + 30}" y="${yP(bySplit.B.rc.mean) + 5}" font-size="13.5" fill="${ink2}" style="font-weight:500;">B · ${bySplit.B.rc.mean.toFixed(1)}Ω</text>`;
+    svg += `<text x="${xP(bySplit.B.thickness.mean) + 30}" y="${yP(bySplit.B.rc.mean) + 4}" font-size="13" fill="${ink2}" style="font-weight:500;">B · ${bySplit.B.rc.mean.toFixed(1)}Ω</text>`;
   }
   if (bySplit.C.wafers) {
-    svg += `<text x="${xP(bySplit.C.thickness.mean) - 12}" y="${yP(bySplit.C.rc.mean) - 24}" text-anchor="middle" font-size="13.5" fill="${oos}" style="font-weight:600;">C · 에지 과증착 (${bySplit.C.thickness.oosPct.toFixed(0)}%)</text>`;
+    svg += `<text x="${xP(bySplit.C.thickness.mean) - 10}" y="${yP(bySplit.C.rc.mean) - 23}" text-anchor="middle" font-size="13" fill="${oos}" style="font-weight:600;">C · Edge Thk OOS (${bySplit.C.thickness.oosPct.toFixed(0)}%)</text>`;
   }
   if (bySplit.D.wafers) {
-    svg += `<text x="${dx + 30}" y="${dy + 5}" font-size="14.5" fill="${hero}" style="font-weight:600;">D · ${bySplit.D.rc.mean.toFixed(1)}Ω (최적 안전창)</text>`;
+    svg += `<text x="${dx + 30}" y="${dy + 4}" font-size="13.5" fill="${hero}" style="font-weight:600;">D · ${bySplit.D.rc.mean.toFixed(1)}Ω (Spec In)</text>`;
   }
 
   svg += `<line x1="${pad.l}" x2="${pad.l + pw}" y1="${pad.t + ph}" y2="${pad.t + ph}" stroke="${gridCol}" stroke-width="1.2" />`;
@@ -1591,29 +1557,32 @@ function renderSpatialTab(bySplit, wafers) {
   const bn = document.getElementById('badStatNum');
   const bc = document.getElementById('badStatCap');
   const gn = document.getElementById('goodStatNum');
-  document.getElementById('radialUnitLabel').textContent = `단위: ${meta.unit} · 규격선 포함`;
+  const specLbl = document.getElementById('radialSpecLabel');
 
   if (mKey === 'thickness') {
-    sh.textContent = '에지 과증착 완전 억제';
-    sd.textContent = 'C 단독의 웨이퍼 외곽 두께 치솟음이 D에서 평탄화됨';
+    sh.textContent = 'Edge Thk 치우침 개선';
+    sd.textContent = 'Split C의 Edge 두꺼워짐 현상이 Split D에서 해소됨';
     bn.textContent = `${bySplit.C.thickness.oosPct.toFixed(1)}%`;
-    bc.textContent = 'Split C 두께 이탈';
+    bc.textContent = 'Split C OOS';
     gn.textContent = `${bySplit.D.thickness.oosPct.toFixed(1)}%`;
+    specLbl.textContent = 'Spec: 4.5 – 5.5 nm';
   } else if (mKey === 'rc') {
-    sh.textContent = '전면 고저항 불량 해소';
-    sd.textContent = 'Baseline(A) 전반의 저항 상한 초과가 D에서 소멸됨';
+    sh.textContent = '전면 고저항(Rcnt) 해소';
+    sd.textContent = 'Ref(A) 전반의 Rcnt USL 초과가 Split D에서 해소됨';
     bn.textContent = `${bySplit.A.rc.oosPct.toFixed(1)}%`;
-    bc.textContent = 'Split A 저항 이탈';
+    bc.textContent = 'Split A OOS';
     gn.textContent = `${bySplit.D.rc.oosPct.toFixed(1)}%`;
+    specLbl.textContent = 'USL: 150.0 Ω';
   } else {
-    sh.textContent = 'CD 균일도 안정 유지';
-    sd.textContent = '공정 변경 후에도 전 조건 CD 규격(13–15nm) 내 유지';
+    sh.textContent = 'CD Uniformity 유지';
+    sd.textContent = '전 조건 CD Spec(13.0–15.0nm) 만족';
     bn.textContent = `${bySplit.A.cd.oosPct.toFixed(1)}%`;
-    bc.textContent = 'Split A CD 이탈';
+    bc.textContent = 'Split A OOS';
     gn.textContent = `${bySplit.D.cd.oosPct.toFixed(1)}%`;
+    specLbl.textContent = 'Spec: 13.0 – 15.0 nm';
   }
 
-  const ink2 = cv('--ink-2'), ink3 = cv('--ink-3'), borderSub = cv('--border-subtle'), gridCol = cv('--chart-grid');
+  const ink3 = cv('--ink-3'), borderSub = cv('--border-subtle'), gridCol = cv('--chart-grid');
   const hero = cv('--hero'), oos = cv('--danger'), ctx = cv('--ctx');
   const colorOf = v => WAFER_PAL[Math.floor(Math.max(0, Math.min(0.999, (v - dMin) / (dMax - dMin))) * WAFER_PAL.length)];
 
@@ -1621,7 +1590,7 @@ function renderSpatialTab(bySplit, wafers) {
   grid.innerHTML = RAW.splits.map(sp => {
     const candidates = bySplit[sp.id].list;
     if (!candidates.length) {
-      return `<div class="w-tile"><div class="t-micro">해당 필터에 ${sp.id} Wafer 없음</div></div>`;
+      return `<div class="w-tile"><div class="t-micro">No Wafer (${sp.id})</div></div>`;
     }
     let w = candidates.find(x => x.id === state.selectedWafers[sp.id]) || candidates[candidates.length - 1];
     state.selectedWafers[sp.id] = w.id;
@@ -1651,8 +1620,8 @@ function renderSpatialTab(bySplit, wafers) {
     return `
       <div class="w-tile ${isD ? 'is-d' : ''}">
         <div class="wt-head">
-          <select class="wt-sel" data-split="${sp.id}" aria-label="${sp.id} Wafer 선택">${opts}</select>
-          <span class="wt-oos ${oosCnt > 0 ? 'bad' : (isD ? 'ok' : '')}">${oosCnt > 0 ? `${oosCnt}/49 이탈` : '통과'}</span>
+          <select class="wt-sel" data-split="${sp.id}" aria-label="${sp.id} Wafer">${opts}</select>
+          <span class="wt-oos ${oosCnt > 0 ? 'bad' : (isD ? 'ok' : '')}">${oosCnt > 0 ? `OOS ${oosCnt}/49` : 'Spec In'}</span>
         </div>
         <div class="wt-val">${meanVal.toFixed(meta.decimals)}<small>${meta.unit}</small></div>
         <svg class="c-svg" viewBox="0 0 ${W} ${H}">
@@ -1672,12 +1641,13 @@ function renderSpatialTab(bySplit, wafers) {
   });
 
   const hoverTxt = document.getElementById('waferHoverTxt');
+  hoverTxt.textContent = '';
   const showDie = el => {
     const w = RAW.wafers.find(x => x.id === el.dataset.wfr);
     const st = w.sites[Number(el.dataset.idx)];
     const v = st[mKey];
     const bad = isOos(v, mKey);
-    hoverTxt.textContent = `${w.id} · ${st.id} (${st.x}, ${st.y}) : ${v.toFixed(meta.decimals)} ${meta.unit} ${bad ? '[규격 이탈]' : '[정상]'}`;
+    hoverTxt.textContent = `${w.id} · ${st.id} (${st.x}, ${st.y}) : ${v.toFixed(meta.decimals)} ${meta.unit}${bad ? ' · OOS' : ''}`;
   };
   grid.querySelectorAll('.die-c').forEach(el => {
     el.addEventListener('mouseenter', () => showDie(el));
@@ -1687,24 +1657,23 @@ function renderSpatialTab(bySplit, wafers) {
     });
   });
 
-  // Unified Center -> Edge Radial Comparison Chart
-  const RW = 680, RH = 196;
-  const rPad = { l: 52, r: 86, t: 14, b: 30 };
+  const RW = 680, RH = 192;
+  const rPad = { l: 50, r: 82, t: 14, b: 28 };
   const rPw = RW - rPad.l - rPad.r, rPh = RH - rPad.t - rPad.b;
   const rX = r => rPad.l + rPw * (r / 4.1);
   const rY = v => rPad.t + rPh * (1 - (v - dMin) / (dMax - dMin));
 
-  let rSvg = `<svg class="c-svg" viewBox="0 0 ${RW} ${RH}" role="img" aria-label="Center to Edge Radial Profile">`;
+  let rSvg = `<svg class="c-svg" viewBox="0 0 ${RW} ${RH}" role="img" aria-label="Radial Profile">`;
   meta.ticks.filter((_, i) => i % 2 === 0).forEach(tv => {
     if (tv < dMin || tv > dMax) return;
     const y = rY(tv);
     rSvg += `<line x1="${rPad.l}" x2="${rPad.l + rPw}" y1="${y}" y2="${y}" stroke="${gridCol}" stroke-width="1" />`;
-    rSvg += `<text x="${rPad.l - 8}" y="${y + 4.5}" text-anchor="end" font-size="13" fill="${ink3}" style="font-family:var(--font-mono)">${tv}</text>`;
+    rSvg += `<text x="${rPad.l - 8}" y="${y + 4}" text-anchor="end" font-size="12.5" fill="${ink3}" style="font-family:var(--font-mono)">${tv}</text>`;
   });
   if (meta.usl !== null) {
     const yu = rY(meta.usl);
     rSvg += `<line x1="${rPad.l}" x2="${rPad.l + rPw}" y1="${yu}" y2="${yu}" stroke="${oos}" stroke-width="1.3" stroke-dasharray="4 3" />`;
-    rSvg += `<text x="${rPad.l + 8}" y="${yu - 6}" font-size="13" fill="${oos}" style="font-weight:600;">USL ${meta.usl} ${meta.unit}</text>`;
+    rSvg += `<text x="${rPad.l + 8}" y="${yu - 6}" font-size="12.5" fill="${oos}" style="font-weight:600;">USL ${meta.usl} ${meta.unit}</text>`;
   }
 
   const zoneMeansD = { center: [], mid: [], edge: [] };
@@ -1735,30 +1704,30 @@ function renderSpatialTab(bySplit, wafers) {
     const isD = sp === 'D';
     const isWarn = sp === refSplit && (mKey !== 'cd');
     const stroke = isD ? hero : (isWarn ? oos : ctx);
-    rSvg += `<path d="${dPath}" fill="none" stroke="${stroke}" stroke-width="${isD ? 2.8 : (isWarn ? 2.0 : 1.5)}" stroke-opacity="${isD || isWarn ? 1 : 0.65}" />`;
+    rSvg += `<path d="${dPath}" fill="none" stroke="${stroke}" stroke-width="${isD ? 2.6 : (isWarn ? 2.0 : 1.4)}" stroke-opacity="${isD || isWarn ? 1 : 0.65}" />`;
     const lastR = rKeys[rKeys.length - 1];
     const lastY = rY(mean(bins[lastR]));
-    rSvg += `<text x="${rPad.l + rPw + 8}" y="${lastY + 4.5}" font-size="13" fill="${stroke}" style="font-weight:${isD || isWarn ? 600 : 500};font-family:var(--font-mono)">Split ${sp}</text>`;
+    rSvg += `<text x="${rPad.l + rPw + 8}" y="${lastY + 4}" font-size="12.5" fill="${stroke}" style="font-weight:${isD || isWarn ? 600 : 500};font-family:var(--font-mono)">Split ${sp}</text>`;
   });
 
-  [[0, 'Center (0mm)'], [2, 'Middle (75mm)'], [4, 'Edge (145mm)']].forEach(([rv, lbl]) => {
-    rSvg += `<text x="${rX(rv)}" y="${RH - 6}" text-anchor="${rv === 0 ? 'start' : (rv === 4 ? 'end' : 'middle')}" font-size="13" fill="${ink3}" style="font-family:var(--font-mono)">${lbl}</text>`;
+  [[0, 'Center'], [2, 'Middle'], [4, 'Edge']].forEach(([rv, lbl]) => {
+    rSvg += `<text x="${rX(rv)}" y="${RH - 6}" text-anchor="${rv === 0 ? 'start' : (rv === 4 ? 'end' : 'middle')}" font-size="12.5" fill="${ink3}" style="font-family:var(--font-mono)">${lbl}</text>`;
   });
   rSvg += `</svg>`;
   document.getElementById('radialComparePlot').innerHTML = rSvg;
 
   const zRows = [
-    ['Center 영역 (r ≤ 1.5)', zoneMeansRef.center, zoneMeansD.center],
-    ['Middle 영역 (1.5 < r ≤ 3.0)', zoneMeansRef.mid, zoneMeansD.mid],
-    ['Edge 최외곽 (r > 3.0)', zoneMeansRef.edge, zoneMeansD.edge]
+    ['Center (r ≤ 1.5)', zoneMeansRef.center, zoneMeansD.center],
+    ['Middle (1.5–3.0)', zoneMeansRef.mid, zoneMeansD.mid],
+    ['Edge (r > 3.0)', zoneMeansRef.edge, zoneMeansD.edge]
   ];
   document.getElementById('radialZoneCards').innerHTML = zRows.map(([title, rArr, dArr]) => `
     <div class="zone-stat-row">
       <span style="color:var(--ink-2);font-weight:500;">${title}</span>
       <span style="font-family:var(--font-mono);font-size:var(--font-sm);">
-        <span style="color:var(--ink-3);">${refSplit}: ${mean(rArr).toFixed(meta.decimals)}</span>
+        <span style="color:var(--ink-3);">${refSplit} ${mean(rArr).toFixed(meta.decimals)}</span>
         <span style="color:var(--ink-3);margin:0 5px;">→</span>
-        <strong style="color:var(--hero);">D: ${mean(dArr).toFixed(meta.decimals)} ${meta.unit}</strong>
+        <strong style="color:var(--hero);">D ${mean(dArr).toFixed(meta.decimals)} ${meta.unit}</strong>
       </span>
     </div>
   `).join('');
@@ -1767,61 +1736,59 @@ function renderSpatialTab(bySplit, wafers) {
 function renderVarianceTab(waferSummaries) {
   const c1 = cv('--chart-1'), c2 = cv('--chart-2'), oos = cv('--danger'), ink1 = cv('--ink-1'), ink3 = cv('--ink-3'), grid = cv('--chart-grid');
 
-  // Card 1: Chamber CH-A vs CH-B Rc comparison
-  const W = 520, H = 220, pad = { l: 96, r: 28, t: 24, b: 30 };
+  const W = 520, H = 216, pad = { l: 92, r: 28, t: 24, b: 28 };
   const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
   const xP = v => pad.l + pw * ((v - 105) / (162 - 105));
-  let svg1 = `<svg class="c-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Chamber Rc Comparison">`;
+  let svg1 = `<svg class="c-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Chamber Matching">`;
   [115, 130, 145, 150].forEach(tv => {
     const x = xP(tv);
     svg1 += `<line x1="${x}" x2="${x}" y1="${pad.t}" y2="${pad.t + ph}" stroke="${tv === 150 ? oos : grid}" stroke-width="${tv === 150 ? 1.3 : 1}" ${tv === 150 ? 'stroke-dasharray="4 3"' : ''} />`;
-    svg1 += `<text x="${x}" y="${H - 6}" text-anchor="middle" font-size="13" fill="${tv === 150 ? oos : ink3}" style="font-family:var(--font-mono)">${tv}Ω</text>`;
+    svg1 += `<text x="${x}" y="${H - 6}" text-anchor="middle" font-size="12.5" fill="${tv === 150 ? oos : ink3}" style="font-family:var(--font-mono)">${tv}Ω</text>`;
   });
   RAW.splits.forEach((sp, i) => {
-    const y = pad.t + 22 + i * 42;
+    const y = pad.t + 20 + i * 41;
     const chA = waferSummaries.filter(w => w.split === sp.id && w.chamber === 'CH-A').map(w => w.rc);
     const chB = waferSummaries.filter(w => w.split === sp.id && w.chamber === 'CH-B').map(w => w.rc);
     const mA = mean(chA), mB = mean(chB);
-    svg1 += `<text x="${pad.l - 12}" y="${y + 5}" text-anchor="end" font-size="14" fill="${sp.id === 'D' ? c1 : ink1}" style="font-weight:${sp.id === 'D' ? 600 : 500}">Split ${sp.id}</text>`;
+    svg1 += `<text x="${pad.l - 12}" y="${y + 4.5}" text-anchor="end" font-size="13.5" fill="${sp.id === 'D' ? c1 : ink1}" style="font-weight:${sp.id === 'D' ? 600 : 500}">Split ${sp.id}</text>`;
     if (chA.length && chB.length) {
-      svg1 += `<line x1="${xP(mA)}" x2="${xP(mB)}" y1="${y}" y2="${y}" stroke="#94A3B8" stroke-width="2.5" />`;
+      svg1 += `<line x1="${xP(mA)}" x2="${xP(mB)}" y1="${y}" y2="${y}" stroke="#94A3B8" stroke-width="2.4" />`;
     }
-    if (chA.length) svg1 += `<circle cx="${xP(mA)}" cy="${y}" r="6" fill="${c1}" /><title>Split ${sp.id} CH-A: ${mA.toFixed(1)} Ω</title>`;
-    if (chB.length) svg1 += `<circle cx="${xP(mB)}" cy="${y}" r="6" fill="${c2}" /><title>Split ${sp.id} CH-B: ${mB.toFixed(1)} Ω</title>`;
+    if (chA.length) svg1 += `<circle cx="${xP(mA)}" cy="${y}" r="5.5" fill="${c1}" />`;
+    if (chB.length) svg1 += `<circle cx="${xP(mB)}" cy="${y}" r="5.5" fill="${c2}" />`;
     const labelVal = chA.length && chB.length ? `Δ ${Math.abs(mA - mB).toFixed(1)}Ω` : `${(mA || mB).toFixed(1)}Ω`;
     const maxV = Math.max(mA || 105, mB || 105);
-    svg1 += `<text x="${xP(maxV) + 12}" y="${y + 4.5}" font-size="13" fill="${ink3}" style="font-family:var(--font-mono)">${labelVal}</text>`;
+    svg1 += `<text x="${xP(maxV) + 11}" y="${y + 4}" font-size="12.5" fill="${ink3}" style="font-family:var(--font-mono)">${labelVal}</text>`;
   });
-  svg1 += `<circle cx="${pad.l}" cy="10" r="5" fill="${c1}" /><text x="${pad.l + 10}" y="14.5" font-size="13" fill="${ink1}" style="font-weight:500;">CH-A</text>`;
-  svg1 += `<circle cx="${pad.l + 68}" cy="10" r="5" fill="${c2}" /><text x="${pad.l + 78}" y="14.5" font-size="13" fill="${ink1}" style="font-weight:500;">CH-B</text>`;
+  svg1 += `<circle cx="${pad.l}" cy="10" r="5" fill="${c1}" /><text x="${pad.l + 10}" y="14" font-size="12.5" fill="${ink1}" style="font-weight:500;">CH-A</text>`;
+  svg1 += `<circle cx="${pad.l + 66}" cy="10" r="5" fill="${c2}" /><text x="${pad.l + 76}" y="14" font-size="12.5" fill="${ink1}" style="font-weight:500;">CH-B</text>`;
   svg1 += `</svg>`;
   document.getElementById('chamberPlot').innerHTML = svg1;
 
-  // Card 2: Lot DEMO-L01 vs DEMO-L02 Thickness comparison
   const xT = v => pad.l + pw * ((v - 4.85) / (5.62 - 4.85));
-  let svg2 = `<svg class="c-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Lot Thickness Repeatability">`;
+  let svg2 = `<svg class="c-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Lot Repeatability">`;
   [4.9, 5.0, 5.25, 5.5].forEach(tv => {
     const x = xT(tv);
     svg2 += `<line x1="${x}" x2="${x}" y1="${pad.t}" y2="${pad.t + ph}" stroke="${tv === 5.5 ? oos : grid}" stroke-width="${tv === 5.5 ? 1.3 : 1}" ${tv === 5.5 ? 'stroke-dasharray="4 3"' : ''} />`;
-    svg2 += `<text x="${x}" y="${H - 6}" text-anchor="middle" font-size="13" fill="${tv === 5.5 ? oos : ink3}" style="font-family:var(--font-mono)">${tv.toFixed(2)}</text>`;
+    svg2 += `<text x="${x}" y="${H - 6}" text-anchor="middle" font-size="12.5" fill="${tv === 5.5 ? oos : ink3}" style="font-family:var(--font-mono)">${tv.toFixed(2)}</text>`;
   });
   RAW.splits.forEach((sp, i) => {
-    const y = pad.t + 22 + i * 42;
+    const y = pad.t + 20 + i * 41;
     const l1 = waferSummaries.filter(w => w.split === sp.id && w.lot === 'DEMO-L01').map(w => w.thickness);
     const l2 = waferSummaries.filter(w => w.split === sp.id && w.lot === 'DEMO-L02').map(w => w.thickness);
     const m1 = mean(l1), m2 = mean(l2);
-    svg2 += `<text x="${pad.l - 12}" y="${y + 5}" text-anchor="end" font-size="14" fill="${sp.id === 'D' ? c1 : ink1}" style="font-weight:${sp.id === 'D' ? 600 : 500}">Split ${sp.id}</text>`;
+    svg2 += `<text x="${pad.l - 12}" y="${y + 4.5}" text-anchor="end" font-size="13.5" fill="${sp.id === 'D' ? c1 : ink1}" style="font-weight:${sp.id === 'D' ? 600 : 500}">Split ${sp.id}</text>`;
     if (l1.length && l2.length) {
-      svg2 += `<line x1="${xT(m1)}" x2="${xT(m2)}" y1="${y}" y2="${y}" stroke="#94A3B8" stroke-width="2.5" />`;
+      svg2 += `<line x1="${xT(m1)}" x2="${xT(m2)}" y1="${y}" y2="${y}" stroke="#94A3B8" stroke-width="2.4" />`;
     }
-    if (l1.length) svg2 += `<rect x="${xT(m1) - 5.5}" y="${y - 5.5}" width="11" height="11" rx="3" fill="${c1}" />`;
-    if (l2.length) svg2 += `<rect x="${xT(m2) - 5.5}" y="${y - 5.5}" width="11" height="11" rx="3" fill="${c2}" />`;
+    if (l1.length) svg2 += `<rect x="${xT(m1) - 5}" y="${y - 5}" width="10" height="10" rx="2.5" fill="${c1}" />`;
+    if (l2.length) svg2 += `<rect x="${xT(m2) - 5}" y="${y - 5}" width="10" height="10" rx="2.5" fill="${c2}" />`;
     const maxV = Math.max(m1 || 4.85, m2 || 4.85);
     const lbl = l1.length && l2.length ? `${((m1 + m2) / 2).toFixed(3)}nm` : `${(m1 || m2).toFixed(3)}nm`;
-    svg2 += `<text x="${xT(maxV) + 12}" y="${y + 4.5}" font-size="13" fill="${ink3}" style="font-family:var(--font-mono)">${lbl}</text>`;
+    svg2 += `<text x="${xT(maxV) + 11}" y="${y + 4}" font-size="12.5" fill="${ink3}" style="font-family:var(--font-mono)">${lbl}</text>`;
   });
-  svg2 += `<rect x="${pad.l - 4}" y="5" width="10" height="10" rx="2.5" fill="${c1}" /><text x="${pad.l + 11}" y="14.5" font-size="13" fill="${ink1}" style="font-weight:500;">DEMO-L01</text>`;
-  svg2 += `<rect x="${pad.l + 94}" y="5" width="10" height="10" rx="2.5" fill="${c2}" /><text x="${pad.l + 109}" y="14.5" font-size="13" fill="${ink1}" style="font-weight:500;">DEMO-L02</text>`;
+  svg2 += `<rect x="${pad.l - 4}" y="5" width="9.5" height="9.5" rx="2.5" fill="${c1}" /><text x="${pad.l + 10}" y="14" font-size="12.5" fill="${ink1}" style="font-weight:500;">DEMO-L01</text>`;
+  svg2 += `<rect x="${pad.l + 92}" y="5" width="9.5" height="9.5" rx="2.5" fill="${c2}" /><text x="${pad.l + 106}" y="14" font-size="12.5" fill="${ink1}" style="font-weight:500;">DEMO-L02</text>`;
   svg2 += `</svg>`;
   document.getElementById('lotPlot').innerHTML = svg2;
 }
@@ -1831,15 +1798,15 @@ function renderMatrixTable(bySplit) {
   const baseRc = bySplit.A.rc.mean;
 
   const miniScale = (mVal, sdVal, lsl, usl, d0, d1, isD, bad) => {
-    const W = 112, H = 16;
+    const W = 110, H = 15;
     const xP = v => Math.max(2, Math.min(W - 2, W * ((v - d0) / (d1 - d0))));
     const col = isD ? hero : (bad ? oos : ink1);
     return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="vertical-align:middle">
-      <line x1="2" x2="${W - 2}" y1="8" y2="8" stroke="${line}" stroke-width="2.5" stroke-linecap="round" />
-      <line x1="${xP(usl)}" x2="${xP(usl)}" y1="2" y2="14" stroke="${oos}" stroke-width="1.3" />
-      ${lsl !== null ? `<line x1="${xP(lsl)}" x2="${xP(lsl)}" y1="2" y2="14" stroke="${line}" stroke-width="1.3" />` : ''}
-      <line x1="${xP(mVal - sdVal)}" x2="${xP(mVal + sdVal)}" y1="8" y2="8" stroke="${col}" stroke-width="3.2" stroke-linecap="round" />
-      <circle cx="${xP(mVal)}" cy="8" r="3.2" fill="#FFFFFF" stroke="${col}" stroke-width="1.7" />
+      <line x1="2" x2="${W - 2}" y1="7.5" y2="7.5" stroke="${line}" stroke-width="2.4" stroke-linecap="round" />
+      <line x1="${xP(usl)}" x2="${xP(usl)}" y1="2" y2="13" stroke="${oos}" stroke-width="1.3" />
+      ${lsl !== null ? `<line x1="${xP(lsl)}" x2="${xP(lsl)}" y1="2" y2="13" stroke="${line}" stroke-width="1.3" />` : ''}
+      <line x1="${xP(mVal - sdVal)}" x2="${xP(mVal + sdVal)}" y1="7.5" y2="7.5" stroke="${col}" stroke-width="3" stroke-linecap="round" />
+      <circle cx="${xP(mVal)}" cy="7.5" r="3" fill="#FFFFFF" stroke="${col}" stroke-width="1.6" />
     </svg>`;
   };
 
@@ -1849,8 +1816,8 @@ function renderMatrixTable(bySplit) {
     const dPct = baseRc ? ((sm.rc.mean - baseRc) / baseRc) * 100 : 0;
     return `
       <tr class="${isD ? 'is-d' : ''}">
-        <td style="color:${isD ? hero : ink1};font-weight:600;">${sp.id} · ${sp.name}</td>
-        <td style="color:var(--ink-2);">${sp.condition}</td>
+        <td style="color:${isD ? hero : ink1};font-weight:600;">Split ${sp.id}</td>
+        <td style="color:var(--ink-2);">${SPLIT_COND[sp.id]}</td>
         <td class="num">${sm.wafers} / ${sm.sites}</td>
         <td class="num">${sm.thickness.mean.toFixed(3)}<span class="sd-sub">±${sm.thickness.sd.toFixed(3)}</span></td>
         <td>${miniScale(sm.thickness.mean, sm.thickness.sd, 4.5, 5.5, 4.4, 5.8, isD, sm.thickness.oos > 0)}</td>
@@ -1880,13 +1847,12 @@ function renderWaferLedger(waferSummaries) {
         <td class="num">${w.cd.toFixed(3)}</td>
         <td class="num">${w.rc.toFixed(1)}</td>
         <td class="num" style="color:${pass ? 'var(--ink-2)' : 'var(--danger)'};">${w.oosSites} / ${w.totalSites}</td>
-        <td><span class="status-badge ${pass ? 'is-pass' : 'is-fail'}">${pass ? 'PASS' : 'OOS 이탈'}</span></td>
+        <td><span class="status-badge ${pass ? 'is-pass' : 'is-fail'}">${pass ? 'Spec In' : 'OOS'}</span></td>
       </tr>
     `;
   }).join('');
 }
 
-// Category Tabs (Click + Arrow Keys)
 const tabButtons = Array.from(document.querySelectorAll('#catTabs .cat-tab'));
 tabButtons.forEach((btn, idx) => {
   btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -1900,7 +1866,6 @@ tabButtons.forEach((btn, idx) => {
   });
 });
 
-// Scope & Metric Controls
 document.getElementById('selLot').addEventListener('change', e => {
   state.lot = e.target.value;
   renderReport();
@@ -1914,18 +1879,6 @@ document.getElementById('metricSeg').addEventListener('click', e => {
   state.metric = b.dataset.metric;
   document.querySelectorAll('#metricSeg button').forEach(x => x.classList.toggle('is-active', x === b));
   renderReport();
-});
-
-// Collapsible Detail Tray Controls + Keyboard Shortcut 'd'
-const detailTray = document.getElementById('detailTray');
-detailTray.addEventListener('toggle', () => {
-  document.getElementById('trayStateHint').textContent =
-    detailTray.open ? '클릭하여 접기 (단축키 D)' : '클릭하여 펼치기 (단축키 D)';
-});
-window.addEventListener('keydown', e => {
-  if ((e.key === 'd' || e.key === 'D') && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
-    detailTray.open = !detailTray.open;
-  }
 });
 
 document.getElementById('trayViewSeg').addEventListener('click', e => {

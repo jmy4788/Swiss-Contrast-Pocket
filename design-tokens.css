@@ -1,10 +1,10 @@
 /* ==========================================================================
- * Swiss Contrast Pocket — Ergonomic Tab & Crisp Bevel Edition (v1.2.0)
+ * Swiss Contrast Pocket — Precision Wording & Ergonomic Tab Edition (v1.3.0)
  * Enterprise Report & Dashboard Complete Design Token System (195 Tokens)
  * - Default Canvas: Pure #FFFFFF (zero background glare/grid/aura)
- * - Ergonomic Typography: +2pt upscaled px-locked scale (13px minimum floor)
+ * - Precision Typography: Tuned px-locked scale (12.5px floor, 15.5px base)
  * - Category Architecture: Top-Level Category Tabs (max 2-3 visual blocks/tab)
- * - Progressive Disclosure: Default-collapsed bottom Detail Tray w/ sticky scroll
+ * - Progressive Disclosure: Default-collapsed bottom Raw Data Tray
  * ========================================================================== */
 :root {
   /* ------------------------------------------------------------------------
@@ -155,22 +155,22 @@
   --space-16: 64px;
 
   /* ------------------------------------------------------------------------
-   * 8. ERGONOMIC TYPOGRAPHY SCALE (+1.5~2pt Upscaled · PX-Locked · 13px Floor)
+   * 8. PRECISION TYPOGRAPHY SCALE (Tuned -0.5pt Sweet Spot · PX-Locked)
    *    Locked in px so root font-size changes never compound-shrink small text.
    * ------------------------------------------------------------------------ */
   --font-ui: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
   --font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
 
-  --font-min-floor: 13px; /* Hard ergonomic minimum — never use < 13px anywhere */
-  --font-2xs:  13px;      /* Axis ticks, micro badges, chart annotations */
-  --font-xs:   14px;      /* Captions, table headers, metadata labels */
-  --font-sm:   15px;      /* Table data cells, filter controls, secondary copy */
-  --font-base: 16.5px;    /* Standard body prose (+2pt ergonomic upgrade) */
-  --font-md:   18.5px;    /* Card / sub-panel headings (H3) */
-  --font-lg:   21.5px;    /* Section conclusion headings (H2) */
-  --font-xl:   26px;      /* Secondary KPI / sub-hero stat */
-  --font-2xl:  32px;      /* Document H1 & major display stat */
-  --font-hero: 60px;      /* Pocket Hero Metric */
+  --font-min-floor: 12.5px; /* Hard minimum — never use < 12.5px anywhere */
+  --font-2xs:  12.5px;      /* Axis ticks, micro badges, chart annotations */
+  --font-xs:   13.5px;      /* Captions, table headers, metadata labels */
+  --font-sm:   14.5px;      /* Table data cells, filter controls, secondary copy */
+  --font-base: 15.5px;      /* Standard body prose (sweet-spot legibility) */
+  --font-md:   17.5px;      /* Card / sub-panel headings (H3) */
+  --font-lg:   20.5px;      /* Section conclusion headings (H2) */
+  --font-xl:   25px;        /* Secondary KPI / sub-hero stat */
+  --font-2xl:  30px;        /* Document H1 & major display stat */
+  --font-hero: 58px;        /* Pocket Hero Metric */
 
   /* Aliases for compatibility */
   --text-tier-1: var(--font-hero);
@@ -231,12 +231,12 @@
    * ------------------------------------------------------------------------ */
   --tab-bar-bg: #F1F5F9;
   --tab-bar-border: #E2E8F0;
-  --tab-bar-padding: 5px;
-  --tab-bar-radius: 14px;
-  --tab-height: 44px;
-  --tab-px: 18px;
-  --tab-radius: 10px;
-  --tab-font-size: 15.5px;
+  --tab-bar-padding: 4px;
+  --tab-bar-radius: 13px;
+  --tab-height: 40px;
+  --tab-px: 16px;
+  --tab-radius: 9px;
+  --tab-font-size: 14.5px;
   --tab-ink: #3E4E68;
   --tab-ink-hover: #0E1B2E;
   --tab-active-bg: #FFFFFF;
@@ -272,14 +272,14 @@
   --tooltip-bg: #0E1B2E;
   --tooltip-ink: #F8FAFC;
   --tooltip-border: rgba(148, 184, 235, 0.24);
-  --control-h-sm: 34px;
-  --control-h-md: 40px;
-  --control-h-lg: 46px;
+  --control-h-sm: 32px;
+  --control-h-md: 38px;
+  --control-h-lg: 44px;
   --table-head-bg: #F8FAFC;
   --table-row-hover: #F1F5F9;
   --table-stripe: #FAFBFD;
-  --table-cell-py: 12px;
-  --table-cell-px: 14px;
+  --table-cell-py: 11px;
+  --table-cell-px: 13px;
 
   --focus-ring: 0 0 0 3px rgba(0, 94, 235, 0.24);
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
