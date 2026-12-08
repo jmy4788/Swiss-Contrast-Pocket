@@ -1,0 +1,331 @@
+/* ==========================================================================
+ * Swiss Contrast Pocket — 5-Polygon C1 Topology & OKLCH Edition (v1.4.0)
+ * Enterprise Report & Dashboard Complete Design Token System (220 Tokens)
+ * - Default Canvas: Pure #FFFFFF (zero background glare/grid/aura)
+ * - 5 C1-Fillet Topologies: ㄱ Gamma · ㄴ Nieun · ◎ Orbit (Step Well) · 凸 Tab-Weld · ╱ Diagonal
+ * - Modern OKLCH Color System: Iso-lightness semantics + Cobalt / Iris / Signal Coral
+ * - Precision Typography: Tuned px-locked scale (12.5px floor, 15.5px base)
+ * - Category Architecture: Top-Level Category Tabs (max 2-3 visual blocks/tab)
+ * - Progressive Disclosure: Default-collapsed bottom Raw Data Tray
+ * ========================================================================== */
+:root {
+  /* ------------------------------------------------------------------------
+   * 1. SURFACES & CANVAS (Pure White Default — Zero Background Distraction)
+   * ------------------------------------------------------------------------ */
+  --bg-canvas: #FFFFFF;
+  --surface-0: #FFFFFF;
+  --surface-1: #F8FAFC;
+  --surface-2: #F1F5F9;
+  --surface-3: #E2E8F0;
+  --surface-translucent: rgba(255, 255, 255, 0.96);
+  --surface-overlay: rgba(14, 27, 46, 0.42);
+
+  /* ㄱ·ㄴ Polygon Hull & Crisp Bevel Card Surfaces (Opaque, Razor-Sharp, Zero Blur) */
+  --hull-fill-top: #FFFFFF;
+  --hull-fill-bottom: #F7F9FC;
+  --hull-stroke-outer: #CBD5E1;
+  --hull-stroke-specular: #FFFFFF;
+  --card-bevel-bg: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+
+  /* ------------------------------------------------------------------------
+   * 2. SMOKED SAPPHIRE CONTRAST POCKET (10% Focal Anchor)
+   * ------------------------------------------------------------------------ */
+  --pocket-bg:
+    radial-gradient(circle at 88% 10%, rgba(96, 165, 250, 0.16), transparent 54%),
+    linear-gradient(152deg, #13243E 0%, #0B1628 100%);
+  --pocket-border: rgba(148, 184, 235, 0.28);
+  --pocket-ink: #F8FAFC;
+  --pocket-muted: #9CB0C9;
+  --pocket-divider: rgba(148, 184, 235, 0.18);
+  --pocket-hero-num: #8CB8FF;
+  --pocket-track-bg: rgba(255, 255, 255, 0.10);
+
+  /* ------------------------------------------------------------------------
+   * 3. TEXT & INK HIERARCHY (WCAG AA/AAA on #FFFFFF)
+   * ------------------------------------------------------------------------ */
+  --ink-1: #0E1B2E;
+  --ink-2: #3E4E68;
+  --ink-3: #64748B;
+  --ink-disabled: #94A3B8;
+  --ink-inverse: #F8FAFC;
+  --ink-inverse-muted: #9CB0C9;
+
+  /* ------------------------------------------------------------------------
+   * 4. BORDERS & DIVIDERS
+   * ------------------------------------------------------------------------ */
+  --border-subtle: #E5EAF2;
+  --border-default: #CBD5E1;
+  --border-strong: #94A3B8;
+  --border-heavy: #0E1B2E;
+  --bevel-highlight: inset 0 1px 0 #FFFFFF;
+  --line: #E5EAF2;
+  --line-strong: #94A3B8;
+
+  /* ------------------------------------------------------------------------
+   * 5. MODERN OKLCH SEMANTIC & ACCENT TOKENS
+   *    Iso-Lightness Foregrounds (L ≈ 53-56%) · Iso-Luminance Soft Tints (L ≈ 96.8%)
+   * ------------------------------------------------------------------------ */
+  /* Primary / Optimal Hero — Cobalt (OKLCH 53.2% 0.224 260) */
+  --hero: #0B5DE7;
+  --hero-hover: #084BC0;
+  --hero-soft: #EFF5FF;
+  --hero-border: #B8D3FF;
+  --accent: var(--hero);
+  --accent-soft: var(--hero-soft);
+
+  /* Secondary Accent — Iris Violet (OKLCH 52.8% 0.232 284) */
+  --accent-iris: #543EE8;
+  --accent-iris-hover: #432EC8;
+  --accent-iris-soft: #F3F1FF;
+  --accent-iris-border: #C9C0FF;
+
+  /* Point / Spark Accent — Signal Coral (OKLCH 58.5% 0.212 16) */
+  --spark: #DF3450;
+  --spark-vivid: #FF6B84;
+  --spark-soft: #FFF0F3;
+  --spark-border: #FCB8C4;
+
+  /* Success / Pass / In-Spec — Jade (OKLCH 53.4% 0.148 158) */
+  --success: #008250;
+  --success-soft: #ECFAF2;
+  --success-border: #A3E6C1;
+
+  /* Warning / Marginal / Caution — Ochre (OKLCH 55.6% 0.158 60) */
+  --warning: #C25E00;
+  --warning-soft: #FFF6E8;
+  --warning-border: #F9CF8B;
+
+  /* Danger / OOS / Spec Breach — Vermilion (OKLCH 55.2% 0.214 25) */
+  --danger: #D92B26;
+  --danger-soft: #FFF1F0;
+  --danger-border: #FDBCB8;
+  --oos: var(--danger);
+  --oos-soft: var(--danger-soft);
+
+  /* Info / Reference Note — Cerulean (OKLCH 53.8% 0.142 232) */
+  --info: #0074B2;
+  --info-soft: #EEF8FF;
+  --info-border: #B3E0FA;
+
+  /* Neutral Comparison Context */
+  --ctx: #94A3B8;
+  --ctx-soft: #F1F5F9;
+
+  /* ------------------------------------------------------------------------
+   * 6. OKLCH DATA VISUALIZATION PALETTES (Equidistant 8-Series + Uniform ΔL)
+   * ------------------------------------------------------------------------ */
+  /* 8-Series Equidistant OKLCH Categorical Palette (Zero Duplicate Slots) */
+  --chart-1: #0B5DE7; /* Cobalt (H260) — Primary Focus */
+  --chart-2: #5B43F0; /* Iris Violet (H284) — Secondary Comparison */
+  --chart-3: #E63F58; /* Signal Coral (H16) — Spark / Peak / Ref Contrast */
+  --chart-4: #0091A4; /* Cyan-Mint (H198) — Spatial / Precision Teal */
+  --chart-5: #EB5E14; /* Signal Tangerine (H46) — Thermal / Threshold */
+  --chart-6: #058C5A; /* Emerald Jade (H158) — Pass / Yield */
+  --chart-7: #C98000; /* Marigold Ochre (H76) — Drift / Margin */
+  --chart-8: #556378; /* Quartz Slate (H258) — Baseline Context */
+
+  /* 7-Step Constant-ΔL Sequential Scale (OKLCH L 96.5% -> 24.5%, H256) */
+  --wafer-1: #F1F5FB;
+  --wafer-2: #D7E2F1;
+  --wafer-3: #B3C6DF;
+  --wafer-4: #86A2C7;
+  --wafer-5: #5579AA;
+  --wafer-6: #274E82;
+  --wafer-7: #0D213F;
+
+  /* 7-Step OKLCH Diverging Scale (Cobalt Negative <-> Zero <-> Coral Positive) */
+  --div-neg-3: #1D4ED8;
+  --div-neg-2: #5B8DEF;
+  --div-neg-1: #DCE8FF;
+  --div-zero:  #F8FAFC;
+  --div-pos-1: #FFE1E6;
+  --div-pos-2: #F46A7E;
+  --div-pos-3: #D92B3A;
+
+  /* Chart Structural & SPC Reference Line Tokens */
+  --chart-grid: #E9EEF5;
+  --chart-axis: #94A3B8;
+  --chart-crosshair: #64748B;
+  --chart-target: #0E1B2E;
+  --chart-usl: #DF3450;
+  --chart-lsl: #DF3450;
+  --chart-ucl: #C25E00;
+  --chart-lcl: #C25E00;
+  --chart-band-spec: rgba(11, 93, 231, 0.045);
+  --chart-band-ci: rgba(11, 93, 231, 0.12);
+
+  /* ------------------------------------------------------------------------
+   * 7. SPACING SCALE (4px Base Grid — Complete 11 Steps)
+   * ------------------------------------------------------------------------ */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ------------------------------------------------------------------------
+   * 8. PRECISION TYPOGRAPHY SCALE (Tuned -0.5pt Sweet Spot · PX-Locked)
+   *    Locked in px so root font-size changes never compound-shrink small text.
+   * ------------------------------------------------------------------------ */
+  --font-ui: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --font-min-floor: 12.5px; /* Hard minimum — never use < 12.5px anywhere */
+  --font-2xs:  12.5px;      /* Axis ticks, micro badges, chart annotations */
+  --font-xs:   13.5px;      /* Captions, table headers, metadata labels */
+  --font-sm:   14.5px;      /* Table data cells, filter controls, secondary copy */
+  --font-base: 15.5px;      /* Standard body prose (sweet-spot legibility) */
+  --font-md:   17.5px;      /* Card / sub-panel headings (H3) */
+  --font-lg:   20.5px;      /* Section conclusion headings (H2) */
+  --font-xl:   25px;        /* Secondary KPI / sub-hero stat */
+  --font-2xl:  30px;        /* Document H1 & major display stat */
+  --font-hero: 58px;        /* Pocket Hero Metric */
+
+  /* Aliases for compatibility */
+  --text-tier-1: var(--font-hero);
+  --text-tier-2: var(--font-2xl);
+  --text-tier-3: var(--font-lg);
+  --text-tier-4: var(--font-base);
+  --text-tier-5: var(--font-xs);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --leading-none: 1;
+  --leading-tight: 1.18;
+  --leading-snug: 1.34;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.68;
+
+  /* ------------------------------------------------------------------------
+   * 9. GEOMETRY, 5-POLYGON C1 TOPOLOGIES, ELEVATION & CONTAINER METRICS
+   *    Topologies: ㄱ Gamma · ㄴ Nieun · ◎ Orbit · 凸 Tab-Weld · ╱ Diagonal
+   * ------------------------------------------------------------------------ */
+  --poly-fillet: 20;
+  --poly-gap: 18px;
+  --poly-stroke-width: 1.25px;
+
+  /* ◎ Topology 3: Concentric Orbital Circular Bite + Machined Step Well (.zone-orbit) */
+  --orbit-core-radius: 96px;       /* Circular Smoked Sapphire Core radius */
+  --orbit-core-diameter: 192px;    /* 2 * --orbit-core-radius */
+  --orbit-tangent-fillet: 16;      /* C1 tangent entry/exit arc radius (px) */
+  --orbit-well-inset: 14px;        /* Machined recessed dial well step thickness */
+  --orbit-bezel-bg: linear-gradient(148deg, #213B63 0%, #11223B 48%, #07101E 100%);
+  --orbit-well-bg: linear-gradient(180deg, #070F1D 0%, #0C182D 34%, #132645 100%);
+  --orbit-min-height: 296px;       /* Ensures C1 bite clears outer corners */
+
+  /* 凸 Topology 4: Liquid Tab-Weld Monolith (.zone-tabweld) */
+  --tabweld-deck-y: 46px;          /* Vertical offset from tab top to hull deck */
+  --tabweld-neck-fillet: 14;       /* C1 concave liquid neck fillet radius (px) */
+  --tabweld-tab-radius: 14;        /* Top convex corner radius of welded tab */
+  --tabweld-idle-gap: 7px;         /* Breathing gap below inactive tab buttons */
+
+  /* ╱ Topology 5: Tangent Diagonal Parting-Line (.zone-diagonal) */
+  --diag-split-ratio: 0.68;        /* Top parting centerline ratio (0..1 of W) */
+  --diag-slope-dx: 108px;          /* Horizontal run of diagonal parting seam */
+  --diag-fillet: 20;               /* C1 circular arc fillet on acute/obtuse corners */
+  --diag-gap: 18px;                /* Exact perpendicular milled channel width */
+  --diag-min-height: 256px;        /* Minimum vertical span for clean diagonal */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-card: 20px;
+  --radius-sub: 12px;
+  --radius-control: 10px;
+  --radius-pill: 9999px;
+  --content-max: 1240px;
+  --container-report: 1240px;
+  --container-dashboard: 1480px;
+  --sidebar-w: 248px;
+  --header-h: 60px;
+  --grid-gap-sm: 12px;
+  --grid-gap-md: 18px;
+  --grid-gap-lg: 24px;
+
+  /* Crisp Non-Blurry Elevation Stack */
+  --shadow-xs: 0 1px 2px rgba(14, 27, 46, 0.04);
+  --shadow-card:
+    0 1px 2px rgba(14, 27, 46, 0.045),
+    0 8px 20px -6px rgba(14, 27, 46, 0.06),
+    inset 0 1px 0 #FFFFFF;
+  --shadow-popover:
+    0 4px 12px rgba(14, 27, 46, 0.08),
+    0 16px 32px -8px rgba(14, 27, 46, 0.14);
+  --pocket-shadow:
+    0 2px 6px rgba(11, 22, 40, 0.15),
+    0 14px 28px -8px rgba(11, 22, 40, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 1px 0 0 rgba(255, 255, 255, 0.08);
+
+  /* ------------------------------------------------------------------------
+   * 10. TOP-LEVEL CATEGORY TABS (Macro Navigation Architecture)
+   * ------------------------------------------------------------------------ */
+  --tab-bar-bg: #F1F5F9;
+  --tab-bar-border: #E2E8F0;
+  --tab-bar-padding: 4px;
+  --tab-bar-radius: 13px;
+  --tab-height: 40px;
+  --tab-px: 16px;
+  --tab-radius: 9px;
+  --tab-font-size: 14.5px;
+  --tab-ink: #3E4E68;
+  --tab-ink-hover: #0E1B2E;
+  --tab-active-bg: #FFFFFF;
+  --tab-active-ink: #0E1B2E;
+  --tab-active-accent: #0B5DE7;
+  --tab-active-border: #CBD5E1;
+  --tab-active-shadow: 0 2px 6px rgba(14, 27, 46, 0.06), inset 0 1px 0 #FFFFFF;
+
+  /* ------------------------------------------------------------------------
+   * 11. PROGRESSIVE DISCLOSURE & COLLAPSIBLE DETAIL TRAY (Ergonomic Deep-Dive)
+   * ------------------------------------------------------------------------ */
+  --cognitive-max-blocks: 3;
+  --tray-bg: #FFFFFF;
+  --tray-header-bg: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  --tray-header-hover: #F1F5F9;
+  --tray-border: #CBD5E1;
+  --tray-radius: 16px;
+  --tray-summary-h: 56px;
+  --tray-max-h: 360px;
+
+  /* ------------------------------------------------------------------------
+   * 12. INTERACTIVE STATES, INPUTS, TOOLTIPS & TABLES
+   * ------------------------------------------------------------------------ */
+  --state-hover-bg: #F8FAFC;
+  --state-active-bg: #F1F5F9;
+  --state-selected-bg: #EFF5FF;
+  --state-disabled-bg: #F1F5F9;
+  --input-bg: #FFFFFF;
+  --input-border: #CBD5E1;
+  --input-border-hover: #94A3B8;
+  --input-border-focus: #0B5DE7;
+  --input-placeholder: #94A3B8;
+  --tooltip-bg: #0E1B2E;
+  --tooltip-ink: #F8FAFC;
+  --tooltip-border: rgba(148, 184, 235, 0.24);
+  --control-h-sm: 32px;
+  --control-h-md: 38px;
+  --control-h-lg: 44px;
+  --table-head-bg: #F8FAFC;
+  --table-row-hover: #F1F5F9;
+  --table-stripe: #FAFBFD;
+  --table-cell-py: 11px;
+  --table-cell-px: 13px;
+
+  --focus-ring: 0 0 0 3px rgba(0, 94, 235, 0.24);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 130ms;
+  --dur-normal: 200ms;
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-popover: 50;
+  --z-modal: 80;
+}

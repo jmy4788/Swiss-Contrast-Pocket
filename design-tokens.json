@@ -1,0 +1,167 @@
+{
+  "name": "Swiss Contrast Pocket — 5-Polygon C1 Topology & Modern OKLCH Edition",
+  "version": "1.4.0",
+  "updated": "2026-12-08",
+  "theme": "pure-white-canvas-5-c1-polygons-oklch-iris-coral",
+  "changelog_v1_4": [
+    "Expanded Official C1-Fillet Polygon Family to 5 Topologies (220 Total Tokens): Added ◎ Orbit (Concentric C1-Tangent Circular Bite + Machined Step Recessed Sapphire Well without flat dashed lines), 凸 Tab-Weld (Liquid C1 Concave Neck Monolith), and ╱ Diagonal (C1-Filleted Parallel Diagonal Parting-Line Interlock) alongside ㄱ Gamma and ㄴ Nieun.",
+    "Modern OKLCH Semantic & Accent Color Calibration: Balanced all semantic foregrounds to iso-lightness (OKLCH L ≈ 53-56%) and soft badge surfaces to iso-luminance (L ≈ 96.8%, C ≈ 0.022). Added dedicated Secondary Iris Violet (--accent-iris #543EE8, H=284) and Point Signal Coral (--spark #DF3450 / #FF6B84, H=16) alongside Primary Cobalt (--hero #0B5DE7, H=260).",
+    "Deduplicated 8-Series OKLCH Data-Viz Palette & Constant-ΔL Wafer Scale: Eliminated duplicate blue slots and recalibrated the 7-step wafer luminance ramp (L 96.5% -> 24.5%) for perceptually linear spatial heatmaps."
+  ],
+  "changelog_v1_3": [
+    "Precision Typography Fine-Tuning (-0.5pt from v1.2): Adjusted px-locked font scale to 12.5px floor, 13.5px captions/headers, 14.5px table cells/controls, 15.5px base prose, 17.5px H3, 20.5px H2, 30px H1, and 58px hero metric.",
+    "Korean Engineering Wording & Anti-Translationese Rules: Replaced awkward literal translations with natural field terminology (Process Window, 추천 조합, Raw Data, Wafer Map / Uniformity, Rcnt, Cap Thk, Spec In / OOS, Chamber Matching).",
+    "Zero Self-Referential UI Clutter: Banned meta UI instructions on screen."
+  ],
+  "tokens": {
+    "surfaces": {
+      "bg-canvas": "#FFFFFF",
+      "surface-0": "#FFFFFF",
+      "surface-1": "#F8FAFC",
+      "surface-2": "#F1F5F9",
+      "surface-3": "#E2E8F0",
+      "hull-fill-top": "#FFFFFF",
+      "hull-fill-bottom": "#F7F9FC",
+      "hull-stroke-outer": "#CBD5E1",
+      "hull-stroke-specular": "#FFFFFF"
+    },
+    "contrastPocket": {
+      "pocket-gradient-start": "#13243E",
+      "pocket-gradient-end": "#0B1628",
+      "pocket-sheen": "rgba(96, 165, 250, 0.16)",
+      "pocket-border": "rgba(148, 184, 235, 0.28)",
+      "pocket-ink": "#F8FAFC",
+      "pocket-muted": "#9CB0C9",
+      "pocket-hero-num": "#8CB8FF"
+    },
+    "ink": {
+      "ink-1": "#0E1B2E",
+      "ink-2": "#3E4E68",
+      "ink-3": "#64748B",
+      "ink-disabled": "#94A3B8",
+      "ink-inverse": "#F8FAFC"
+    },
+    "borders": {
+      "border-subtle": "#E5EAF2",
+      "border-default": "#CBD5E1",
+      "border-strong": "#94A3B8",
+      "border-heavy": "#0E1B2E"
+    },
+    "statusAndAccentsOklch": {
+      "hero": { "fg": "#0B5DE7", "hover": "#084BC0", "soft": "#EFF5FF", "border": "#B8D3FF", "oklch": "53.2% 0.224 260" },
+      "accentIris": { "fg": "#543EE8", "hover": "#432EC8", "soft": "#F3F1FF", "border": "#C9C0FF", "oklch": "52.8% 0.232 284" },
+      "sparkCoral": { "fg": "#DF3450", "vivid": "#FF6B84", "soft": "#FFF0F3", "border": "#FCB8C4", "oklch": "58.5% 0.212 16" },
+      "success": { "fg": "#008250", "soft": "#ECFAF2", "border": "#A3E6C1", "oklch": "53.4% 0.148 158" },
+      "warning": { "fg": "#C25E00", "soft": "#FFF6E8", "border": "#F9CF8B", "oklch": "55.6% 0.158 60" },
+      "danger": { "fg": "#D92B26", "soft": "#FFF1F0", "border": "#FDBCB8", "oklch": "55.2% 0.214 25" },
+      "info": { "fg": "#0074B2", "soft": "#EEF8FF", "border": "#B3E0FA", "oklch": "53.8% 0.142 232" },
+      "context": { "fg": "#94A3B8", "soft": "#F1F5F9" }
+    },
+    "dataVizOklch": {
+      "categorical8": ["#0B5DE7", "#5B43F0", "#E63F58", "#0091A4", "#EB5E14", "#058C5A", "#C98000", "#556378"],
+      "sequential7": ["#F1F5FB", "#D7E2F1", "#B3C6DF", "#86A2C7", "#5579AA", "#274E82", "#0D213F"],
+      "diverging7": ["#1D4ED8", "#5B8DEF", "#DCE8FF", "#F8FAFC", "#FFE1E6", "#F46A7E", "#D92B3A"],
+      "chart-grid": "#E9EEF5",
+      "chart-axis": "#94A3B8",
+      "chart-crosshair": "#64748B",
+      "chart-target": "#0E1B2E",
+      "chart-usl": "#DF3450",
+      "chart-lsl": "#DF3450",
+      "chart-ucl": "#C25E00",
+      "chart-lcl": "#C25E00",
+      "chart-band-spec": "rgba(11, 93, 231, 0.045)",
+      "chart-band-ci": "rgba(11, 93, 231, 0.12)"
+    },
+    "spacing": {
+      "space-0": "0px", "space-1": "4px", "space-2": "8px", "space-3": "12px",
+      "space-4": "16px", "space-5": "20px", "space-6": "24px", "space-8": "32px",
+      "space-10": "40px", "space-12": "48px", "space-16": "64px"
+    },
+    "typography": {
+      "font-ui": "\"Pretendard Variable\", \"Pretendard\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Malgun Gothic\", \"Apple SD Gothic Neo\", sans-serif",
+      "font-mono": "\"SF Mono\", \"JetBrains Mono\", \"Cascadia Code\", Consolas, ui-monospace, monospace",
+      "min-floor": "12.5px",
+      "sizes": {
+        "2xs": "12.5px", "xs": "13.5px", "sm": "14.5px", "base": "15.5px",
+        "md": "17.5px", "lg": "20.5px", "xl": "25px", "2xl": "30px", "hero": "58px"
+      },
+      "weights": { "regular": 400, "medium": 500, "semibold": 600 },
+      "leading": { "none": 1, "tight": 1.18, "snug": 1.34, "normal": 1.55, "relaxed": 1.68 }
+    },
+    "categoryTabs": {
+      "tab-bar-bg": "#F1F5F9",
+      "tab-bar-border": "#E2E8F0",
+      "tab-bar-padding": "4px",
+      "tab-bar-radius": "13px",
+      "tab-height": "40px",
+      "tab-px": "16px",
+      "tab-radius": "9px",
+      "tab-font-size": "14.5px",
+      "tab-ink": "#3E4E68",
+      "tab-active-bg": "#FFFFFF",
+      "tab-active-ink": "#0E1B2E",
+      "tab-active-accent": "#0B5DE7",
+      "tab-active-border": "#CBD5E1"
+    },
+    "progressiveDisclosure": {
+      "cognitive-max-blocks": 3,
+      "tray-bg": "#FFFFFF",
+      "tray-border": "#CBD5E1",
+      "tray-radius": "16px",
+      "tray-summary-h": "56px",
+      "tray-max-h": "360px"
+    },
+    "polygonTopologies": {
+      "poly-fillet": 20,
+      "poly-gap": "18px",
+      "poly-stroke-width": "1.25px",
+      "orbit": {
+        "orbit-core-radius": "96px",
+        "orbit-core-diameter": "192px",
+        "orbit-tangent-fillet": 16,
+        "orbit-well-inset": "14px",
+        "orbit-bezel-style": "machined-step-well-no-dashed-no-pip",
+        "orbit-min-height": "296px"
+      },
+      "tabweld": {
+        "tabweld-deck-y": "46px",
+        "tabweld-neck-fillet": 14,
+        "tabweld-tab-radius": 14,
+        "tabweld-idle-gap": "7px"
+      },
+      "diagonal": {
+        "diag-split-ratio": 0.64,
+        "diag-slope-dx": "96px",
+        "diag-fillet": 20,
+        "diag-gap": "18px",
+        "diag-min-height": "248px"
+      }
+    },
+    "geometryAndMetrics": {
+      "radius-xs": "6px", "radius-sm": "8px", "radius-md": "12px",
+      "radius-lg": "16px", "radius-card": "20px", "radius-pill": "9999px",
+      "control-h-sm": "32px", "control-h-md": "38px", "control-h-lg": "44px",
+      "table-cell-py": "11px", "table-cell-px": "13px",
+      "content-max": "1240px",
+      "container-report": "1240px",
+      "container-dashboard": "1480px",
+      "sidebar-w": "248px",
+      "header-h": "60px",
+      "grid-gap-sm": "12px",
+      "grid-gap-md": "18px",
+      "grid-gap-lg": "24px"
+    },
+    "statesAndInputs": {
+      "state-hover-bg": "#F8FAFC",
+      "state-active-bg": "#F1F5F9",
+      "state-selected-bg": "#EFF5FF",
+      "state-disabled-bg": "#F1F5F9",
+      "input-bg": "#FFFFFF",
+      "input-border": "#CBD5E1",
+      "input-border-hover": "#94A3B8",
+      "input-border-focus": "#0B5DE7",
+      "tooltip-bg": "#0E1B2E",
+      "tooltip-ink": "#F8FAFC"
+    }
+  }
+}
